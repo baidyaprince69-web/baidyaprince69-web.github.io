@@ -366,3 +366,315 @@
   .listening-mood-choice, .listening-track, .listen-note-toggle { transition: none; }
   .listening-mood-choice:hover { transform: none; }
 }
+
+
+/* ==========================================================================
+   VIOLIN PRINCE — GLASS / SOFT-NEUMORPHIC / LUXURY VISUAL LAYER
+   CSS-only enhancement for the official artist homepage.
+   Content, layout structure, links, scripts and behaviour remain unchanged.
+   ========================================================================== */
+
+:root {
+  --vp-glass-edge: rgba(231, 189, 114, .22);
+  --vp-glass-highlight: rgba(255, 255, 255, .085);
+  --vp-glass-shadow: rgba(0, 0, 0, .28);
+  --vp-glass-surface: rgba(13, 28, 43, .58);
+}
+
+.site-header {
+  background: rgba(5, 14, 24, .70);
+  border-bottom-color: rgba(231, 189, 114, .22);
+  box-shadow:
+    0 12px 34px rgba(0, 0, 0, .20),
+    inset 0 1px 0 rgba(255, 255, 255, .055),
+    inset 0 -1px 0 rgba(231, 189, 114, .055);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  backdrop-filter: blur(22px) saturate(145%);
+}
+
+.nav a {
+  padding: 9px 11px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  transition:
+    color .22s ease,
+    border-color .22s ease,
+    background .22s ease,
+    box-shadow .22s ease;
+}
+
+.nav a:hover {
+  color: var(--gold-bright);
+  border-color: rgba(231, 189, 114, .20);
+  background: rgba(255, 255, 255, .045);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .075),
+    0 5px 18px rgba(0, 0, 0, .13);
+}
+
+.menu-toggle {
+  background: linear-gradient(145deg, rgba(255,255,255,.075), rgba(255,255,255,.018));
+  box-shadow:
+    inset 1px 1px 0 rgba(255,255,255,.09),
+    inset -1px -1px 0 rgba(0,0,0,.24),
+    5px 6px 15px rgba(0,0,0,.18);
+}
+
+.hero-frame {
+  border-color: rgba(231, 189, 114, .42);
+  box-shadow:
+    0 38px 92px rgba(0, 0, 0, .46),
+    0 0 0 1px rgba(255, 255, 255, .045),
+    0 0 0 9px rgba(231, 189, 114, .035),
+    inset 0 1px 0 rgba(255, 255, 255, .10);
+}
+
+.hero-seal {
+  border-color: rgba(245, 217, 157, .48);
+  background: linear-gradient(145deg, rgba(17, 36, 52, .78), rgba(5, 14, 24, .88));
+  box-shadow:
+    inset 1px 1px 0 rgba(255,255,255,.13),
+    inset -1px -1px 0 rgba(0,0,0,.30),
+    0 13px 34px rgba(0,0,0,.30),
+    0 0 28px rgba(231,189,114,.08);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  backdrop-filter: blur(18px) saturate(135%);
+}
+
+.hero-caption {
+  padding: 13px 16px;
+  border: 1px solid rgba(245, 217, 157, .22);
+  border-radius: 14px;
+  background: linear-gradient(125deg, rgba(7, 19, 33, .72), rgba(13, 31, 45, .42));
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.10),
+    inset 0 -1px 0 rgba(0,0,0,.20),
+    0 10px 28px rgba(0,0,0,.20);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+  backdrop-filter: blur(16px) saturate(135%);
+}
+
+.genre-strip {
+  background: linear-gradient(115deg, rgba(12, 29, 44, .94), rgba(18, 39, 53, .88), rgba(9, 23, 36, .96));
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.055),
+    inset 0 -1px 0 rgba(0,0,0,.26),
+    0 12px 30px rgba(0,0,0,.12);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+
+.track-card,
+.approach-card,
+.pathway-card,
+.repertoire-card,
+.collection-card,
+.social-card,
+.faq-item,
+.studio-detail,
+.listening-result,
+.listening-mood-choice,
+.listening-track,
+.artist-extra-manifesto {
+  border-color: var(--vp-glass-edge);
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.075), rgba(255,255,255,.018)),
+    var(--vp-glass-surface);
+  box-shadow:
+    inset 0 1px 0 var(--vp-glass-highlight),
+    inset 0 -1px 0 rgba(0,0,0,.24),
+    10px 14px 30px rgba(0,0,0,.17),
+    -4px -4px 16px rgba(255,255,255,.012);
+  -webkit-backdrop-filter: blur(18px) saturate(130%);
+  backdrop-filter: blur(18px) saturate(130%);
+}
+
+.track-card,
+.approach-card,
+.pathway-card,
+.repertoire-card,
+.collection-card,
+.social-card,
+.listening-track,
+.listening-mood-choice {
+  transition:
+    transform .24s ease,
+    border-color .24s ease,
+    background .24s ease,
+    box-shadow .24s ease;
+}
+
+.track-card:hover,
+.approach-card:hover,
+.pathway-card:hover,
+.repertoire-card:hover,
+.collection-card:hover,
+.social-card:hover,
+.listening-track:hover,
+.listening-mood-choice:hover {
+  border-color: rgba(245, 217, 157, .48);
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.105), rgba(231,189,114,.035)),
+    rgba(13, 28, 43, .70);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.13),
+    0 20px 42px rgba(0,0,0,.24),
+    0 0 24px rgba(231,189,114,.055);
+}
+
+.artist-photo {
+  border-color: rgba(231, 189, 114, .34);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.12),
+    0 22px 50px rgba(0,0,0,.30),
+    0 0 0 6px rgba(231,189,114,.025);
+}
+
+.button {
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.12),
+    inset 0 -1px 0 rgba(0,0,0,.16),
+    0 8px 22px rgba(0,0,0,.16);
+}
+
+.button-primary {
+  border-color: rgba(255, 239, 203, .42);
+  background: linear-gradient(125deg, #f3d99e 0%, #dfb96f 52%, #c99d58 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.42),
+    inset 0 -1px 0 rgba(110,73,29,.24),
+    0 10px 26px rgba(199,151,75,.20),
+    0 2px 7px rgba(0,0,0,.20);
+}
+
+.button-primary:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.48),
+    0 14px 34px rgba(199,151,75,.25),
+    0 0 22px rgba(231,189,114,.12);
+}
+
+.button-secondary {
+  border-color: rgba(231,189,114,.34);
+  background: linear-gradient(145deg, rgba(255,255,255,.085), rgba(255,255,255,.018));
+  box-shadow:
+    inset 1px 1px 0 rgba(255,255,255,.10),
+    inset -1px -1px 0 rgba(0,0,0,.22),
+    7px 9px 20px rgba(0,0,0,.18);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.contact-band {
+  border: 1px solid rgba(231,189,114,.22);
+  border-radius: 24px;
+  background:
+    radial-gradient(ellipse at 88% 14%, rgba(231,189,114,.10), transparent 42%),
+    linear-gradient(145deg, rgba(255,255,255,.07), rgba(255,255,255,.015)),
+    rgba(9, 23, 36, .68);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.09),
+    inset 0 -1px 0 rgba(0,0,0,.23),
+    0 22px 55px rgba(0,0,0,.20);
+  -webkit-backdrop-filter: blur(20px) saturate(130%);
+  backdrop-filter: blur(20px) saturate(130%);
+}
+
+.faq-item {
+  border-radius: 14px;
+  padding-inline: 18px;
+}
+
+.faq-item[open] {
+  border-color: rgba(245,217,157,.40);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.11),
+    inset 0 0 24px rgba(231,189,114,.035),
+    0 14px 32px rgba(0,0,0,.17);
+}
+
+.listening-mood-choice[aria-pressed="true"] {
+  border-color: rgba(245,217,157,.68);
+  background: linear-gradient(145deg, rgba(231,189,114,.16), rgba(255,255,255,.035));
+  box-shadow:
+    inset 1px 1px 0 rgba(255,255,255,.13),
+    inset -1px -1px 0 rgba(0,0,0,.22),
+    0 12px 28px rgba(0,0,0,.20),
+    0 0 22px rgba(231,189,114,.06);
+}
+
+.listen-note-toggle {
+  border-color: rgba(231,189,114,.36);
+  background: linear-gradient(145deg, rgba(255,255,255,.075), rgba(255,255,255,.012));
+  box-shadow:
+    inset 1px 1px 0 rgba(255,255,255,.10),
+    inset -1px -1px 0 rgba(0,0,0,.24),
+    4px 5px 13px rgba(0,0,0,.17);
+}
+
+.closing {
+  border-top: 1px solid rgba(231,189,114,.20);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(231,189,114,.075), transparent 42%),
+    linear-gradient(160deg, #091827, #050d17 72%);
+}
+
+@media (max-width: 760px) {
+  .site-header {
+    background: rgba(5, 14, 24, .84);
+    -webkit-backdrop-filter: blur(16px) saturate(125%);
+    backdrop-filter: blur(16px) saturate(125%);
+  }
+
+  .hero-caption {
+    left: 12px;
+    right: 12px;
+    bottom: 14px;
+    padding: 10px 12px;
+    border-radius: 11px;
+  }
+
+  .track-card,
+  .approach-card,
+  .pathway-card,
+  .repertoire-card,
+  .collection-card,
+  .social-card,
+  .faq-item,
+  .studio-detail,
+  .listening-result,
+  .listening-mood-choice,
+  .listening-track,
+  .artist-extra-manifesto,
+  .contact-band {
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav a,
+  .track-card,
+  .approach-card,
+  .pathway-card,
+  .repertoire-card,
+  .collection-card,
+  .social-card,
+  .listening-track,
+  .listening-mood-choice,
+  .button {
+    transition: none !important;
+  }
+
+  .track-card:hover,
+  .approach-card:hover,
+  .pathway-card:hover,
+  .repertoire-card:hover,
+  .collection-card:hover,
+  .social-card:hover,
+  .listening-track:hover,
+  .listening-mood-choice:hover,
+  .button:hover {
+    transform: none !important;
+  }
+}
