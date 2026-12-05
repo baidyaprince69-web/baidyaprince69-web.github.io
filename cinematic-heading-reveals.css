@@ -29,11 +29,11 @@
 .hero h1 .cinematic-type-line {
   color: inherit;
   font-style: normal;
-  text-shadow: none;
+  text-shadow: inherit;
 }
 
 /* A fine copper-gold underline glides beneath the editorial heading after arrival. */
-.cinematic-type-ready::after {
+h2.cinematic-type-ready::after {
   content: "";
   display: block;
   width: clamp(38px, 7vw, 76px);
@@ -52,7 +52,7 @@
   display: none;
 }
 
-.cinematic-type-ready.is-cinematic-type-visible::after {
+h2.cinematic-type-ready.is-cinematic-type-visible::after {
   opacity: .78;
   transform: scaleX(1);
 }
