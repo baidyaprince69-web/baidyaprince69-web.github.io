@@ -115,6 +115,67 @@
   }
 
   states = controls.map(makeState);
+  var portraitStates = [];
+
+  function setupPortraitLight() {
+    var portraits = Array.prototype.slice.call(
+      document.querySelectorAll("#artist .artist-photo")
+    );
+
+    portraits.forEach(function (figure) {
+      if (figure.querySelector(".artist-photo-liquid-light")) return;
+
+      var light = document.createElement("span");
+      light.className = "artist-photo-liquid-light";
+      light.setAttribute("aria-hidden", "true");
+
+      var caption = figure.querySelector("figcaption");
+      figure.insertBefore(light, caption || null);
+
+      var state = {
+        figure: figure,
+        light: light,
+        hovered: false,
+        current: { x: 50, y: 50, strength: 0 },
+        target: { x: 50, y: 50, strength: 0 },
+        velocity: { x: 0, y: 0, strength: 0 }
+      };
+
+      function aimAtPointer(event) {
+        var rect = figure.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+
+        state.target.x = clamp(((event.clientX - rect.left) / rect.width) * 100, 0, 100);
+        state.target.y = clamp(((event.clientY - rect.top) / rect.height) * 100, 0, 100);
+        state.target.strength = 1;
+        figure.classList.add("is-portrait-lit");
+        wake();
+      }
+
+      figure.addEventListener("pointerenter", function (event) {
+        if (event.pointerType === "touch") return;
+        state.hovered = true;
+        aimAtPointer(event);
+      });
+
+      figure.addEventListener("pointermove", function (event) {
+        if (event.pointerType === "touch") return;
+        state.hovered = true;
+        aimAtPointer(event);
+      });
+
+      figure.addEventListener("pointerleave", function (event) {
+        if (event.pointerType === "touch") return;
+        state.hovered = false;
+        state.target.x = 50;
+        state.target.y = 50;
+        state.target.strength = 0;
+        wake();
+      });
+
+      portraitStates.push(state);
+    });
+  }
 
   function setPointerTarget(state, event) {
     var rect = state.element.getBoundingClientRect();
@@ -147,6 +208,8 @@
   function wake() {
     if (!frameId) frameId = window.requestAnimationFrame(tick);
   }
+
+  setupPortraitLight();
 
   function spring(state, key) {
     var current = state.current[key];
@@ -205,6 +268,22 @@
         moving = true;
       } else if (!state.hovered && !state.pressed && !state.focused) {
         state.element.classList.remove("is-liquid-active");
+      }
+    });
+
+    portraitStates.forEach(function (state) {
+      spring(state, "x");
+      spring(state, "y");
+      spring(state, "strength");
+
+      state.light.style.setProperty("--portrait-liquid-x", state.current.x.toFixed(2) + "%");
+      state.light.style.setProperty("--portrait-liquid-y", state.current.y.toFixed(2) + "%");
+      state.light.style.setProperty("--portrait-liquid-strength", state.current.strength.toFixed(3));
+
+      if (!isSettled(state)) {
+        moving = true;
+      } else if (!state.hovered) {
+        state.figure.classList.remove("is-portrait-lit");
       }
     });
 
@@ -278,6 +357,12 @@
       state.focused = false;
       returnToRest(state);
       state.element.classList.remove("is-liquid-pressed");
+    });
+    portraitStates.forEach(function (state) {
+      state.hovered = false;
+      state.target.x = 50;
+      state.target.y = 50;
+      state.target.strength = 0;
     });
     wake();
   }
