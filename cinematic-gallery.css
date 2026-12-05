@@ -1,0 +1,76 @@
+/* ==========================================================================
+   CINEMATIC PERFORMANCE GALLERY — scroll-linked depth and editorial reveals
+   The existing six performance cards remain the source of content and links.
+   ========================================================================== */
+
+/* Individual image planes move independently; card geometry and click targets
+   are unchanged. Individual translate/scale preserve the existing hover transform. */
+#performances .track-card .track-image img {
+  translate: 0 var(--performance-image-y, 0px);
+  scale: var(--performance-image-scale, 1.018);
+}
+
+/* Animate the copy only after the existing card reveal has begun. */
+#performances.has-cinematic-gallery .track-card .track-copy {
+  opacity: 0;
+  translate: 0 13px;
+}
+
+#performances.has-cinematic-gallery .track-card.is-gallery-visible .track-copy {
+  animation: performance-copy-arrive .58s cubic-bezier(.2,.72,.2,1) both;
+  animation-delay: var(--gallery-stagger, 0ms);
+}
+
+@keyframes performance-copy-arrive {
+  from {
+    opacity: 0;
+    translate: 0 13px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* Three-column desktop composition: reveal in small editorial groups. */
+#performances .track-card:nth-child(3n + 1) { --gallery-stagger: 0ms; }
+#performances .track-card:nth-child(3n + 2) { --gallery-stagger: 75ms; }
+#performances .track-card:nth-child(3n) { --gallery-stagger: 150ms; }
+
+#performances .track-card.is-gallery-active .track-image img {
+  /* Scroll variables are updated per frame; avoid repeatedly restarting the
+     original hover transition while retaining its filter transition. */
+  transition: filter .65s ease;
+}
+
+/* Preserve the established 1.045 hover zoom on top of the scroll depth. */
+@media (hover: hover) and (pointer: fine) {
+  #performances .track-card:hover .track-image img {
+    scale: calc(var(--performance-image-scale, 1.018) * 1.045);
+  }
+}
+
+/* Tablet layout uses two-card reveal beats. */
+@media (max-width: 980px) {
+  #performances .track-card:nth-child(2n + 1) { --gallery-stagger: 0ms; }
+  #performances .track-card:nth-child(2n) { --gallery-stagger: 90ms; }
+}
+
+/* Mobile is a single column: each card arrives without an artificial wait. */
+@media (max-width: 760px) {
+  #performances .track-card { --gallery-stagger: 0ms; }
+}
+
+/* Reduced-motion visitors retain the unanimated original gallery. */
+@media (prefers-reduced-motion: reduce) {
+  #performances .track-card .track-image img {
+    translate: none !important;
+    scale: 1 !important;
+  }
+
+  #performances.has-cinematic-gallery .track-card .track-copy {
+    opacity: 1 !important;
+    translate: none !important;
+    animation: none !important;
+  }
+}
