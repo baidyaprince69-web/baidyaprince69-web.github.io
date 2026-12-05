@@ -65,22 +65,6 @@
   #instrument.has-otto-product-transition .instrument-svg {
     transform-origin: 50% 50%;
   }
-
-  #instrument.has-otto-product-transition .instrument-svg .part-scroll {
-    transform: translateY(calc(var(--otto-scroll-shift, 0px) * .65));
-  }
-
-  #instrument.has-otto-product-transition .instrument-svg .part-fingerboard {
-    transform: translateX(calc(var(--otto-fingerboard-shift, 0px) * .65));
-  }
-
-  #instrument.has-otto-product-transition .instrument-svg .part-bridge {
-    transform: translateY(calc(var(--otto-bridge-shift, 0px) * .65));
-  }
-
-  #instrument.has-otto-product-transition .instrument-svg .part-fholes {
-    transform: translateY(calc(var(--otto-fholes-shift, 0px) * .65));
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
