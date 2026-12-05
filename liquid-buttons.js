@@ -108,6 +108,35 @@
   setupSectionMarker();
   setupLiquidSectionSeams();
 
+  /* Add decorative light layers even for reduced-motion visitors.
+     Their static appearance is controlled by CSS; pointer movement is optional. */
+  var peripheralSurfaceElements = [];
+
+  function setupPeripheralSurfaceMarkup() {
+    var surfaces = [
+      { selector: ".social-section .social-card", className: "liquid-social-glow" },
+      { selector: ".contact-band", className: "liquid-contact-glow" }
+    ];
+
+    surfaces.forEach(function (surface) {
+      Array.prototype.forEach.call(
+        document.querySelectorAll(surface.selector),
+        function (element) {
+          var glow = element.querySelector("." + surface.className);
+          if (!glow) {
+            glow = document.createElement("span");
+            glow.className = surface.className;
+            glow.setAttribute("aria-hidden", "true");
+            element.appendChild(glow);
+          }
+          peripheralSurfaceElements.push({ element: element, glow: glow });
+        }
+      );
+    });
+  }
+
+  setupPeripheralSurfaceMarkup();
+
   if (reducedMotion || !window.requestAnimationFrame) return;
 
   var controls = Array.prototype.slice.call(
@@ -167,6 +196,7 @@
   var portraitStates = [];
   var listeningSurfaceStates = [];
   var listeningSurfaceObserver = null;
+  var peripheralSurfaceStates = [];
 
   function addListeningSurface(element) {
     if (!element || element.querySelector(".liquid-listening-glow")) return;
@@ -244,6 +274,40 @@
     }
   }
 
+  function setupPeripheralSurfaceInteractions() {
+    peripheralSurfaceElements.forEach(function (surface) {
+      var state = {
+        element: surface.element,
+        glow: surface.glow,
+        current: { x: 50, y: 50, strength: 0 },
+        target: { x: 50, y: 50, strength: 0 },
+        velocity: { x: 0, y: 0, strength: 0 }
+      };
+
+      function aimAtPointer(event) {
+        if (event.pointerType === "touch") return;
+        var rect = state.element.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+
+        state.target.x = clamp(((event.clientX - rect.left) / rect.width) * 100, 0, 100);
+        state.target.y = clamp(((event.clientY - rect.top) / rect.height) * 100, 0, 100);
+        state.target.strength = 1;
+        wake();
+      }
+
+      state.element.addEventListener("pointerenter", aimAtPointer);
+      state.element.addEventListener("pointermove", aimAtPointer);
+      state.element.addEventListener("pointerleave", function (event) {
+        if (event.pointerType === "touch") return;
+        state.target.x = 50;
+        state.target.y = 50;
+        state.target.strength = 0;
+        wake();
+      });
+
+      peripheralSurfaceStates.push(state);
+    });
+  }
 
   function setupPortraitLight() {
     var portraits = Array.prototype.slice.call(
@@ -339,6 +403,7 @@
 
   setupPortraitLight();
   setupListeningSurfaces();
+  setupPeripheralSurfaceInteractions();
 
   function spring(state, key) {
     var current = state.current[key];
@@ -432,6 +497,18 @@
       }
     });
 
+    peripheralSurfaceStates.forEach(function (state) {
+      spring(state, "x");
+      spring(state, "y");
+      spring(state, "strength");
+
+      state.glow.style.setProperty("--peripheral-liquid-x", state.current.x.toFixed(2) + "%");
+      state.glow.style.setProperty("--peripheral-liquid-y", state.current.y.toFixed(2) + "%");
+      state.glow.style.setProperty("--peripheral-liquid-strength", state.current.strength.toFixed(3));
+
+      if (!isSettled(state)) moving = true;
+    });
+
     frameId = moving ? window.requestAnimationFrame(tick) : 0;
   }
 
@@ -511,6 +588,11 @@
     });
     listeningSurfaceStates.forEach(function (state) {
       state.hovered = false;
+      state.target.x = 50;
+      state.target.y = 50;
+      state.target.strength = 0;
+    });
+    peripheralSurfaceStates.forEach(function (state) {
       state.target.x = 50;
       state.target.y = 50;
       state.target.strength = 0;
