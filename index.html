@@ -843,12 +843,14 @@
   <link rel="stylesheet" href="/cinematic-gallery.css?v=20261205-cinematic-gallery-1">
   <link rel="stylesheet" href="/instrument-experience.css?v=20261205-instrument-experience-1">
   <link rel="stylesheet" href="/studio-signal-flow.css?v=20261205-studio-signal-flow-1">
+  <link rel="stylesheet" href="/listening-visual-lab.css?v=20261205-listening-visual-lab-1">
   <script src="/artist-home-interactions.js?v=20261101" defer></script>
   <script src="/liquid-buttons.js?v=20261205-liquid-footer-1" defer></script>
   <script src="/cinematic-scroll.js?v=20261205-cinematic-scroll-1" defer></script>
   <script src="/cinematic-gallery.js?v=20261205-cinematic-gallery-1" defer></script>
   <script src="/instrument-experience.js?v=20261205-instrument-experience-1" defer></script>
   <script src="/studio-signal-flow.js?v=20261205-studio-signal-flow-1" defer></script>
+  <script src="/listening-visual-lab.js?v=20261205-listening-visual-lab-1" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -1498,6 +1500,130 @@
             </div>
           </details>
         </div>
+        <section class="listen-visual-lab" id="listen-visual-lab" aria-labelledby="listen-visual-title" data-reveal>
+          <div class="listen-visual-heading">
+            <div>
+              <p class="eyebrow">A musical phrase, seen from the inside</p>
+              <h3 id="listen-visual-title">The shape of <em>what you hear.</em></h3>
+            </div>
+            <p>Choose a listening detail to see how a melody can move, speak, grow and occupy space.</p>
+          </div>
+
+          <div class="listen-visual-controls" role="group" aria-label="Choose a musical listening detail">
+            <button class="listen-visual-control" type="button" data-listen-visual="phrasing" aria-pressed="true"><span>01</span> Phrasing</button>
+            <button class="listen-visual-control" type="button" data-listen-visual="articulation" aria-pressed="false"><span>02</span> Articulation</button>
+            <button class="listen-visual-control" type="button" data-listen-visual="dynamics" aria-pressed="false"><span>03</span> Dynamics</button>
+            <button class="listen-visual-control" type="button" data-listen-visual="space" aria-pressed="false"><span>04</span> Space</button>
+          </div>
+
+          <div class="listen-visual-stage" data-visual-stage="phrasing">
+            <div class="listen-visual-canvas">
+              <div class="listen-visual-canvas-meta">
+                <span>VP / Listening study 001</span>
+                <span>Contour · articulation · energy · depth</span>
+              </div>
+
+              <svg class="listen-visual-svg" viewBox="0 0 920 300" role="img" aria-labelledby="listen-visual-svg-title listen-visual-svg-desc">
+                <title id="listen-visual-svg-title">Illustrative visual study of a musical phrase</title>
+                <desc id="listen-visual-svg-desc">A schematic graphic that changes to explain melodic phrasing, bow articulation, musical dynamics and acoustic space. It is not a recording or a measured audio waveform.</desc>
+                <defs>
+                  <linearGradient id="listenPhraseGradient" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="#9c7052"/>
+                    <stop offset=".48" stop-color="#e7ca91"/>
+                    <stop offset="1" stop-color="#9eaa8e"/>
+                  </linearGradient>
+                  <linearGradient id="listenDynamicGradient" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#e7ca91" stop-opacity=".78"/>
+                    <stop offset="1" stop-color="#9eaa8e" stop-opacity=".02"/>
+                  </linearGradient>
+                </defs>
+
+                <g aria-hidden="true">
+                  <path class="visual-grid-line" d="M70 32V262 M170 32V262 M270 32V262 M370 32V262 M470 32V262 M570 32V262 M670 32V262 M770 32V262 M870 32V262"/>
+                  <path class="visual-grid-line" d="M70 60H870 M70 110H870 M70 160H870 M70 210H870 M70 260H870"/>
+                  <path class="visual-axis" d="M70 260H870"/>
+                  <text class="visual-axis-label" x="70" y="286">BEGIN</text>
+                  <text class="visual-axis-label" x="470" y="286" text-anchor="middle">MUSICAL TIME →</text>
+                  <text class="visual-axis-label" x="870" y="286" text-anchor="end">RESOLVE</text>
+                </g>
+
+                <g class="visual-phrase">
+                  <path class="visual-phrase-line" d="M72 190 C132 190 153 166 205 143 C254 121 277 117 320 140 C367 164 385 201 437 180 C491 158 520 98 577 91 C634 84 660 136 702 158 C748 184 789 152 848 123"/>
+                  <path class="visual-phrase-trace" d="M72 190 C132 190 153 166 205 143 C254 121 277 117 320 140 C367 164 385 201 437 180 C491 158 520 98 577 91 C634 84 660 136 702 158 C748 184 789 152 848 123"/>
+                  <g>
+                    <circle class="visual-note-point" cx="72" cy="190" r="6"/>
+                    <circle class="visual-note-point" cx="205" cy="143" r="6"/>
+                    <circle class="visual-note-point" cx="320" cy="140" r="6"/>
+                    <circle class="visual-note-point" cx="437" cy="180" r="6"/>
+                    <circle class="visual-note-point" cx="577" cy="91" r="6"/>
+                    <circle class="visual-note-point" cx="702" cy="158" r="6"/>
+                    <circle class="visual-note-point" cx="848" cy="123" r="6"/>
+                  </g>
+                  <path class="visual-breath-mark" d="M397 198L397 216 M414 193L414 211 M726 176L726 194"/>
+                  <text class="visual-note-label" x="72" y="224">BEGIN</text>
+                  <text class="visual-note-label" x="577" y="64" text-anchor="middle">ARRIVAL</text>
+                  <text class="visual-note-label" x="848" y="101" text-anchor="end">RELEASE</text>
+                </g>
+
+                <g class="visual-articulation">
+                  <path class="articulation-guide" d="M75 170H850"/>
+                  <path class="articulation-slur" d="M82 151C160 66 258 66 336 151"/>
+                  <path class="articulation-slur" d="M535 151C620 66 720 66 802 151"/>
+                  <g>
+                    <circle class="articulation-note" cx="95" cy="170" r="8"/>
+                    <circle class="articulation-note" cx="170" cy="170" r="8"/>
+                    <circle class="articulation-note" cx="245" cy="170" r="8"/>
+                    <circle class="articulation-note" cx="320" cy="170" r="8"/>
+                    <circle class="articulation-note" cx="545" cy="170" r="8"/>
+                    <circle class="articulation-note" cx="625" cy="170" r="8"/>
+                    <circle class="articulation-note" cx="705" cy="170" r="8"/>
+                    <circle class="articulation-note" cx="785" cy="170" r="8"/>
+                  </g>
+                  <path class="articulation-stem" d="M95 161V120 M170 161V120 M245 161V120 M320 161V120 M545 161V120 M625 161V120 M705 161V120 M785 161V120"/>
+                  <path class="articulation-guide" d="M95 205H320 M545 205H785"/>
+                  <text class="articulation-label" x="207" y="242" text-anchor="middle">CONNECTED GESTURE</text>
+                  <text class="articulation-label" x="665" y="242" text-anchor="middle">CLEAR NOTE ATTACKS</text>
+                  <path class="articulation-guide" d="M410 115V225 M430 115V225 M450 115V225 M470 115V225"/>
+                  <text class="articulation-label" x="440" y="95" text-anchor="middle">BOW CHANGE</text>
+                </g>
+
+                <g class="visual-dynamics">
+                  <path class="dynamic-guide" d="M75 210H850 M75 110H850"/>
+                  <path class="dynamic-fill" d="M75 210 C150 210 198 202 260 185 C332 164 373 92 470 76 C566 60 617 116 682 151 C742 183 791 192 850 192 L850 210Z"/>
+                  <path class="dynamic-line" d="M75 210 C150 210 198 202 260 185 C332 164 373 92 470 76 C566 60 617 116 682 151 C742 183 791 192 850 192"/>
+                  <text class="dynamic-label" x="90" y="238">p</text>
+                  <text class="dynamic-label" x="470" y="54" text-anchor="middle">f</text>
+                  <text class="dynamic-label" x="835" y="221" text-anchor="end">p</text>
+                  <text class="visual-axis-label" x="180" y="170">GROW</text>
+                  <text class="visual-axis-label" x="470" y="100" text-anchor="middle">HOLD</text>
+                  <text class="visual-axis-label" x="760" y="166" text-anchor="middle">EASE</text>
+                </g>
+
+                <g class="visual-space">
+                  <path class="space-echo" d="M75 164 C140 164 172 106 238 106 S336 219 418 175 S520 70 594 80 S710 202 850 128"/>
+                  <path class="space-echo" d="M75 164 C140 164 172 106 238 106 S336 219 418 175 S520 70 594 80 S710 202 850 128" transform="translate(0 19)"/>
+                  <path class="space-echo" d="M75 164 C140 164 172 106 238 106 S336 219 418 175 S520 70 594 80 S710 202 850 128" transform="translate(0 38)"/>
+                  <path class="space-echo" d="M75 164 C140 164 172 106 238 106 S336 219 418 175 S520 70 594 80 S710 202 850 128" transform="translate(0 57)"/>
+                  <path class="space-direct" d="M75 164 C140 164 172 106 238 106 S336 219 418 175 S520 70 594 80 S710 202 850 128"/>
+                  <text class="space-label" x="95" y="75">DIRECT SOUND</text>
+                  <text class="space-label" x="850" y="242" text-anchor="end">ROOM / REVERB TAIL</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="listen-visual-readout" aria-live="polite" aria-atomic="true">
+              <span class="listen-visual-readout-index" data-listen-index>01</span>
+              <div class="listen-visual-readout-copy">
+                <small data-listen-kicker>CONTOUR / MUSICAL SENTENCE</small>
+                <h4 data-listen-title>Let the melody breathe.</h4>
+                <p data-listen-copy>A phrase has a direction: it begins, gathers movement, reaches a point of arrival and settles. The small gaps are part of the music too. They give the listener room to understand one musical thought before the next begins.</p>
+              </div>
+              <span class="listen-visual-readout-tag" data-listen-tag>RISE · ARRIVE · RELEASE</span>
+            </div>
+          </div>
+
+          <p class="listen-visual-footnote">Illustrative musical diagrams, not a measured audio waveform or a substitute for listening to the recording. The original listening notes above remain available.</p>
+        </section>
       </div>
     </section>
 
