@@ -10,9 +10,8 @@
   if (motionPreference && motionPreference.matches) return;
 
   var frameId = 0;
-  var lastProgress = -1;
+  var lastSeparation = -1;
   var transitionVariables = [
-    "--otto-progress",
     "--otto-separation",
     "--otto-svg-opacity",
     "--otto-svg-scale",
@@ -26,6 +25,11 @@
 
   function clamp(value, min, max) {
     return Math.max(min, Math.min(max, value));
+  }
+
+  function smooth(value) {
+    var t = clamp(value, 0, 1);
+    return t * t * (3 - 2 * t);
   }
 
   function setVariable(name, value) {
@@ -46,34 +50,57 @@
     var rect = section.getBoundingClientRect();
 
     /*
-      The timeline spans the entire chapter crossing the viewport:
-      0 = chapter just entering, .5 = chapter centred, 1 = chapter leaving.
-      This produces a real assemble-then-disassemble arc. Since it is tied to
-      scroll position, scrolling upward reverses the same sequence precisely.
+      ENTRANCE: begin as soon as the top edge enters the lower viewport.
+      ASSEMBLED HOLD: stay together while the section occupies the viewport.
+      EXIT: separate only as the bottom edge leaves the viewport.
+
+      The same absolute scroll geometry is used in both directions, so
+      scrolling upward exactly retraces the animation.
     */
-    var progress = clamp(
-      (viewportHeight - rect.top) /
-        Math.max(viewportHeight + rect.height, 1),
+    var entryStart = viewportHeight * 0.98;
+    var entryFinish = viewportHeight * 0.34;
+    /* Keep a short assembled hold even on unusually short viewports. */
+    var exitStart = Math.min(
+      viewportHeight * 0.98,
+      viewportHeight * 0.34 + rect.height - viewportHeight * 0.15
+    );
+    exitStart = Math.max(viewportHeight * 0.20, exitStart);
+    var exitFinish = Math.max(
       0,
-      1
+      exitStart - viewportHeight * 0.64
     );
 
-    if (Math.abs(progress - lastProgress) < 0.001) return;
-    lastProgress = progress;
+    var entryProgress = smooth(
+      (entryStart - rect.top) /
+        Math.max(entryStart - entryFinish, 1)
+    );
 
-    var separation = Math.abs(progress - 0.5) * 2;
-    var easedSeparation = separation * separation * (3 - 2 * separation);
-    var assembled = 1 - easedSeparation;
+    var exitProgress = smooth(
+      (exitStart - rect.bottom) /
+        Math.max(exitStart - exitFinish, 1)
+    );
 
-    setVariable("--otto-progress", progress.toFixed(4));
-    setVariable("--otto-separation", easedSeparation.toFixed(4));
-    setVariable("--otto-svg-opacity", (0.96 + assembled * 0.04).toFixed(3));
+    var separation;
+    if (entryProgress < 1) {
+      separation = 1 - entryProgress;
+    } else {
+      separation = exitProgress;
+    }
+
+    separation = clamp(separation, 0, 1);
+    if (Math.abs(separation - lastSeparation) < 0.001) return;
+    lastSeparation = separation;
+
+    var assembled = 1 - separation;
+
+    setVariable("--otto-separation", separation.toFixed(4));
+    setVariable("--otto-svg-opacity", (0.98 + assembled * 0.02).toFixed(3));
     setVariable("--otto-svg-scale", (0.955 + assembled * 0.045).toFixed(4));
-    setVariable("--otto-scroll-shift", (-72 * easedSeparation).toFixed(2) + "px");
-    setVariable("--otto-fingerboard-shift", (64 * easedSeparation).toFixed(2) + "px");
-    setVariable("--otto-strings-scale", (1 - 0.18 * easedSeparation).toFixed(4));
-    setVariable("--otto-bridge-shift", (48 * easedSeparation).toFixed(2) + "px");
-    setVariable("--otto-fholes-shift", (34 * easedSeparation).toFixed(2) + "px");
+    setVariable("--otto-scroll-shift", (-72 * separation).toFixed(2) + "px");
+    setVariable("--otto-fingerboard-shift", (64 * separation).toFixed(2) + "px");
+    setVariable("--otto-strings-scale", (1 - 0.18 * separation).toFixed(4));
+    setVariable("--otto-bridge-shift", (48 * separation).toFixed(2) + "px");
+    setVariable("--otto-fholes-shift", (34 * separation).toFixed(2) + "px");
     setVariable("--otto-callout-opacity", (0.38 + assembled * 0.62).toFixed(3));
   }
 
