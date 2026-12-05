@@ -1,0 +1,98 @@
+/* ==========================================================================
+   CINEMATIC HEADING REVEALS — line-led editorial typography
+   Text and semantics remain intact; only existing heading children are wrapped.
+   ========================================================================== */
+
+.cinematic-type-ready .cinematic-type-line {
+  display: block;
+  width: 100%;
+  opacity: 0;
+  clip-path: inset(0 0 100% 0);
+  transform: translate3d(0, .32em, 0);
+  filter: blur(3px);
+  transition:
+    opacity .62s ease,
+    clip-path .82s cubic-bezier(.19, .72, .2, 1),
+    transform .82s cubic-bezier(.19, .72, .2, 1),
+    filter .82s cubic-bezier(.19, .72, .2, 1);
+  transition-delay: calc(var(--cinematic-type-line-index, 0) * 115ms);
+}
+
+.cinematic-type-ready.is-cinematic-type-visible .cinematic-type-line {
+  opacity: 1;
+  clip-path: inset(0 0 -0.08em 0);
+  transform: translate3d(0, 0, 0);
+  filter: blur(0);
+}
+
+/* The original gold italic second hero line stays styled; only the wrapper resets. */
+.hero h1 .cinematic-type-line {
+  color: inherit;
+  font-style: normal;
+  text-shadow: inherit;
+}
+
+/* A fine copper-gold underline glides beneath the editorial heading after arrival. */
+h2.cinematic-type-ready::after {
+  content: "";
+  display: block;
+  width: clamp(38px, 7vw, 76px);
+  height: 1px;
+  margin-top: .28em;
+  opacity: 0;
+  transform: scaleX(.15);
+  transform-origin: left center;
+  background: linear-gradient(90deg, #a97855, #e7ca91, rgba(145, 161, 132, .2));
+  transition: opacity .55s ease, transform .72s cubic-bezier(.2, .7, .2, 1);
+  transition-delay: 220ms;
+}
+
+/* Keep the hero display type clean: its own composition already has a focal rule. */
+.hero h1.cinematic-type-ready::after {
+  display: none;
+}
+
+h2.cinematic-type-ready.is-cinematic-type-visible::after {
+  opacity: .78;
+  transform: scaleX(1);
+}
+
+/* Larger cards already have their own entrance; use a shorter, quieter type reveal. */
+.track-copy h3.cinematic-type-ready .cinematic-type-line,
+.approach-card h3.cinematic-type-ready .cinematic-type-line,
+.pathway-card h3.cinematic-type-ready .cinematic-type-line,
+.studio-detail h3.cinematic-type-ready .cinematic-type-line,
+.repertoire-card h3.cinematic-type-ready .cinematic-type-line {
+  transition-duration: .58s;
+}
+
+/* Narrow screens: reduce the lift and stagger so text never feels delayed. */
+@media (max-width: 760px) {
+  .cinematic-type-ready .cinematic-type-line {
+    transform: translate3d(0, .2em, 0);
+    filter: blur(2px);
+    transition-duration: .68s;
+    transition-delay: calc(var(--cinematic-type-line-index, 0) * 75ms);
+  }
+
+  h2.cinematic-type-ready::after {
+    margin-top: .22em;
+  }
+}
+
+/* Respect motion preferences without hiding or clipping a single character. */
+@media (prefers-reduced-motion: reduce) {
+  .cinematic-type-ready .cinematic-type-line {
+    opacity: 1 !important;
+    clip-path: none !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+
+  h2.cinematic-type-ready::after {
+    opacity: .78;
+    transform: none;
+    transition: none !important;
+  }
+}
