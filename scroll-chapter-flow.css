@@ -1,0 +1,86 @@
+/* ==========================================================================
+   SCROLL CHAPTER FLOW — restrained section-to-section handoff
+   Progress follows the visitor's scroll position; no forced snapping or waits.
+   ========================================================================== */
+
+@keyframes vp-chapter-arrive {
+  from {
+    opacity: .92;
+    transform: translate3d(0, 22px, 0) scale(.994);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/*
+  One visual/content group per chapter moves into place as its section arrives.
+  The heading remains readable; the transition is not a page-wide curtain.
+*/
+@supports (animation-timeline: view()) {
+  #artist .artist-grid,
+  #approach .approach-heading,
+  #approach .approach-grid,
+  #instrument .instrument-stage,
+  #repertoire .repertoire-grid,
+  #performances .track-grid,
+  #discover .listening-journey-layout,
+  .collection-wrap .collection-card,
+  #studio .studio-grid,
+  #studio-signal-lab .studio-signal-console,
+  #listen-closer .listen-notes,
+  #listen-visual-lab .listen-visual-canvas,
+  #faq .faq-list,
+  #contact,
+  #connect .social-grid {
+    animation: vp-chapter-arrive 1s linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 44%;
+  }
+}
+
+/* Small screens keep the same handoff with less travel. */
+@media (max-width: 760px) {
+  @supports (animation-timeline: view()) {
+    #artist .artist-grid,
+    #approach .approach-heading,
+    #approach .approach-grid,
+    #instrument .instrument-stage,
+    #repertoire .repertoire-grid,
+    #performances .track-grid,
+    #discover .listening-journey-layout,
+    .collection-wrap .collection-card,
+    #studio .studio-grid,
+    #studio-signal-lab .studio-signal-console,
+    #listen-closer .listen-notes,
+    #listen-visual-lab .listen-visual-canvas,
+    #faq .faq-list,
+    #contact,
+    #connect .social-grid {
+      animation-range: entry 0% entry 36%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #artist .artist-grid,
+  #approach .approach-heading,
+  #approach .approach-grid,
+  #instrument .instrument-stage,
+  #repertoire .repertoire-grid,
+  #performances .track-grid,
+  #discover .listening-journey-layout,
+  .collection-wrap .collection-card,
+  #studio .studio-grid,
+  #studio-signal-lab .studio-signal-console,
+  #listen-closer .listen-notes,
+  #listen-visual-lab .listen-visual-canvas,
+  #faq .faq-list,
+  #contact,
+  #connect .social-grid {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
