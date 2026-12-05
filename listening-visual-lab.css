@@ -1,0 +1,493 @@
+/* ==========================================================================
+   LISTENING VISUAL LAB — a musical phrase, explained through motion and form
+   Schematic visualisations only; no fake audio waveform or audio playback.
+   ========================================================================== */
+
+.listen-visual-lab {
+  position: relative;
+  margin-top: clamp(52px, 7vw, 86px);
+  padding: clamp(25px, 4.2vw, 48px);
+  overflow: hidden;
+  border: 1px solid rgba(215, 181, 121, .25);
+  background:
+    radial-gradient(ellipse at 84% 0%, rgba(183, 123, 91, .15), transparent 34rem),
+    radial-gradient(ellipse at 10% 100%, rgba(135, 148, 119, .10), transparent 28rem),
+    linear-gradient(135deg, #1d1914 0%, #111614 58%, #0d1516 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 246, 225, .065),
+    0 24px 58px rgba(0, 0, 0, .18);
+}
+
+.listen-visual-lab::before,
+.listen-visual-lab::after {
+  content: "";
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  pointer-events: none;
+}
+
+.listen-visual-lab::before {
+  top: 10px;
+  left: 10px;
+  border-top: 1px solid rgba(224, 193, 142, .46);
+  border-left: 1px solid rgba(224, 193, 142, .46);
+}
+
+.listen-visual-lab::after {
+  right: 10px;
+  bottom: 10px;
+  border-right: 1px solid rgba(224, 193, 142, .34);
+  border-bottom: 1px solid rgba(224, 193, 142, .34);
+}
+
+.listen-visual-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 27px;
+}
+
+.listen-visual-heading .eyebrow {
+  margin-bottom: 9px;
+  color: #d9b77b;
+}
+
+.listen-visual-heading h3 {
+  margin: 0;
+  color: #f1e7d6;
+  font: 500 clamp(30px, 3.8vw, 46px)/1.02 var(--serif, Georgia, serif);
+  letter-spacing: -.025em;
+}
+
+.listen-visual-heading h3 em {
+  color: #d9b77b;
+  font-weight: 500;
+}
+
+.listen-visual-heading > p {
+  max-width: 340px;
+  margin: 0 0 3px;
+  color: #bcb1a2;
+  font-size: 10px;
+  line-height: 1.85;
+}
+
+.listen-visual-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(18px, 3vw, 34px);
+  margin-bottom: 18px;
+  border-bottom: 1px solid rgba(215, 181, 121, .19);
+}
+
+.listen-visual-control {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  min-height: 45px;
+  padding: 0 0 12px;
+  border: 0;
+  color: #a69a89;
+  background: transparent;
+  font: 700 10px/1 var(--sans, Arial, sans-serif);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color .22s ease;
+}
+
+.listen-visual-control span {
+  color: #877c6d;
+  font-size: 8px;
+  letter-spacing: .14em;
+  transition: color .22s ease;
+}
+
+.listen-visual-control::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  transform: scaleX(0);
+  transform-origin: left center;
+  background: linear-gradient(90deg, #a97855, #e7ca91);
+  transition: transform .24s ease;
+}
+
+.listen-visual-control:hover,
+.listen-visual-control:focus-visible,
+.listen-visual-control[aria-pressed="true"] {
+  color: #f1dfb9;
+}
+
+.listen-visual-control[aria-pressed="true"] span {
+  color: #d9b77b;
+}
+
+.listen-visual-control[aria-pressed="true"]::after {
+  transform: scaleX(1);
+}
+
+.listen-visual-control:focus-visible {
+  outline: 2px solid rgba(240, 216, 169, .82);
+  outline-offset: 4px;
+}
+
+.listen-visual-canvas {
+  position: relative;
+  padding: clamp(10px, 2vw, 20px);
+  border: 1px solid rgba(215, 181, 121, .16);
+  background:
+    radial-gradient(ellipse at 50% 46%, rgba(215, 181, 121, .08), transparent 54%),
+    rgba(5, 10, 10, .38);
+}
+
+.listen-visual-canvas-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 2px 4px 9px;
+  color: #9a8d7b;
+  font-size: 7px;
+  font-weight: 800;
+  letter-spacing: .17em;
+  text-transform: uppercase;
+}
+
+.listen-visual-canvas-meta span:last-child {
+  color: #c79a70;
+}
+
+.listen-visual-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.listen-visual-svg .visual-grid-line {
+  stroke: rgba(215, 181, 121, .10);
+  stroke-width: 1;
+  stroke-dasharray: 2 9;
+}
+
+.listen-visual-svg .visual-axis {
+  stroke: rgba(215, 181, 121, .30);
+  stroke-width: 1.2;
+}
+
+.listen-visual-svg .visual-axis-label {
+  fill: #958875;
+  font-family: var(--sans, Arial, sans-serif);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.listen-visual-svg .visual-phrase,
+.listen-visual-svg .visual-articulation,
+.listen-visual-svg .visual-dynamics,
+.listen-visual-svg .visual-space {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .42s ease;
+}
+
+.listen-visual-stage[data-visual-stage="phrasing"] .visual-phrase,
+.listen-visual-stage[data-visual-stage="articulation"] .visual-articulation,
+.listen-visual-stage[data-visual-stage="dynamics"] .visual-dynamics,
+.listen-visual-stage[data-visual-stage="space"] .visual-space {
+  opacity: 1;
+  visibility: visible;
+}
+
+.listen-visual-svg .visual-phrase-line {
+  fill: none;
+  stroke: url(#listenPhraseGradient);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.listen-visual-svg .visual-phrase-trace {
+  fill: none;
+  stroke: rgba(247, 223, 181, .70);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-dasharray: 3 13;
+  animation: listen-phrase-travel 12s linear infinite;
+}
+
+.listen-visual-svg .visual-note-point {
+  fill: #211a13;
+  stroke: #e5c58b;
+  stroke-width: 2.5;
+}
+
+.listen-visual-svg .visual-breath-mark {
+  stroke: #a5b195;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.listen-visual-svg .visual-note-label {
+  fill: #d4c19d;
+  font-family: var(--sans, Arial, sans-serif);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.7px;
+}
+
+.listen-visual-svg .articulation-guide {
+  fill: none;
+  stroke: rgba(215, 181, 121, .40);
+  stroke-width: 1.5;
+}
+
+.listen-visual-svg .articulation-note {
+  fill: #e8c98f;
+  stroke: rgba(232, 201, 143, .22);
+  stroke-width: 7;
+  paint-order: stroke;
+}
+
+.listen-visual-svg .articulation-stem {
+  stroke: #e1c28d;
+  stroke-width: 2;
+}
+
+.listen-visual-svg .articulation-slur {
+  fill: none;
+  stroke: #93a58c;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.listen-visual-svg .articulation-label {
+  fill: #c7b99f;
+  font-family: var(--sans, Arial, sans-serif);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.listen-visual-svg .dynamic-fill {
+  fill: url(#listenDynamicGradient);
+  opacity: .28;
+}
+
+.listen-visual-svg .dynamic-line {
+  fill: none;
+  stroke: #e5c58b;
+  stroke-width: 3.2;
+  stroke-linecap: round;
+}
+
+.listen-visual-svg .dynamic-guide {
+  fill: none;
+  stroke: rgba(215, 181, 121, .30);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 8;
+}
+
+.listen-visual-svg .dynamic-label {
+  fill: #d2c09f;
+  font-family: var(--serif, Georgia, serif);
+  font-size: 19px;
+  font-style: italic;
+}
+
+.listen-visual-svg .space-echo {
+  fill: none;
+  stroke: rgba(145, 163, 140, .58);
+  stroke-width: 2;
+}
+
+.listen-visual-svg .space-echo:nth-child(2) {
+  opacity: .72;
+}
+
+.listen-visual-svg .space-echo:nth-child(3) {
+  opacity: .48;
+}
+
+.listen-visual-svg .space-echo:nth-child(4) {
+  opacity: .28;
+}
+
+.listen-visual-svg .space-direct {
+  fill: none;
+  stroke: url(#listenPhraseGradient);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.listen-visual-svg .space-label {
+  fill: #cdbd9f;
+  font-family: var(--sans, Arial, sans-serif);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.listen-visual-readout {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px;
+  min-height: 126px;
+  padding: 22px 4px 4px;
+}
+
+.listen-visual-readout-index {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border: 1px solid rgba(215, 181, 121, .34);
+  color: #e0c18e;
+  font: 500 20px/1 var(--serif, Georgia, serif);
+}
+
+.listen-visual-readout-copy small {
+  display: block;
+  margin-bottom: 6px;
+  color: #c79a70;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .19em;
+}
+
+.listen-visual-readout-copy h4 {
+  margin: 0 0 6px;
+  color: #f0e4d3;
+  font: 600 25px/1.08 var(--serif, Georgia, serif);
+}
+
+.listen-visual-readout-copy p {
+  max-width: 680px;
+  margin: 0;
+  color: #bdb2a4;
+  font-size: 10px;
+  line-height: 1.85;
+}
+
+.listen-visual-readout-tag {
+  align-self: center;
+  padding: 7px 9px;
+  border-left: 1px solid rgba(215, 181, 121, .40);
+  color: #b7a68c;
+  font-size: 7px;
+  font-weight: 800;
+  letter-spacing: .14em;
+  line-height: 1.7;
+  text-align: right;
+  text-transform: uppercase;
+}
+
+.listen-visual-footnote {
+  margin: 10px 0 0;
+  color: #8f8578;
+  font-size: 8px;
+  line-height: 1.7;
+  letter-spacing: .035em;
+}
+
+@keyframes listen-phrase-travel {
+  to { stroke-dashoffset: -220; }
+}
+
+@media (max-width: 760px) {
+  .listen-visual-lab {
+    margin-top: 40px;
+    padding: 23px 16px;
+  }
+
+  .listen-visual-heading {
+    display: block;
+    margin-bottom: 20px;
+  }
+
+  .listen-visual-heading > p {
+    margin-top: 11px;
+  }
+
+  .listen-visual-controls {
+    gap: 0 17px;
+    margin-bottom: 14px;
+  }
+
+  .listen-visual-control {
+    min-height: 43px;
+    font-size: 9px;
+  }
+
+  .listen-visual-canvas {
+    padding: 9px;
+  }
+
+  .listen-visual-canvas-meta {
+    font-size: 6px;
+    letter-spacing: .11em;
+  }
+
+  .listen-visual-svg .visual-axis-label {
+    font-size: 8px;
+  }
+
+  .listen-visual-readout {
+    grid-template-columns: 38px minmax(0, 1fr);
+    gap: 12px;
+    padding-top: 17px;
+  }
+
+  .listen-visual-readout-index {
+    width: 38px;
+    height: 38px;
+    font-size: 17px;
+  }
+
+  .listen-visual-readout-copy h4 {
+    font-size: 22px;
+  }
+
+  .listen-visual-readout-tag {
+    display: none;
+  }
+}
+
+@media (max-width: 440px) {
+  .listen-visual-controls {
+    gap: 0 12px;
+  }
+
+  .listen-visual-control {
+    font-size: 8px;
+    letter-spacing: .025em;
+  }
+
+  .listen-visual-control span {
+    font-size: 7px;
+  }
+
+  .listen-visual-readout-copy p {
+    font-size: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .listen-visual-svg .visual-phrase,
+  .listen-visual-svg .visual-articulation,
+  .listen-visual-svg .visual-dynamics,
+  .listen-visual-svg .visual-space,
+  .listen-visual-control {
+    transition: none !important;
+  }
+
+  .listen-visual-svg .visual-phrase-trace {
+    animation: none !important;
+  }
+}
