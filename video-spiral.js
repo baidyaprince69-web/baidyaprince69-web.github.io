@@ -84,6 +84,9 @@
   var step = 0;
   var lastIndex = items.length - 1;
   var stickyTop = 0;
+  var entryDistance = 0;
+  var galleryDistance = 0;
+  var exitDistance = 0;
 
   function clamp(value, minimum, maximum) {
     return Math.min(maximum, Math.max(minimum, value));
@@ -124,16 +127,49 @@
   function update() {
     frame = 0;
     var bounds = runway.getBoundingClientRect();
-    var stageHeight = stage.clientHeight;
-    var maxDistance = Math.max(1, runway.offsetHeight - stageHeight);
     var passed = stickyTop - bounds.top;
-    var progress = clamp(passed / maxDistance, 0, 1);
+
+    /* Hold the first image for its entrance, then run the full helix. */
+    var entryProgress = clamp(passed / Math.max(1, entryDistance), 0, 1);
+    var galleryPassed = clamp(passed - entryDistance, 0, galleryDistance);
+    var progress = clamp(galleryPassed / Math.max(1, galleryDistance), 0, 1);
+    var exitProgress = clamp(
+      (passed - entryDistance - galleryDistance) / Math.max(1, exitDistance),
+      0,
+      1
+    );
+
     var rotation = -progress * lastIndex * 60;
     var translateY = -progress * lastIndex * step;
 
     list.style.transform =
       'translate3d(0,' + translateY.toFixed(2) + 'px,0) rotateY(' +
       rotation.toFixed(2) + 'deg)';
+
+    /* Opening: the first photograph resolves into focus. */
+    items[0].style.setProperty('--spiral-edge-opacity', entryProgress.toFixed(3));
+    items[0].style.setProperty(
+      '--spiral-edge-scale',
+      (0.72 + entryProgress * 0.28).toFixed(3)
+    );
+    items[0].style.setProperty(
+      '--spiral-edge-rotation',
+      (-16 * (1 - entryProgress)).toFixed(2) + 'deg'
+    );
+
+    /* Closing: hold the final photograph in front, then let it recede. */
+    items[lastIndex].style.setProperty(
+      '--spiral-edge-opacity',
+      (1 - exitProgress).toFixed(3)
+    );
+    items[lastIndex].style.setProperty(
+      '--spiral-edge-scale',
+      (1 - exitProgress * 0.24).toFixed(3)
+    );
+    items[lastIndex].style.setProperty(
+      '--spiral-edge-rotation',
+      (14 * exitProgress).toFixed(2) + 'deg'
+    );
 
     setActive(clamp(Math.round(progress * lastIndex), 0, lastIndex));
   }
@@ -146,6 +182,9 @@
     var stageHeight = Math.max(1, stage.clientHeight);
     step = stageHeight / 6.5;
     stickyTop = parseFloat(window.getComputedStyle(stage).top) || 0;
+    entryDistance = stageHeight * 0.34;
+    galleryDistance = lastIndex * step;
+    exitDistance = stageHeight * 0.38;
 
     root.style.setProperty('--spiral-radius',
       (window.innerWidth <= 760 ? Math.min(320, Math.max(245, window.innerWidth * 0.76)) :
@@ -153,7 +192,7 @@
     );
     runway.style.setProperty(
       '--spiral-runway-height',
-      (stageHeight + lastIndex * step) + 'px'
+      (stageHeight + entryDistance + galleryDistance + exitDistance) + 'px'
     );
 
     items.forEach(function (item, index) {
@@ -171,7 +210,7 @@
     var bounds = runway.getBoundingClientRect();
     var startAt = window.scrollY + bounds.top - stickyTop;
     window.scrollTo({
-      top: startAt + next * step,
+      top: startAt + entryDistance + next * step,
       behavior: 'smooth'
     });
   }
