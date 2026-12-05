@@ -1,0 +1,65 @@
+/* ==========================================================================
+   LIQUID FOOTER — a quiet amber reflection for the closing signature
+   Decor only: preserve the original footer content, links and composition.
+   ========================================================================== */
+
+.closing {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.liquid-footer-glow {
+  --peripheral-liquid-x: 50%;
+  --peripheral-liquid-y: 50%;
+  --peripheral-liquid-strength: 0;
+  position: absolute;
+  z-index: 0;
+  inset: -8% -3%;
+  display: block;
+  pointer-events: none;
+  opacity: calc(var(--peripheral-liquid-strength) * .42);
+  background:
+    radial-gradient(
+      ellipse 48% 74% at var(--peripheral-liquid-x) var(--peripheral-liquid-y),
+      rgba(217, 183, 123, .19) 0%,
+      rgba(169, 120, 91, .12) 35%,
+      rgba(135, 148, 119, .07) 53%,
+      transparent 78%
+    ),
+    linear-gradient(
+      112deg,
+      transparent 30%,
+      rgba(245, 239, 229, .035) 48%,
+      rgba(217, 183, 123, .045) 54%,
+      transparent 70%
+    );
+  mix-blend-mode: screen;
+  transition: opacity .32s ease;
+}
+
+/* Existing footer content already sits in a positioned wrapper at z-index: 1. */
+.closing > .wrap {
+  position: relative;
+  z-index: 1;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .liquid-footer-glow {
+    opacity: .11;
+    background:
+      radial-gradient(
+        ellipse 86% 45% at 50% 0%,
+        rgba(217, 183, 123, .13),
+        rgba(169, 120, 91, .075) 43%,
+        transparent 80%
+      );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liquid-footer-glow {
+    opacity: .10;
+    transition: none !important;
+  }
+}
