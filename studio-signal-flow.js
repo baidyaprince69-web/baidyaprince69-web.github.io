@@ -22,28 +22,28 @@
       index: "01",
       kicker: "INPUT / CAPTURE",
       title: "Preserve the source.",
-      copy: "Begin with a clear, confident performance and an intentional microphone perspective. Gain and room character set the foundation before processing.",
+      copy: "Start with a confident performance, clean capture and an intentional mic position.",
       status: "FOUNDATION"
     },
     tone: {
       index: "02",
       kicker: "CORRECTION / TONE",
       title: "Keep the instrument balanced.",
-      copy: "Shape the raw recording with sensible gain, corrective EQ and gentle dynamics. Make adjustments that clarify the violin without taking away its natural character.",
+      copy: "Use gain, EQ and light dynamics to clarify the violin without changing its character.",
       status: "CLARITY"
     },
     character: {
       index: "03",
       kicker: "COLOUR / EXPRESSION",
       title: "Add character with intention.",
-      copy: "Treat saturation and creative effects as optional colours. Introduce them when they strengthen the mood or phrasing, not simply because another processor is available.",
+      copy: "Add colour only when it serves the song.",
       status: "OPTIONAL COLOUR"
     },
     space: {
       index: "04",
       kicker: "SPACE / FINAL BALANCE",
       title: "Let the melody stay close.",
-      copy: "Use ambience, delay and stereo placement to create depth while keeping the lead clear. Judge the result in the context of the whole mix.",
+      copy: "Create depth while keeping the melody clear.",
       status: "MIX CONTEXT"
     }
   };

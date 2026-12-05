@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-  var chapters = [{"after":"artist","index":"I","chapter":"01 / THE APPROACH","eyebrow":"A melody begins with listening","title":"First, understand <em>the song.</em>","signature":"VOICE / INTENTION"},{"after":"instrument","index":"II","chapter":"02 / THE REPERTOIRE","eyebrow":"One instrument, many musical worlds","title":"Every melody has <em>its own language.</em>","signature":"WOOD / STRINGS"},{"after":"performances","index":"III","chapter":"03 / THE LISTENING PATH","eyebrow":"Move through the music at your pace","title":"Let the feeling <em>lead the way.</em>","signature":"MELODY / MOOD"},{"after":"studio","index":"IV","chapter":"04 / THE LISTENER'S GUIDE","eyebrow":"Listen beyond the first impression","title":"Notice what lives <em>between notes.</em>","signature":"DETAIL / EXPRESSION"}];
+  var chapters = [{"after":"artist","index":"I","chapter":"01 / APPROACH","title":"Listen before you play."},{"after":"instrument","index":"II","chapter":"02 / REPERTOIRE","title":"One violin. Many traditions."},{"after":"performances","index":"III","chapter":"03 / LISTENING","title":"Choose a melody."},{"after":"studio","index":"IV","chapter":"04 / DETAILS","title":"Hear the details."}];
   var scoreSvg = [
     '<svg class="cinematic-score-bridge__notation" viewBox="0 0 760 88" role="presentation" aria-hidden="true">',
     '<path class="cinematic-score-bridge__staff" d="M0 18H760 M0 30H760 M0 42H760 M0 54H760 M0 66H760"/>',
@@ -26,10 +26,8 @@
       '<div class="cinematic-score-bridge__inner">' +
         '<span class="cinematic-score-bridge__chapter">' + chapter.chapter + '</span>' +
         '<span class="cinematic-score-bridge__copy">' +
-          '<span class="cinematic-score-bridge__eyebrow">' + chapter.eyebrow + '</span>' +
           '<span class="cinematic-score-bridge__title">' + chapter.title + '</span>' +
         '</span>' + scoreSvg +
-        '<span class="cinematic-score-bridge__signature"><strong>VP</strong>' + chapter.signature + '</span>' +
       '</div>';
     return bridge;
   }

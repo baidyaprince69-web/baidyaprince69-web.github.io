@@ -22,28 +22,28 @@
       index: "01",
       kicker: "CONTOUR / MUSICAL SENTENCE",
       title: "Let the melody breathe.",
-      copy: "A phrase has a direction: it begins, gathers movement, reaches a point of arrival and settles. The small gaps are part of the music too. They give the listener room to understand one musical thought before the next begins.",
+      copy: "A phrase rises, arrives and settles. Silence is part of its shape.",
       tag: "RISE · ARRIVE · RELEASE"
     },
     articulation: {
       index: "02",
       kicker: "ARTICULATION / BOW LANGUAGE",
       title: "Connect some notes. Shape others.",
-      copy: "A smooth line joins notes into one gesture, while a more separated attack gives individual notes a clear edge. The bow determines how the phrase speaks, not just which pitches are played.",
+      copy: "Legato joins notes; a clear attack gives each note its own edge.",
       tag: "LEGATO · SEPARATED"
     },
     dynamics: {
       index: "03",
       kicker: "DYNAMICS / EXPRESSION",
       title: "Intensity has a shape.",
-      copy: "A phrase can begin gently, gather energy and relax again. Dynamics are not simply loud versus soft: they help a melody lean forward, pause, glow or return to intimacy.",
+      copy: "A phrase can grow, soften and settle. Dynamics shape its direction.",
       tag: "GROW · HOLD · EASE"
     },
     space: {
       index: "04",
       kicker: "SPACE / LISTENING PERSPECTIVE",
       title: "Give the note somewhere to live.",
-      copy: "The direct violin sound carries the detail. A little room or reverb can place it in a wider space, while too much can blur the next phrase. The aim is depth without losing closeness.",
+      copy: "A little ambience adds depth; too much can blur the melody.",
       tag: "DIRECT · AMBIENCE"
     }
   };
