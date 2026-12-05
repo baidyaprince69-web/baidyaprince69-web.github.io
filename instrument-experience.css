@@ -455,6 +455,10 @@
 }
 
 @media (max-width: 760px) {
+  .instrument-svg .instrument-callouts,
+  .instrument-svg > .measurement-line,
+  .instrument-svg > text { display: none; }
+
   .instrument-chapter { padding: 74px 0 78px; }
   .instrument-layout { grid-template-columns: 1fr; gap: 35px; }
   .instrument-copy { max-width: 620px; }
