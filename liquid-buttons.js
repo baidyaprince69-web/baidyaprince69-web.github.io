@@ -1,0 +1,230 @@
+(function () {
+  "use strict";
+
+  var reducedMotion = window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reducedMotion || !window.requestAnimationFrame) return;
+
+  var controls = Array.prototype.slice.call(
+    document.querySelectorAll(".button, .listening-mood-choice, .menu-toggle")
+  );
+  if (!controls.length) return;
+
+  var states = [];
+  var frameId = 0;
+  var SPRING = 0.18;
+  var DAMPING = 0.70;
+  var REST_EPSILON = 0.006;
+
+  function clamp(value, min, max) {
+    return Math.max(min, Math.min(max, value));
+  }
+
+  function makeState(element) {
+    return {
+      element: element,
+      hovered: false,
+      pressed: false,
+      focused: false,
+      current: {
+        x: 50,
+        y: 50,
+        shiftX: 0,
+        shiftY: 0,
+        rotate: 0,
+        scaleX: 1,
+        scaleY: 1
+      },
+      target: {
+        x: 50,
+        y: 50,
+        shiftX: 0,
+        shiftY: 0,
+        rotate: 0,
+        scaleX: 1,
+        scaleY: 1
+      },
+      velocity: {
+        x: 0,
+        y: 0,
+        shiftX: 0,
+        shiftY: 0,
+        rotate: 0,
+        scaleX: 0,
+        scaleY: 0
+      }
+    };
+  }
+
+  states = controls.map(makeState);
+
+  function setPointerTarget(state, event) {
+    var rect = state.element.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+
+    var nx = clamp(((event.clientX - rect.left) / rect.width - 0.5) * 2, -1, 1);
+    var ny = clamp(((event.clientY - rect.top) / rect.height - 0.5) * 2, -1, 1);
+
+    state.target.x = 50 + nx * 30;
+    state.target.y = 50 + ny * 40;
+    state.target.shiftX = nx * 2.6;
+    state.target.shiftY = ny * 1.7;
+    state.target.rotate = nx * 1.15;
+    if (!state.pressed) {
+      state.target.scaleX = 1 + Math.abs(nx) * 0.012;
+      state.target.scaleY = 1 + Math.abs(ny) * 0.009;
+    }
+  }
+
+  function returnToRest(state) {
+    state.target.x = 50;
+    state.target.y = 50;
+    state.target.shiftX = 0;
+    state.target.shiftY = 0;
+    state.target.rotate = 0;
+    state.target.scaleX = 1;
+    state.target.scaleY = 1;
+  }
+
+  function wake() {
+    if (!frameId) frameId = window.requestAnimationFrame(tick);
+  }
+
+  function spring(state, key) {
+    var current = state.current[key];
+    var velocity = state.velocity[key];
+    var target = state.target[key];
+
+    velocity += (target - current) * SPRING;
+    velocity *= DAMPING;
+    current += velocity;
+
+    if (Math.abs(target - current) < REST_EPSILON &&
+        Math.abs(velocity) < REST_EPSILON) {
+      current = target;
+      velocity = 0;
+    }
+
+    state.current[key] = current;
+    state.velocity[key] = velocity;
+    return current;
+  }
+
+  function isSettled(state) {
+    return Object.keys(state.target).every(function (key) {
+      return Math.abs(state.target[key] - state.current[key]) < REST_EPSILON &&
+        Math.abs(state.velocity[key]) < REST_EPSILON;
+    });
+  }
+
+  function paint(state) {
+    var element = state.element;
+    var current = state.current;
+
+    element.style.setProperty("--liquid-x", current.x.toFixed(2) + "%");
+    element.style.setProperty("--liquid-y", current.y.toFixed(2) + "%");
+    element.style.setProperty("--liquid-shift-x", current.shiftX.toFixed(2) + "px");
+    element.style.setProperty("--liquid-shift-y", current.shiftY.toFixed(2) + "px");
+    element.style.setProperty("--liquid-rotate", current.rotate.toFixed(3) + "deg");
+    element.style.setProperty("--liquid-scale-x", current.scaleX.toFixed(4));
+    element.style.setProperty("--liquid-scale-y", current.scaleY.toFixed(4));
+  }
+
+  function tick() {
+    var moving = false;
+
+    states.forEach(function (state) {
+      spring(state, "x");
+      spring(state, "y");
+      spring(state, "shiftX");
+      spring(state, "shiftY");
+      spring(state, "rotate");
+      spring(state, "scaleX");
+      spring(state, "scaleY");
+      paint(state);
+
+      if (!isSettled(state)) {
+        moving = true;
+      } else if (!state.hovered && !state.pressed && !state.focused) {
+        state.element.classList.remove("is-liquid-active");
+      }
+    });
+
+    frameId = moving ? window.requestAnimationFrame(tick) : 0;
+  }
+
+  states.forEach(function (state) {
+    var element = state.element;
+
+    element.addEventListener("pointerenter", function (event) {
+      if (event.pointerType === "touch") return;
+      state.hovered = true;
+      element.classList.add("is-liquid-active");
+      setPointerTarget(state, event);
+      wake();
+    });
+
+    element.addEventListener("pointermove", function (event) {
+      if (event.pointerType === "touch") return;
+      state.hovered = true;
+      element.classList.add("is-liquid-active");
+      setPointerTarget(state, event);
+      wake();
+    });
+
+    element.addEventListener("pointerleave", function (event) {
+      if (event.pointerType === "touch") return;
+      state.hovered = false;
+      if (!state.pressed) returnToRest(state);
+      wake();
+    });
+
+    element.addEventListener("pointerdown", function () {
+      state.pressed = true;
+      state.target.scaleX = 1.035;
+      state.target.scaleY = 0.925;
+      element.classList.add("is-liquid-active", "is-liquid-pressed");
+      wake();
+    });
+
+    element.addEventListener("focus", function () {
+      state.focused = true;
+      element.classList.add("is-liquid-active");
+    });
+
+    element.addEventListener("blur", function () {
+      state.focused = false;
+      if (!state.hovered && !state.pressed) returnToRest(state);
+      wake();
+    });
+  });
+
+  function releasePresses() {
+    states.forEach(function (state) {
+      if (!state.pressed) return;
+      state.pressed = false;
+      state.element.classList.remove("is-liquid-pressed");
+      if (!state.hovered) returnToRest(state);
+      else {
+        state.target.scaleX = 1;
+        state.target.scaleY = 1;
+      }
+    });
+    wake();
+  }
+
+  function resetAll() {
+    states.forEach(function (state) {
+      state.hovered = false;
+      state.pressed = false;
+      state.focused = false;
+      returnToRest(state);
+      state.element.classList.remove("is-liquid-pressed");
+    });
+    wake();
+  }
+
+  window.addEventListener("pointerup", releasePresses);
+  window.addEventListener("pointercancel", releasePresses);
+  window.addEventListener("blur", resetAll);
+}());
