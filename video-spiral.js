@@ -14,7 +14,70 @@
   var reducedMotion = window.matchMedia &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  if (!runway || !stage || !list || items.length < 2 || reducedMotion) return;
+  if (!runway || !stage || !list || items.length < 2) return;
+
+  /* Prefer original 1280×720 thumbnails; fall back only when a size is unavailable. */
+  function upgradeThumbnailSources() {
+    var variants = ['maxresdefault.jpg', 'hq720.jpg', 'sddefault.jpg', 'hqdefault.jpg'];
+
+    items.forEach(function (item) {
+      var image = item.querySelector('img');
+      var link = item.querySelector('.video-spiral__link');
+      var videoId = item.getAttribute('data-video-id');
+      if (!image || !link || !videoId) return;
+
+      var original = image.getAttribute('data-thumbnail-original');
+      var index = 0;
+      var checkedIndex = -1;
+      var candidates = variants.map(function (name) {
+        return 'https://i.ytimg.com/vi/' + videoId + '/' + name;
+      });
+      if (original) candidates.push(original);
+
+      function setBackdrop() {
+        var current = image.currentSrc || image.src;
+        link.style.setProperty('--spiral-thumbnail-bg', 'url("' + current.replace(/"/g, '%22') + '")');
+      }
+
+      function checkImage() {
+        if (checkedIndex === index) return;
+        checkedIndex = index;
+
+        if (image.naturalWidth >= 640 && image.naturalHeight >= 360) {
+          setBackdrop();
+          return;
+        }
+
+        if (index < candidates.length - 1) {
+          index += 1;
+          checkedIndex = -1;
+          image.src = candidates[index];
+          if (image.complete) checkImage();
+          return;
+        }
+
+        /* Keep the image rather than dropping a video from the gallery. */
+        setBackdrop();
+      }
+
+      image.addEventListener('load', checkImage);
+      image.addEventListener('error', function () {
+        if (index < candidates.length - 1) {
+          index += 1;
+          checkedIndex = -1;
+          image.src = candidates[index];
+          if (image.complete) checkImage();
+        }
+      });
+
+      image.src = candidates[0];
+      if (image.complete) checkImage();
+      else setBackdrop();
+    });
+  }
+
+  upgradeThumbnailSources();
+  if (reducedMotion) return;
 
   var activeIndex = -1;
   var frame = 0;
