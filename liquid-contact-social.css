@@ -1,0 +1,77 @@
+/* ==========================================================================
+   LIQUID CONTACT + SOCIAL — a restrained champagne reflection for connection
+   Decorative only: all original links, copy, layout and button actions remain.
+   ========================================================================== */
+
+.contact-band,
+.social-section .social-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.contact-band > :not(.liquid-contact-glow),
+.social-section .social-card > :not(.liquid-social-glow) {
+  position: relative;
+  z-index: 1;
+}
+
+.liquid-contact-glow,
+.liquid-social-glow {
+  --peripheral-liquid-x: 50%;
+  --peripheral-liquid-y: 50%;
+  --peripheral-liquid-strength: 0;
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  display: block;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 64% 58% at var(--peripheral-liquid-x) var(--peripheral-liquid-y),
+      rgba(245, 217, 157, .24) 0%,
+      rgba(217, 183, 123, .15) 28%,
+      rgba(169, 120, 91, .09) 49%,
+      transparent 76%
+    ),
+    linear-gradient(
+      118deg,
+      transparent 27%,
+      rgba(245, 239, 229, .055) 49%,
+      rgba(135, 148, 119, .035) 56%,
+      transparent 72%
+    );
+  mix-blend-mode: soft-light;
+  transition: opacity .28s ease;
+}
+
+.liquid-contact-glow {
+  opacity: calc(var(--peripheral-liquid-strength) * .58);
+}
+
+.liquid-social-glow {
+  opacity: calc(var(--peripheral-liquid-strength) * .76);
+}
+
+@media (hover: none), (pointer: coarse) {
+  .liquid-contact-glow,
+  .liquid-social-glow {
+    opacity: .14;
+    background:
+      radial-gradient(
+        ellipse 78% 38% at 50% 0%,
+        rgba(245, 239, 229, .15),
+        rgba(217, 183, 123, .075) 44%,
+        transparent 82%
+      );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liquid-contact-glow,
+  .liquid-social-glow {
+    opacity: .12;
+    transition: none !important;
+  }
+}
