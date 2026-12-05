@@ -75,7 +75,7 @@ h2.cinematic-type-ready.is-cinematic-type-visible::after {
     transition-delay: calc(var(--cinematic-type-line-index, 0) * 75ms);
   }
 
-  .cinematic-type-ready::after {
+  h2.cinematic-type-ready::after {
     margin-top: .22em;
   }
 }
@@ -90,7 +90,7 @@ h2.cinematic-type-ready.is-cinematic-type-visible::after {
     transition: none !important;
   }
 
-  .cinematic-type-ready::after {
+  h2.cinematic-type-ready::after {
     opacity: .78;
     transform: none;
     transition: none !important;
