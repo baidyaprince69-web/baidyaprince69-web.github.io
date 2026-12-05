@@ -115,7 +115,8 @@
   function setupPeripheralSurfaceMarkup() {
     var surfaces = [
       { selector: ".social-section .social-card", className: "liquid-social-glow" },
-      { selector: ".contact-band", className: "liquid-contact-glow" }
+      { selector: ".contact-band", className: "liquid-contact-glow" },
+      { selector: ".closing", className: "liquid-footer-glow" }
     ];
 
     surfaces.forEach(function (surface) {
