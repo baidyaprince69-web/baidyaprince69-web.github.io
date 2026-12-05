@@ -1,0 +1,863 @@
+/* ==========================================================================
+   MINIMAL EDITORIAL SYSTEM — OTTO Objects-inspired restraint for Violin Prince
+   Keeps the artist identity and interactive chapters; removes visual noise.
+   ========================================================================== */
+
+:root {
+  --navy: #11120f;
+  --navy-2: #171814;
+  --navy-3: #1c1e19;
+  --gold: #aaa184;
+  --gold-bright: #d9ceb0;
+  --ivory: #f0eee7;
+  --muted: #aaa99f;
+  --line: rgba(225, 221, 205, .14);
+}
+
+html {
+  scroll-padding-top: 82px;
+}
+
+body {
+  color: var(--ivory);
+  background: #11120f;
+}
+
+body::before {
+  display: none !important;
+}
+
+/* Quiet, index-like header. */
+.site-header {
+  border-bottom: 1px solid rgba(225, 221, 205, .10);
+  background: rgba(17, 18, 15, .96);
+  backdrop-filter: blur(8px);
+}
+
+.header-inner {
+  min-height: 72px;
+}
+
+.brand {
+  gap: 10px;
+}
+
+.brand img {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 2px;
+  box-shadow: none;
+}
+
+.brand-name strong {
+  font-size: 11px;
+  letter-spacing: .16em;
+}
+
+.brand-name small {
+  display: none;
+}
+
+.nav {
+  gap: clamp(16px, 2.1vw, 30px);
+}
+
+.nav a {
+  position: relative;
+  color: #c6c4ba;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .035em;
+}
+
+.nav a:hover,
+.nav a[aria-current="location"] {
+  color: var(--ivory);
+}
+
+.site-header .nav > a[href^="#"]::before {
+  display: none !important;
+}
+
+.site-header .nav > a[href^="#"]::after {
+  height: 1px;
+  bottom: -7px;
+  border-radius: 0;
+  background: var(--gold);
+  box-shadow: none;
+}
+
+.menu-toggle {
+  width: 38px;
+  height: 38px;
+  border-radius: 2px;
+  border-color: rgba(225, 221, 205, .2);
+}
+
+/* Let the photograph carry the opening. */
+.hero {
+  min-height: min(760px, calc(100svh - 72px));
+  padding-top: clamp(54px, 8vw, 108px);
+  padding-bottom: clamp(58px, 8vw, 112px);
+  gap: clamp(34px, 7vw, 100px);
+}
+
+.hero .eyebrow {
+  color: #b7ad8f;
+  font-size: 9px;
+  letter-spacing: .17em;
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+
+.hero .eyebrow::before {
+  width: 18px;
+  background: #8f896f;
+  box-shadow: none;
+}
+
+h1 {
+  max-width: 650px;
+  font-size: clamp(56px, 7vw, 92px);
+  line-height: .96;
+  letter-spacing: -.055em;
+  font-weight: 400;
+}
+
+h1 span,
+h2 em,
+.studio-copy h2 em,
+.faq-intro h2 em,
+.contact-band h2 em {
+  color: #d7c9a5;
+}
+
+.hero-role {
+  color: #d4d0c3;
+  font-size: clamp(17px, 1.7vw, 20px);
+}
+
+.hero-text {
+  max-width: 470px;
+  color: #aaa99f;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.hero-actions {
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.button {
+  min-height: 43px;
+  padding-inline: 19px;
+  border-radius: 2px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .035em;
+  box-shadow: none;
+}
+
+.button-primary {
+  color: #171711;
+  background: #d4c8a7;
+  border-color: #d4c8a7;
+  box-shadow: none;
+}
+
+.button-primary:hover {
+  background: #e0d6bb;
+  border-color: #e0d6bb;
+  transform: translateY(-1px);
+}
+
+.button-secondary {
+  color: #e5e1d6;
+  border-color: rgba(225, 221, 205, .27);
+  background: transparent;
+}
+
+.button-secondary:hover {
+  border-color: rgba(225, 221, 205, .56);
+  background: rgba(255, 255, 255, .025);
+}
+
+.hero-notes {
+  gap: 8px 16px;
+  color: #89897f;
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: .11em;
+}
+
+.hero-frame {
+  border: 0;
+  border-radius: 2px;
+  background: #191a16;
+  box-shadow: none;
+}
+
+.hero-frame::after {
+  background: linear-gradient(180deg, transparent 48%, rgba(10, 11, 9, .58) 100%);
+}
+
+.hero-seal {
+  display: none;
+}
+
+.hero-caption {
+  left: 22px;
+  right: 22px;
+  bottom: 20px;
+}
+
+.hero-caption strong {
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.hero-caption small {
+  color: #ded5bd;
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: .13em;
+}
+
+/* A slim repertoire index instead of a decorative ribbon. */
+.genre-strip {
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+}
+
+.genre-inner {
+  min-height: 52px;
+  gap: 8px 24px;
+  color: #a8a79d;
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: .13em;
+}
+
+.genre-inner span + span::before {
+  content: "·";
+  margin-right: 24px;
+  color: #8f896f;
+}
+
+/* Consistent rhythm, quiet section labels, and more negative space. */
+.section,
+.faq-section {
+  padding-top: clamp(76px, 8vw, 112px);
+  padding-bottom: clamp(76px, 8vw, 112px);
+}
+
+.section-heading {
+  margin-bottom: 32px;
+}
+
+.eyebrow {
+  color: #aaa184;
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: .16em;
+}
+
+.eyebrow::before {
+  width: 16px;
+  background: #8f896f;
+  box-shadow: none;
+}
+
+h2,
+.studio-copy h2,
+.faq-intro h2 {
+  font-size: clamp(38px, 4.8vw, 60px);
+  line-height: 1.02;
+  font-weight: 400;
+  letter-spacing: -.04em;
+}
+
+.section-intro {
+  max-width: 540px;
+  color: #aaa99f;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.text-link {
+  color: #d3c6a4;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+/* Artist portrait: a clean image, not a framed card. */
+#artist {
+  background: transparent !important;
+}
+
+.artist-grid {
+  gap: clamp(36px, 7vw, 100px);
+}
+
+.artist-photo {
+  border: 0;
+  border-radius: 2px;
+  background: #191a16;
+}
+
+.artist-photo::after {
+  background: linear-gradient(0deg, rgba(10, 11, 9, .28), transparent 48%);
+}
+
+.artist-note {
+  color: #e0d6bc;
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: .14em;
+}
+
+.artist-copy p:not(.eyebrow) {
+  color: #aaa99f;
+  font-size: 12px;
+  line-height: 1.85;
+}
+
+/* Turn decorative cards into a calm editorial list. */
+.approach-section,
+.studio-section,
+.instrument-chapter,
+.listening-journey,
+.listen-closer-section,
+.studio-signal-lab,
+.listen-visual-lab {
+  border-color: var(--line);
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.approach-section {
+  padding: clamp(70px, 8vw, 104px) 0;
+}
+
+.approach-heading {
+  margin-bottom: 28px;
+}
+
+.approach-grid {
+  gap: 0 clamp(22px, 3vw, 44px);
+}
+
+.approach-card {
+  min-height: 0;
+  padding: 20px 0 22px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transition: border-color .2s ease;
+}
+
+.approach-card:hover {
+  transform: none;
+  border-color: rgba(217, 206, 176, .5);
+  box-shadow: none;
+}
+
+.approach-number {
+  color: #9f987f;
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: .12em;
+}
+
+.approach-icon {
+  display: none;
+}
+
+.approach-card h3 {
+  margin: 18px 0 8px;
+  color: #eeeae0;
+  font-size: 23px;
+  font-weight: 400;
+}
+
+.approach-card p,
+.approach-note {
+  color: #aaa99f;
+  font-size: 11px;
+  line-height: 1.75;
+}
+
+.approach-note {
+  padding: 12px 0 0;
+  border: 0;
+  background: transparent;
+}
+
+/* Repertoire as an index, not four separate glass panels. */
+.repertoire-section {
+  padding-top: 0;
+  padding-bottom: 96px;
+}
+
+.repertoire-grid {
+  gap: 0 32px;
+}
+
+.repertoire-card {
+  min-height: 0;
+  padding: 18px 0 20px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transition: color .2s ease, border-color .2s ease;
+}
+
+.repertoire-card:hover {
+  transform: none;
+  border-color: rgba(217, 206, 176, .55);
+  background: transparent;
+  box-shadow: none;
+}
+
+.repertoire-symbol {
+  display: none;
+}
+
+.repertoire-number {
+  color: #9f987f;
+  font-size: 8px;
+  font-weight: 500;
+}
+
+.repertoire-card h3 {
+  margin: 16px 0 7px;
+  font-size: 23px;
+  font-weight: 400;
+}
+
+.repertoire-card p {
+  color: #aaa99f;
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+/* Performances are the main visual gallery: remove the card chrome. */
+.featured-section {
+  padding-top: 0;
+  padding-bottom: clamp(76px, 8vw, 112px);
+}
+
+.track-grid {
+  gap: 26px 18px;
+}
+
+.track-card {
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transition: none;
+}
+
+.track-card:hover {
+  transform: none;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.track-image {
+  border-radius: 2px;
+  background: #191a16;
+}
+
+.track-image::after {
+  display: none;
+}
+
+.track-image img {
+  transition: transform .7s cubic-bezier(.2,.65,.25,1);
+}
+
+.track-card:hover .track-image img {
+  transform: scale(1.018);
+}
+
+.track-play {
+  right: 12px;
+  bottom: 12px;
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(240, 238, 231, .6);
+  border-radius: 50%;
+  color: #f0eee7;
+  background: rgba(17, 18, 15, .54);
+  backdrop-filter: blur(6px);
+}
+
+.track-copy {
+  padding: 13px 0 0;
+}
+
+.track-copy small {
+  color: #aaa184;
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: .12em;
+}
+
+.track-copy h3 {
+  color: #efede5;
+  font-size: 21px;
+  font-weight: 400;
+}
+
+.track-copy p {
+  color: #aaa99f;
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+/* A simple collection destination, not another hero card. */
+.collection-wrap {
+  padding-bottom: clamp(64px, 7vw, 96px);
+}
+
+.collection-card {
+  min-height: 0;
+  grid-template-columns: 1fr auto;
+  gap: 24px;
+  padding: 28px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.collection-card::after {
+  display: none;
+}
+
+.collection-card p:not(.eyebrow) {
+  color: #aaa99f;
+  font-size: 11px;
+}
+
+.collection-secondary-link {
+  color: #d3c6a4;
+  font-size: 9px;
+  font-weight: 500;
+}
+
+/* Studio notes become a quiet two-column editorial spread. */
+.studio-section {
+  padding: clamp(76px, 8vw, 112px) 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.studio-grid {
+  gap: clamp(36px, 7vw, 100px);
+}
+
+.studio-lead {
+  color: #d7d3c8;
+  font-size: 17px;
+  font-weight: 400;
+}
+
+.studio-copy p:not(.eyebrow):not(.studio-lead) {
+  color: #aaa99f;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.studio-details {
+  padding: 4px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+}
+
+.studio-detail {
+  grid-template-columns: 28px 1fr;
+  padding: 18px 0;
+}
+
+.studio-detail + .studio-detail,
+.studio-footnote {
+  border-color: var(--line);
+}
+
+.studio-detail > span {
+  color: #aaa184;
+  font-size: 14px;
+}
+
+.studio-detail h3 {
+  color: #eeeae0;
+  font-size: 21px;
+  font-weight: 400;
+}
+
+.studio-detail p,
+.studio-footnote {
+  color: #aaa99f;
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+/* Keep the custom interactive studies, but quiet their outer framing. */
+.instrument-chapter,
+.studio-signal-lab,
+.listen-visual-lab {
+  padding-top: clamp(60px, 7vw, 90px);
+  padding-bottom: clamp(60px, 7vw, 90px);
+}
+
+.listen-closer-section {
+  padding-top: clamp(70px, 7vw, 98px);
+  padding-bottom: clamp(44px, 6vw, 72px);
+}
+
+/* Listening and FAQ use thin rules, not boxed surfaces. */
+.faq-section {
+  gap: clamp(28px, 6vw, 88px);
+}
+
+.faq-list,
+.faq-item {
+  border-color: var(--line);
+}
+
+.faq-item summary {
+  color: #eae7dd;
+  font-size: 21px;
+  font-weight: 400;
+}
+
+.faq-item summary::after {
+  color: #aaa184;
+  font-size: 20px;
+}
+
+.faq-item p {
+  color: #aaa99f;
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+/* Contact and socials read like a simple directory. */
+.contact-band {
+  align-items: center;
+  margin-bottom: clamp(64px, 7vw, 96px);
+  padding: 28px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+}
+
+.contact-band p:not(.eyebrow) {
+  color: #aaa99f;
+  font-size: 11px;
+}
+
+.social-section {
+  padding: 0 0 clamp(64px, 7vw, 96px);
+}
+
+.social-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 26px;
+}
+
+.social-card {
+  min-height: 0;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 15px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  transition: color .2s ease;
+}
+
+.social-card:hover {
+  transform: none;
+  border-color: rgba(217, 206, 176, .45);
+  background: transparent;
+}
+
+.social-mark {
+  color: #aaa184;
+  font-size: 17px;
+}
+
+.social-card strong {
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.social-card small {
+  color: #8f9087;
+  font-size: 8px;
+}
+
+/* Footer: one quiet closing line and a compact link index. */
+.closing {
+  padding: 30px 0 32px;
+  border-top: 1px solid var(--line);
+  background: transparent;
+}
+
+.footer-brand img {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 2px;
+}
+
+.footer-brand strong {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .14em;
+}
+
+.footer-brand small {
+  color: #9f987f;
+  font-size: 7px;
+  font-weight: 500;
+}
+
+.footer-links {
+  gap: 10px 18px;
+}
+
+.footer-links a {
+  color: #aaa99f;
+  font-size: 9px;
+  font-weight: 400;
+}
+
+.copyright {
+  border-color: rgba(225, 221, 205, .08);
+  color: #77786f;
+  font-size: 8px;
+}
+
+/* Remove decorative flourishes while preserving useful button feedback. */
+.liquid-section-seam,
+.cinematic-genre-glint,
+.artist-photo-liquid-light,
+.liquid-listening-glow,
+.liquid-contact-glow,
+.liquid-social-glow,
+.liquid-footer-glow,
+.hero-glass-light,
+.hero-glass-reflection {
+  display: none !important;
+}
+
+.hero-glass-frame {
+  box-shadow: none !important;
+}
+
+@media (max-width: 980px) {
+  .social-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .header-inner {
+    min-height: 66px;
+  }
+
+  .hero {
+    min-height: 0;
+    padding-top: 48px;
+    padding-bottom: 62px;
+  }
+
+  .hero-visual {
+    max-width: 100%;
+  }
+
+  .hero-frame {
+    border-radius: 2px;
+  }
+
+  .approach-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .approach-card {
+    padding: 17px 0;
+  }
+
+  .repertoire-grid {
+    gap: 0 18px;
+  }
+
+  .repertoire-card {
+    padding: 15px 0 17px;
+  }
+
+  .collection-card {
+    grid-template-columns: 1fr;
+    padding: 24px 0;
+  }
+
+  .social-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contact-band {
+    gap: 18px;
+  }
+}
+
+@media (max-width: 420px) {
+  .wrap {
+    width: min(100% - 36px, 1160px);
+  }
+
+  .hero {
+    padding-top: 38px;
+  }
+
+  .hero-actions {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .hero-actions .button {
+    min-width: 0;
+    padding-inline: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
