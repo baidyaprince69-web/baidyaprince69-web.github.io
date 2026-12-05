@@ -11,19 +11,19 @@
   var journeys = {
     nostalgic: {
       label: "For a familiar memory",
-      description: "Start with melodies that carry the warmth of songs people return to. These two performances offer a gentle doorway into familiar Hindi music.",
+      description: "Familiar Hindi melodies, revisited on violin.",
       tracks: [
         {
           title: "Kal Ho Naa Ho",
           category: "Hindi film melody",
-          detail: "A much-loved melody revisited on violin.",
+          detail: "A Hindi classic, reimagined.",
           href: "/violin-prince-website/kal-ho-na-ho/",
           image: "https://i.ytimg.com/vi/FlA76nbkReM/hqdefault.jpg"
         },
         {
           title: "Hai Apna Dil To Awara",
           category: "Evergreen Hindi",
-          detail: "A relaxed instrumental take on a classic.",
+          detail: "A relaxed violin interpretation.",
           href: "/violin-prince-website/hai-apna-dil-to-awara/",
           image: "https://i.ytimg.com/vi/StnvyGduJ0s/hqdefault.jpg"
         }
@@ -31,19 +31,19 @@
     },
     reflective: {
       label: "For a quieter moment",
-      description: "Choose a softer listening path with expressive, unhurried melodies. Let the phrasing and the main tune do the work.",
+      description: "A quieter path through expressive melodies.",
       tracks: [
         {
           title: "Tere Paas Main",
           category: "Hindi · Contemporary",
-          detail: "A gentle instrumental interpretation.",
+          detail: "A gentle violin reading.",
           href: "/violin-prince-website/tere-paas-main/",
           image: "https://i.ytimg.com/vi/FOV-lwpwcd0/hqdefault.jpg"
         },
         {
           title: "Say You Won't Let Go",
           category: "English · Pop ballad",
-          detail: "An intimate violin take on a modern favourite.",
+          detail: "A lyrical modern favourite.",
           href: "/violin-prince-website/say-you-wont-let-go/",
           image: "https://i.ytimg.com/vi/3NHpKon_Uq8/hqdefault.jpg"
         }
@@ -51,19 +51,19 @@
     },
     bengali: {
       label: "For Bengali musical roots",
-      description: "Explore Bengali melodies through contemporary songs and Tagore's poetic musical world. Follow the language and phrasing that make each song distinctive.",
+      description: "Bengali songs and Tagore melodies.",
       tracks: [
         {
           title: "Preme Pora Baron",
           category: "Bengali · Contemporary",
-          detail: "A Bengali favourite in the Violin Prince collection.",
+          detail: "A contemporary Bengali melody.",
           href: "/violin-prince-website/preme-pora-baron/",
           image: "https://i.ytimg.com/vi/UK7JYzoKKd4/hqdefault.jpg"
         },
         {
           title: "Majhe Majhe Tobo",
           category: "Rabindra Sangeet",
-          detail: "Explore a dedicated Tagore-song performance page.",
+          detail: "A Tagore melody on violin.",
           href: "/violin-prince-website/majhe-majhe-tobo/",
           image: "https://i.ytimg.com/vi/vAinuVKLKGE/hqdefault.jpg"
         }
@@ -71,19 +71,19 @@
     },
     modern: {
       label: "For something contemporary",
-      description: "Move between modern English-language melodies and current favourites, hearing how a violin can carry a vocal melody in an instrumental form.",
+      description: "Modern English songs, led by violin.",
       tracks: [
         {
           title: "Dandelions",
           category: "English · Pop",
-          detail: "A contemporary favourite translated for violin.",
+          detail: "A modern melody for violin.",
           href: "/violin-prince-website/dandelions/",
           image: "https://i.ytimg.com/vi/lTySNtT0rzs/hqdefault.jpg"
         },
         {
           title: "Say You Won't Let Go",
           category: "English · Pop ballad",
-          detail: "A close, lyrical approach to a modern song.",
+          detail: "A lyrical English ballad.",
           href: "/violin-prince-website/say-you-wont-let-go/",
           image: "https://i.ytimg.com/vi/3NHpKon_Uq8/hqdefault.jpg"
         }

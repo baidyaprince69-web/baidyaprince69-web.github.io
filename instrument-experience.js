@@ -24,27 +24,27 @@
     scroll: {
       index: "01 / THE SCROLL",
       title: "A signature in the carving",
-      copy: "The scroll finishes the violin's silhouette. Its carved spiral and pegbox give the instrument a recognisable profile while keeping the tuning pegs close to the player's hand."
+      copy: "Carved spiral and pegbox give the violin its signature shape."
     },
     fingerboard: {
       index: "02 / THE FINGERBOARD",
       title: "Where the melody is shaped",
-      copy: "The strings pass above the fingerboard. The player's fingers change the vibrating length of each string to create different pitches, while small shifts in placement shape intonation and expression."
+      copy: "Fingers change each string's vibrating length to shape pitch and intonation."
     },
     strings: {
       index: "03 / THE STRINGS",
       title: "Four paths of vibration",
-      copy: "The four strings carry different pitches. When a bow draws across them, friction sets a string vibrating; the bridge transfers that energy into the wooden body."
+      copy: "The bow sets each string vibrating; the bridge carries that energy to the body."
     },
     bridge: {
       index: "04 / THE BRIDGE",
       title: "A small part with a big role",
-      copy: "The bridge supports the strings at playing height and passes their vibration into the violin's body. Its position and shape are important to the instrument's response."
+      copy: "It supports the strings and transfers their vibration into the body."
     },
     body: {
       index: "05 / THE BODY",
       title: "Wood becomes resonance",
-      copy: "The hollow wooden body helps amplify and colour the string vibration. The arched top, back and internal construction all contribute to the violin's distinctive voice."
+      copy: "The hollow, arched body amplifies and colours the strings' vibration."
     }
   };
 
