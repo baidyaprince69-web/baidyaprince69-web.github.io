@@ -13,6 +13,7 @@
   var lastProgress = -1;
   var transitionVariables = [
     "--otto-progress",
+    "--otto-separation",
     "--otto-svg-opacity",
     "--otto-svg-scale",
     "--otto-scroll-shift",
@@ -45,14 +46,14 @@
     var rect = section.getBoundingClientRect();
 
     /*
-      Start while the chapter is just entering the lower part of the viewport.
-      Finish before its heading leaves the upper quarter. Progress reverses
-      naturally when the visitor scrolls back up.
+      The timeline spans the entire chapter crossing the viewport:
+      0 = chapter just entering, .5 = chapter centred, 1 = chapter leaving.
+      This produces a real assemble-then-disassemble arc. Since it is tied to
+      scroll position, scrolling upward reverses the same sequence precisely.
     */
-    var start = viewportHeight * 0.90;
-    var finish = viewportHeight * 0.24;
     var progress = clamp(
-      (start - rect.top) / Math.max(start - finish, 1),
+      (viewportHeight - rect.top) /
+        Math.max(viewportHeight + rect.height, 1),
       0,
       1
     );
@@ -60,17 +61,20 @@
     if (Math.abs(progress - lastProgress) < 0.001) return;
     lastProgress = progress;
 
-    var separation = 1 - progress;
+    var separation = Math.abs(progress - 0.5) * 2;
+    var easedSeparation = separation * separation * (3 - 2 * separation);
+    var assembled = 1 - easedSeparation;
 
     setVariable("--otto-progress", progress.toFixed(4));
-    setVariable("--otto-svg-opacity", (0.78 + progress * 0.22).toFixed(3));
-    setVariable("--otto-svg-scale", (0.965 + progress * 0.035).toFixed(4));
-    setVariable("--otto-scroll-shift", (-22 * separation).toFixed(2) + "px");
-    setVariable("--otto-fingerboard-shift", (19 * separation).toFixed(2) + "px");
-    setVariable("--otto-strings-scale", (0.92 + progress * 0.08).toFixed(4));
-    setVariable("--otto-bridge-shift", (15 * separation).toFixed(2) + "px");
-    setVariable("--otto-fholes-shift", (9 * separation).toFixed(2) + "px");
-    setVariable("--otto-callout-opacity", (0.38 + progress * 0.62).toFixed(3));
+    setVariable("--otto-separation", easedSeparation.toFixed(4));
+    setVariable("--otto-svg-opacity", (0.96 + assembled * 0.04).toFixed(3));
+    setVariable("--otto-svg-scale", (0.955 + assembled * 0.045).toFixed(4));
+    setVariable("--otto-scroll-shift", (-72 * easedSeparation).toFixed(2) + "px");
+    setVariable("--otto-fingerboard-shift", (64 * easedSeparation).toFixed(2) + "px");
+    setVariable("--otto-strings-scale", (1 - 0.18 * easedSeparation).toFixed(4));
+    setVariable("--otto-bridge-shift", (48 * easedSeparation).toFixed(2) + "px");
+    setVariable("--otto-fholes-shift", (34 * easedSeparation).toFixed(2) + "px");
+    setVariable("--otto-callout-opacity", (0.38 + assembled * 0.62).toFixed(3));
   }
 
   function queueRender() {
