@@ -3349,3 +3349,307 @@ body {
     transform: none !important;
   }
 }
+
+
+/* ==========================================================================
+   RESONANCE FLOW — visual bridges between the homepage's distinct chapters
+   ========================================================================== */
+
+/* Let the bottom of the stage dissolve into the genre ribbon. */
+.hero {
+  box-shadow:
+    inset 0 -1px 0 rgba(216,186,136,.28),
+    inset 0 -24px 48px rgba(183,123,91,.055);
+}
+
+/* The genre ribbon acts as a deliberate interlude, not a thin strip of labels. */
+.genre-strip {
+  position: relative;
+  isolation: isolate;
+  min-height: 82px;
+  border-top-color: rgba(216,186,136,.36);
+  border-bottom-color: rgba(216,186,136,.34);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(215,181,121,.12), transparent 58%),
+    linear-gradient(95deg, #181b15 0%, #2b241b 47%, #171a14 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.055),
+    inset 0 -1px 0 rgba(0,0,0,.30),
+    0 15px 35px rgba(0,0,0,.17);
+}
+
+.genre-strip::before,
+.genre-strip::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 8%;
+  right: 8%;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(183,123,91,.44) 16%, rgba(215,181,121,.60) 50%, rgba(135,148,119,.36) 84%, transparent);
+}
+
+.genre-strip::before { top: 7px; }
+.genre-strip::after { bottom: 7px; opacity: .62; }
+
+.genre-inner {
+  position: relative;
+  min-height: 82px;
+  justify-content: space-between;
+  gap: 4px 0;
+  padding-inline: 2px;
+}
+
+.genre-inner span {
+  padding: 8px clamp(9px, 1.55vw, 22px);
+  color: #dfd1bc;
+  font-size: 8px;
+  letter-spacing: .16em;
+  text-align: center;
+  white-space: nowrap;
+  text-shadow: 0 1px 10px rgba(0,0,0,.20);
+}
+
+.genre-inner span + span::before {
+  content: "✧";
+  margin-right: clamp(9px, 1.55vw, 22px);
+  color: #c38f67;
+  font-size: 10px;
+  text-shadow: 0 0 14px rgba(215,181,121,.18);
+}
+
+/* The archival profile receives a fine lower rule that hands off to the dark chapter. */
+#artist.section.wrap {
+  margin-bottom: clamp(30px, 3.4vw, 46px);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.88),
+    inset 0 -1px 0 rgba(126,91,59,.10),
+    0 30px 75px rgba(0,0,0,.20),
+    0 0 0 1px rgba(215,181,121,.055);
+}
+
+#artist.section.wrap::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  bottom: 0;
+  left: 12%;
+  right: 12%;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(169,111,78,.68) 24%, rgba(215,181,121,.78) 50%, rgba(135,148,119,.52) 76%, transparent);
+  box-shadow: 0 0 18px rgba(183,123,91,.14);
+}
+
+/* A gentle overlap lets the dark approach chapter receive the paper section. */
+#artist + .approach-section {
+  margin-top: -10px;
+  padding-top: clamp(88px, 8.8vw, 118px);
+  border-top-color: rgba(215,181,121,.40);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(183,123,91,.17), transparent 36rem),
+    radial-gradient(ellipse at 88% 12%, rgba(183,123,91,.19), transparent 34rem),
+    radial-gradient(ellipse at 8% 96%, rgba(135,148,119,.11), transparent 30rem),
+    linear-gradient(132deg, #211914 0%, #171411 56%, #100f0d 100%);
+}
+
+#artist + .approach-section::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(215,181,121,.44), transparent);
+}
+
+/* The parchment repertoire gets an explicit illuminated threshold from the walnut chapter. */
+#repertoire.repertoire-section {
+  margin-top: clamp(30px, 3.6vw, 48px);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.86),
+    inset 0 -1px 0 rgba(110,78,48,.10),
+    0 25px 65px rgba(0,0,0,.19),
+    0 -7px 26px rgba(183,123,91,.045);
+}
+
+#repertoire.repertoire-section::after {
+  box-shadow:
+    0 0 0 14px rgba(141,100,65,.045),
+    0 0 0 38px rgba(141,100,65,.025),
+    0 0 28px rgba(183,123,91,.08);
+}
+
+#performances {
+  position: relative;
+  padding-top: clamp(66px, 7vw, 92px);
+}
+
+#performances::before,
+#performances::after {
+  content: "";
+  position: absolute;
+  left: 9%;
+  right: 9%;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(183,123,91,.42) 18%, rgba(215,181,121,.48) 50%, rgba(135,148,119,.34) 82%, transparent);
+}
+
+#performances::before { top: 0; }
+#performances::after { bottom: 0; opacity: .56; }
+
+/* Give the next listening section a subtle continuation of the same copper light. */
+#discover.listening-journey {
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.035),
+    inset 0 -1px 0 rgba(0,0,0,.28),
+    0 18px 44px rgba(0,0,0,.13);
+}
+
+@media (max-width: 900px) {
+  .genre-inner {
+    justify-content: center;
+    flex-wrap: wrap;
+    min-height: 80px;
+    padding: 13px 0;
+  }
+
+  .genre-inner span {
+    padding-inline: 10px;
+    font-size: 7px;
+    letter-spacing: .13em;
+  }
+
+  .genre-inner span + span::before {
+    margin-right: 10px;
+  }
+}
+
+@media (max-width: 760px) {
+  .genre-strip {
+    min-height: 0;
+  }
+
+  .genre-strip::before,
+  .genre-strip::after {
+    left: 18px;
+    right: 18px;
+  }
+
+  .genre-inner {
+    min-height: 0;
+    padding: 17px 0;
+    gap: 7px 0;
+  }
+
+  .genre-inner span {
+    padding: 7px 9px;
+    font-size: 7px;
+    letter-spacing: .10em;
+  }
+
+  .genre-inner span + span::before {
+    margin-right: 8px;
+    font-size: 8px;
+  }
+
+  #artist.section.wrap {
+    margin-bottom: 35px;
+  }
+
+  #artist + .approach-section {
+    margin-top: -8px;
+    padding-top: 84px;
+  }
+
+  #repertoire.repertoire-section {
+    margin-top: 30px;
+  }
+
+  #performances {
+    padding-top: 58px;
+  }
+
+  #performances::before,
+  #performances::after {
+    left: 7%;
+    right: 7%;
+  }
+}
+
+@media (max-width: 380px) {
+  .genre-inner span {
+    padding-inline: 7px;
+    font-size: 6.5px;
+  }
+
+  .genre-inner span + span::before {
+    margin-right: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .genre-inner span {
+    text-shadow: none;
+  }
+}
+
+
+/* Tablet header: use the existing menu button before inline links can overflow. */
+@media (max-width: 1120px) and (min-width: 761px) {
+  .site-header .header-inner {
+    position: relative;
+    min-height: 72px;
+  }
+
+  .site-header .menu-toggle {
+    display: grid;
+    place-items: center;
+  }
+
+  .site-header .nav {
+    position: absolute;
+    z-index: 60;
+    top: 72px;
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    max-height: calc(100vh - 82px);
+    overflow-y: auto;
+    padding: 8px 18px 18px;
+    border: 1px solid rgba(183,123,91,.34);
+    border-top: 0;
+    border-radius: 0 0 14px 14px;
+    background:
+      radial-gradient(ellipse at 100% 0%, rgba(183,123,91,.15), transparent 58%),
+      linear-gradient(145deg, rgba(34,25,19,.99), rgba(16,15,13,.99));
+    box-shadow: 0 20px 42px rgba(0,0,0,.38);
+  }
+
+  .site-header .nav.is-open {
+    display: flex;
+  }
+
+  .site-header .nav > a {
+    padding: 12px 8px;
+    border-bottom: 1px solid rgba(215,181,121,.12);
+    color: #eadfce;
+    font-size: 11px;
+  }
+
+  .site-header .nav > a:last-of-type {
+    border-bottom: 0;
+  }
+
+  .site-header .nav .vp-site-switcher {
+    align-self: flex-start;
+    margin: 9px 8px 2px;
+  }
+}
