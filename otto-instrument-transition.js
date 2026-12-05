@@ -11,6 +11,17 @@
 
   var frameId = 0;
   var lastProgress = -1;
+  var transitionVariables = [
+    "--otto-progress",
+    "--otto-svg-opacity",
+    "--otto-svg-scale",
+    "--otto-scroll-shift",
+    "--otto-fingerboard-shift",
+    "--otto-strings-scale",
+    "--otto-bridge-shift",
+    "--otto-fholes-shift",
+    "--otto-callout-opacity"
+  ];
 
   function clamp(value, min, max) {
     return Math.max(min, Math.min(max, value));
@@ -18,6 +29,12 @@
 
   function setVariable(name, value) {
     section.style.setProperty(name, value);
+  }
+
+  function resetVariables() {
+    transitionVariables.forEach(function (name) {
+      section.style.removeProperty(name);
+    });
   }
 
   function render() {
@@ -73,7 +90,7 @@
         if (frameId) window.cancelAnimationFrame(frameId);
         frameId = 0;
         section.classList.remove("has-otto-product-transition");
-        section.removeAttribute("style");
+        resetVariables();
         window.removeEventListener("scroll", queueRender);
         window.removeEventListener("resize", queueRender);
         window.removeEventListener("pageshow", queueRender);
