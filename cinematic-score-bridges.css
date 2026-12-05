@@ -1,0 +1,95 @@
+/* ==========================================================================
+   CINEMATIC SCORE BRIDGES — editorial chapter typography + animated notation
+   Decorative interludes are inserted between existing homepage chapters.
+   ========================================================================== */
+.cinematic-score-bridge {
+  position: relative; z-index: 1; display: block; width: 100%; min-height: 144px;
+  overflow: hidden; isolation: isolate;
+  border-block: 1px solid rgba(217,183,123,.12);
+  background:
+    radial-gradient(ellipse at 50% 50%,rgba(169,120,91,.075),transparent 52%),
+    linear-gradient(90deg,rgba(9,18,19,.12),rgba(23,22,17,.34),rgba(9,18,19,.12));
+}
+.cinematic-score-bridge::before {
+  content: attr(data-score-index); position: absolute; z-index: -1; top: 50%;
+  left: max(18px,calc((100vw - 1240px)/2)); transform: translateY(-57%);
+  color: rgba(217,183,123,.055);
+  font: 500 clamp(112px,16vw,218px)/.8 var(--serif,Georgia,serif);
+  letter-spacing: -.09em; pointer-events: none; user-select: none;
+}
+.cinematic-score-bridge__inner {
+  display: grid;
+  grid-template-columns: minmax(150px,.78fr) minmax(230px,1fr) minmax(270px,1.7fr) minmax(86px,.55fr);
+  align-items: center; gap: clamp(14px,2.8vw,36px);
+  width: min(1240px,calc(100% - 64px)); min-height: 144px; margin-inline: auto;
+}
+.cinematic-score-bridge__chapter {
+  display: flex; align-items: center; gap: 12px; color: #d9b77b;
+  font-size: 8px; font-weight: 800; letter-spacing: .19em; line-height: 1.5;
+  text-transform: uppercase; white-space: nowrap;
+}
+.cinematic-score-bridge__chapter::before {
+  content: ""; width: 22px; height: 1px; flex: 0 0 22px;
+  background: linear-gradient(90deg,transparent,rgba(217,183,123,.8));
+}
+.cinematic-score-bridge__copy { min-width: 0; }
+.cinematic-score-bridge__eyebrow {
+  display: block; margin-bottom: 8px; color: #a88d6b;
+  font-size: 7px; font-weight: 800; letter-spacing: .21em; line-height: 1.4;
+  text-transform: uppercase;
+}
+.cinematic-score-bridge__title {
+  display: block; color: #eee3d2;
+  font: 500 clamp(20px,2.25vw,29px)/1.08 var(--serif,Georgia,serif);
+  letter-spacing: -.018em; text-wrap: balance;
+}
+.cinematic-score-bridge__title em { color: #d9b77b; font-weight: 500; }
+.cinematic-score-bridge__notation { display: block; width: 100%; height: auto; min-width: 0; overflow: visible; opacity: .88; }
+.cinematic-score-bridge__staff { fill: none; stroke: rgba(217,183,123,.25); stroke-width: 1; }
+.cinematic-score-bridge__phrase {
+  fill: none; stroke: rgba(217,183,123,.66); stroke-width: 1.65; stroke-linecap: round;
+  stroke-dasharray: 2 12; stroke-dashoffset: 0; opacity: .62;
+}
+.cinematic-score-bridge__notes { fill: #e5c58b; stroke: rgba(229,197,139,.2); stroke-width: 1; }
+.cinematic-score-bridge__stems { fill: none; stroke: #d5b783; stroke-width: 1.8; stroke-linecap: round; }
+.cinematic-score-bridge__note-flow { transform: translateX(-112px); transform-box: fill-box; transform-origin: center; }
+.cinematic-score-bridge.is-score-bridge-visible .cinematic-score-bridge__note-flow { animation: vp-score-notes-travel 15s linear infinite; }
+.cinematic-score-bridge.is-score-bridge-visible .cinematic-score-bridge__phrase { animation: vp-score-phrase-draw 8s linear infinite; }
+.cinematic-score-bridge__signature {
+  justify-self: end; color: #a89a84; font-size: 7px; font-weight: 800;
+  letter-spacing: .17em; line-height: 1.8; text-align: right; text-transform: uppercase;
+}
+.cinematic-score-bridge__signature strong {
+  display: block; color: #d0b27c; font: 500 16px/1.1 var(--serif,Georgia,serif); letter-spacing: .04em;
+}
+@keyframes vp-score-notes-travel { from { transform: translateX(-112px); } to { transform: translateX(760px); } }
+@keyframes vp-score-phrase-draw { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -168; } }
+@media (max-width: 900px) {
+  .cinematic-score-bridge,.cinematic-score-bridge__inner { min-height: 126px; }
+  .cinematic-score-bridge__inner {
+    grid-template-columns: minmax(120px,.75fr) minmax(210px,1.15fr) minmax(180px,1.2fr);
+    width: min(calc(100% - 44px),760px); gap: 18px;
+  }
+  .cinematic-score-bridge__signature { display: none; }
+  .cinematic-score-bridge__chapter { font-size: 7px; letter-spacing: .14em; }
+}
+@media (max-width: 600px) {
+  .cinematic-score-bridge,.cinematic-score-bridge__inner { min-height: 118px; }
+  .cinematic-score-bridge__inner {
+    grid-template-columns: minmax(0,1fr) minmax(132px,.9fr);
+    gap: 8px 14px; width: calc(100% - 40px); padding-block: 17px;
+  }
+  .cinematic-score-bridge__chapter { grid-column: 1 / -1; gap: 8px; font-size: 7px; }
+  .cinematic-score-bridge__chapter::before { width: 14px; flex-basis: 14px; }
+  .cinematic-score-bridge__copy { grid-column: 1; }
+  .cinematic-score-bridge__title { max-width: 260px; font-size: clamp(19px,5.2vw,24px); }
+  .cinematic-score-bridge__eyebrow { margin-bottom: 5px; font-size: 6px; letter-spacing: .16em; }
+  .cinematic-score-bridge__notation { grid-column: 2; grid-row: 2; align-self: center; }
+  .cinematic-score-bridge::before { left: auto; right: 14px; font-size: 112px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cinematic-score-bridge__note-flow { transform: none !important; }
+  .cinematic-score-bridge.is-score-bridge-visible .cinematic-score-bridge__note-flow,
+  .cinematic-score-bridge.is-score-bridge-visible .cinematic-score-bridge__phrase { animation: none !important; }
+  .cinematic-score-bridge__phrase { stroke-dasharray: none; }
+}
