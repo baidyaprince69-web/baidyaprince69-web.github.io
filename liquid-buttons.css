@@ -148,3 +148,16 @@
     background-position: 50% 50%;
   }
 }
+
+
+/* Retain the listening choices' existing hover surface while moving the highlight. */
+.listening-mood-choice:hover {
+  background-image:
+    radial-gradient(
+      ellipse 76% 155% at var(--liquid-x) var(--liquid-y),
+      rgba(245, 217, 157, .22) 0%,
+      rgba(183, 123, 91, .09) 34%,
+      transparent 70%
+    ),
+    linear-gradient(145deg, rgba(255, 255, 255, .105), rgba(231, 189, 114, .035));
+}
