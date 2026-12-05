@@ -1,0 +1,163 @@
+/* ==========================================================================
+   LIQUID BUTTONS — restrained elastic motion for the Violin Prince homepage
+   No filters, external assets, or changes to button semantics.
+   ========================================================================== */
+
+:where(.button, .listening-mood-choice, .menu-toggle) {
+  --liquid-x: 50%;
+  --liquid-y: 50%;
+  --liquid-shift-x: 0px;
+  --liquid-shift-y: 0px;
+  --liquid-rotate: 0deg;
+  --liquid-scale-x: 1;
+  --liquid-scale-y: 1;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transform-origin: center;
+  translate: var(--liquid-shift-x) var(--liquid-shift-y);
+  rotate: var(--liquid-rotate);
+  scale: var(--liquid-scale-x) var(--liquid-scale-y);
+  backface-visibility: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* The highlight is a moving background layer, so labels remain crisp and readable. */
+.button-primary {
+  background-image:
+    radial-gradient(
+      ellipse 76% 155% at var(--liquid-x) var(--liquid-y),
+      rgba(255, 255, 255, .52) 0%,
+      rgba(255, 245, 220, .22) 26%,
+      transparent 68%
+    ),
+    linear-gradient(125deg, #f3d99e 0%, #dfb96f 52%, #c99d58 100%);
+  background-repeat: no-repeat;
+}
+
+.button-secondary {
+  background-image:
+    radial-gradient(
+      ellipse 76% 155% at var(--liquid-x) var(--liquid-y),
+      rgba(231, 189, 114, .22) 0%,
+      rgba(183, 123, 91, .09) 32%,
+      transparent 70%
+    ),
+    linear-gradient(145deg, rgba(255, 255, 255, .085), rgba(255, 255, 255, .018));
+  background-repeat: no-repeat;
+}
+
+/* Keep the profile's walnut-and-copper button treatment intact beneath the sheen. */
+#artist .artist-profile-actions .button-secondary {
+  background-image:
+    radial-gradient(
+      ellipse 76% 155% at var(--liquid-x) var(--liquid-y),
+      rgba(245, 217, 157, .20) 0%,
+      rgba(183, 123, 91, .10) 34%,
+      transparent 70%
+    ),
+    linear-gradient(145deg, rgba(255, 255, 255, .10), transparent 58%),
+    linear-gradient(135deg, #4a3325, #261c15);
+}
+
+/* Listening choices and the navigation control receive the same subtle response. */
+.listening-mood-choice {
+  background-image:
+    radial-gradient(
+      ellipse 76% 155% at var(--liquid-x) var(--liquid-y),
+      rgba(231, 189, 114, .19) 0%,
+      rgba(183, 123, 91, .08) 34%,
+      transparent 70%
+    ),
+    linear-gradient(145deg, rgba(255, 255, 255, .055), rgba(255, 255, 255, .018));
+  background-repeat: no-repeat;
+}
+
+.listening-mood-choice[aria-pressed="true"] {
+  background-image:
+    radial-gradient(
+      ellipse 76% 155% at var(--liquid-x) var(--liquid-y),
+      rgba(245, 217, 157, .25) 0%,
+      rgba(183, 123, 91, .09) 36%,
+      transparent 72%
+    ),
+    linear-gradient(145deg, rgba(231, 189, 114, .16), rgba(255, 255, 255, .04));
+}
+
+.menu-toggle {
+  background-image:
+    radial-gradient(
+      circle at var(--liquid-x) var(--liquid-y),
+      rgba(245, 217, 157, .24),
+      transparent 67%
+    ),
+    linear-gradient(145deg, rgba(255, 255, 255, .075), rgba(255, 255, 255, .018));
+  background-repeat: no-repeat;
+}
+
+:where(.button, .listening-mood-choice, .menu-toggle).is-liquid-active {
+  will-change: translate, rotate, scale;
+}
+
+:where(.button, .listening-mood-choice, .menu-toggle).is-liquid-pressed {
+  box-shadow:
+    inset 0 2px 9px rgba(14, 12, 9, .16),
+    0 5px 14px rgba(0, 0, 0, .15);
+}
+
+.button:focus-visible,
+.listening-mood-choice:focus-visible,
+.menu-toggle:focus-visible {
+  outline: 2px solid rgba(245, 217, 157, .92);
+  outline-offset: 4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button-primary.is-liquid-active,
+  .button-primary:hover {
+    border-color: rgba(255, 248, 226, .68);
+  }
+
+  .button-secondary.is-liquid-active,
+  .button-secondary:hover,
+  .listening-mood-choice.is-liquid-active,
+  .listening-mood-choice:hover,
+  .menu-toggle.is-liquid-active,
+  .menu-toggle:hover {
+    border-color: rgba(245, 217, 157, .66);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.button, .listening-mood-choice, .menu-toggle),
+  :where(.button, .listening-mood-choice, .menu-toggle).is-liquid-active,
+  :where(.button, .listening-mood-choice, .menu-toggle).is-liquid-pressed {
+    translate: none !important;
+    rotate: none !important;
+    scale: none !important;
+    will-change: auto !important;
+    transition: none !important;
+  }
+
+  .button-primary,
+  .button-secondary,
+  #artist .artist-profile-actions .button-secondary,
+  .listening-mood-choice,
+  .listening-mood-choice[aria-pressed="true"],
+  .menu-toggle {
+    background-position: 50% 50%;
+  }
+}
+
+
+/* Retain the listening choices' existing hover surface while moving the highlight. */
+.listening-mood-choice:hover {
+  background-image:
+    radial-gradient(
+      ellipse 76% 155% at var(--liquid-x) var(--liquid-y),
+      rgba(245, 217, 157, .22) 0%,
+      rgba(183, 123, 91, .09) 34%,
+      transparent 70%
+    ),
+    linear-gradient(145deg, rgba(255, 255, 255, .105), rgba(231, 189, 114, .035));
+}
