@@ -2,7 +2,8 @@
   "use strict";
 
   var section = document.getElementById("instrument");
-  if (!section || !window.requestAnimationFrame) return;
+  var stage = section && section.querySelector(".instrument-stage");
+  if (!section || !stage || !window.requestAnimationFrame) return;
 
   var motionPreference = window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -45,39 +46,42 @@
 
     var viewportHeight = window.innerHeight ||
       document.documentElement.clientHeight || 1;
-    var rect = section.getBoundingClientRect();
+
+    /* Track the actual product stage, not the taller text-and-image section. */
+    var rect = stage.getBoundingClientRect();
+    var stageHeight = Math.max(rect.height, 1);
 
     /*
-      ENTRY: begin assembling the photographic components as the section
-      first enters the viewport.
-      HOLD: keep the complete violin together while the section is on screen.
-      EXIT: separate the same components as the section leaves.
-      All values are derived from the live section edges, so upward scrolling
-      retraces the movement naturally.
+      ENTER: the photo's top edge crosses the bottom of the viewport.
+      ASSEMBLE: pieces move together until the whole stage fits into view.
+      HOLD: the assembled violin remains together while the stage is in view.
+      EXIT: pieces separate only as the stage itself leaves the viewport.
+
+      The geometry is mirrored for upward scrolling, so the same path is
+      naturally reversed. The calculation adapts to both short and tall stages.
     */
-    var entryStart = viewportHeight * 0.98;
-    var entryFinish = viewportHeight * 0.34;
-    var entryProgress = smooth(
-      (entryStart - rect.top) /
-        Math.max(entryStart - entryFinish, 1)
-    );
+    var entryFinishTop = Math.max(0, viewportHeight - stageHeight);
+    var exitStartTop = Math.min(0, viewportHeight - stageHeight);
+    var exitFinishTop = -stageHeight;
+    var separation;
 
-    var exitStart = Math.min(
-      viewportHeight * 0.98,
-      viewportHeight * 0.34 + rect.height - viewportHeight * 0.15
-    );
-    exitStart = Math.max(viewportHeight * 0.20, exitStart);
-    var exitFinish = Math.max(0, exitStart - viewportHeight * 0.64);
-    var exitProgress = smooth(
-      (exitStart - rect.bottom) /
-        Math.max(exitStart - exitFinish, 1)
-    );
+    if (rect.top > entryFinishTop) {
+      var entryProgress = smooth(
+        (viewportHeight - rect.top) /
+          Math.max(viewportHeight - entryFinishTop, 1)
+      );
+      separation = 1 - entryProgress;
+    } else if (rect.top < exitStartTop) {
+      var exitProgress = smooth(
+        (exitStartTop - rect.top) /
+          Math.max(exitStartTop - exitFinishTop, 1)
+      );
+      separation = exitProgress;
+    } else {
+      separation = 0;
+    }
 
-    var separation = entryProgress < 1
-      ? 1 - entryProgress
-      : exitProgress;
     separation = clamp(separation, 0, 1);
-
     if (Math.abs(separation - lastSeparation) < 0.001) return;
     lastSeparation = separation;
 
