@@ -118,7 +118,7 @@
   position: absolute;
   top: 0;
   left: 0;
-  width: clamp(240px, 28vw, 380px);
+  width: clamp(190px, 21vw, 285px);
   overflow: visible;
   border: 0;
   border-radius: 3px;
@@ -127,7 +127,8 @@
     translate3d(-50%, -50%, 0)
     rotateY(var(--spiral-angle))
     translateZ(var(--spiral-radius, 320px))
-    translateY(var(--spiral-y));
+    translateY(var(--spiral-y))
+    rotateZ(var(--spiral-tilt, 0deg));
   transform-style: preserve-3d;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
@@ -223,7 +224,7 @@
   }
   .video-spiral.is-enhanced .video-spiral__stage::before { width: 88vw; }
   .video-spiral.is-enhanced .video-spiral__stage::after { width: 58vw; }
-  .video-spiral.is-enhanced .video-spiral__item { width: min(68vw, 300px); }
+  .video-spiral.is-enhanced .video-spiral__item { width: min(54vw, 220px); }
   .video-spiral.is-enhanced .video-spiral__meta {
     right: 18px;
     bottom: 18px;
