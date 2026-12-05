@@ -841,10 +841,12 @@
   <link rel="stylesheet" href="/liquid-footer.css?v=20261205-liquid-footer-1">
   <link rel="stylesheet" href="/cinematic-scroll.css?v=20261205-cinematic-scroll-1">
   <link rel="stylesheet" href="/cinematic-gallery.css?v=20261205-cinematic-gallery-1">
+  <link rel="stylesheet" href="/instrument-experience.css?v=20261205-instrument-experience-1">
   <script src="/artist-home-interactions.js?v=20261101" defer></script>
   <script src="/liquid-buttons.js?v=20261205-liquid-footer-1" defer></script>
   <script src="/cinematic-scroll.js?v=20261205-cinematic-scroll-1" defer></script>
   <script src="/cinematic-gallery.js?v=20261205-cinematic-gallery-1" defer></script>
+  <script src="/instrument-experience.js?v=20261205-instrument-experience-1" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -955,6 +957,194 @@
           </article>
         </div>
         <p class="approach-note" data-reveal>Different musical traditions deserve their own character. The intention is not to make every song sound alike, but to let each melody lead the interpretation.</p>
+      </div>
+    </section>
+
+    <section class="instrument-chapter" id="instrument" aria-labelledby="instrument-title">
+      <div class="wrap instrument-layout">
+        <div class="instrument-copy" data-reveal>
+          <p class="eyebrow">Inside the instrument · an interactive study</p>
+          <h2 id="instrument-title">Wood, strings <em>and motion.</em></h2>
+          <p class="instrument-intro">A violin is more than its outline. Its voice comes from the relationship between the strings, the bow and a carefully shaped wooden body. Select a detail to explore its role, then set the bow in motion.</p>
+
+          <p class="instrument-detail-label">Explore the instrument</p>
+          <div class="instrument-detail-switcher" role="group" aria-label="Choose a violin part">
+            <button class="instrument-detail" type="button" data-instrument-detail="scroll" aria-pressed="true">01 <span>Scroll</span></button>
+            <button class="instrument-detail" type="button" data-instrument-detail="fingerboard" aria-pressed="false">02 <span>Fingerboard</span></button>
+            <button class="instrument-detail" type="button" data-instrument-detail="strings" aria-pressed="false">03 <span>Strings</span></button>
+            <button class="instrument-detail" type="button" data-instrument-detail="bridge" aria-pressed="false">04 <span>Bridge</span></button>
+            <button class="instrument-detail" type="button" data-instrument-detail="body" aria-pressed="false">05 <span>Body</span></button>
+          </div>
+
+          <div class="instrument-detail-output" id="instrument-part-copy" aria-live="polite" aria-atomic="true">
+            <span class="instrument-detail-index" data-detail-index>01 / THE SCROLL</span>
+            <h3 data-detail-title>A signature in the carving</h3>
+            <p data-detail-copy>The scroll finishes the violin's silhouette. Its carved spiral and pegbox give the instrument a recognisable profile while keeping the tuning pegs close to the player's hand.</p>
+          </div>
+
+          <div class="instrument-motion-row">
+            <button class="instrument-motion-toggle" type="button" aria-pressed="false" aria-label="Animate the bow">
+              <span class="instrument-motion-icon" aria-hidden="true">↝</span>
+              <span data-motion-label>Animate the bow</span>
+            </button>
+            <p class="instrument-motion-note">A visual motion study only. It does not play audio.</p>
+          </div>
+        </div>
+
+        <div class="instrument-stage" data-active-detail="scroll" data-reveal>
+          <div class="instrument-stage-meta">
+            <span>VP / Instrument study 001</span>
+            <span>Form · tension · resonance</span>
+          </div>
+
+          <svg class="instrument-svg" viewBox="0 0 720 820" role="img" aria-labelledby="violin-study-title violin-study-desc">
+            <title id="violin-study-title">Illustrated violin with strings and bow</title>
+            <desc id="violin-study-desc">A warm, technical-style vector illustration of a violin. Select the labels to learn about its scroll, fingerboard, strings, bridge and wooden body.</desc>
+            <defs>
+              <linearGradient id="vpViolinVarnish" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#f0c27b"/>
+                <stop offset=".23" stop-color="#ba7442"/>
+                <stop offset=".52" stop-color="#7d4028"/>
+                <stop offset=".78" stop-color="#c08248"/>
+                <stop offset="1" stop-color="#4c2c20"/>
+              </linearGradient>
+              <linearGradient id="vpViolinEdge" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#4f2a1e"/>
+                <stop offset=".22" stop-color="#f1c77d"/>
+                <stop offset=".48" stop-color="#8d4d2e"/>
+                <stop offset=".76" stop-color="#e5b56e"/>
+                <stop offset="1" stop-color="#3c251c"/>
+              </linearGradient>
+              <linearGradient id="vpFingerboard" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#120f0e"/>
+                <stop offset=".5" stop-color="#3a2822"/>
+                <stop offset="1" stop-color="#100d0c"/>
+              </linearGradient>
+              <linearGradient id="vpStringMetal" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#8f806c"/>
+                <stop offset=".5" stop-color="#fff0d2"/>
+                <stop offset="1" stop-color="#8f806c"/>
+              </linearGradient>
+              <linearGradient id="vpBowWood" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#eed0a0"/>
+                <stop offset=".38" stop-color="#8f5333"/>
+                <stop offset="1" stop-color="#3a2118"/>
+              </linearGradient>
+              <pattern id="vpViolinGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+                <path d="M32 0H0V32" fill="none" stroke="#d7b77c" stroke-opacity=".13" stroke-width=".7"/>
+              </pattern>
+            </defs>
+
+            <rect x="28" y="22" width="664" height="758" fill="url(#vpViolinGrid)" opacity=".22"/>
+            <path class="technical-line" d="M360 34V747 M170 480H550 M220 252H500"/>
+            <path class="measurement-line" d="M210 252H230 M210 252V704 M210 704H230"/>
+            <text class="callout-text" x="178" y="476" text-anchor="end">BODY</text>
+            <text class="callout-text" x="178" y="490" text-anchor="end">LENGTH</text>
+
+            <g class="part-body">
+              <path d="M360 252 C309 252 269 274 253 313 C235 356 253 410 282 443 C270 461 252 478 250 504 C245 555 282 631 325 667 C339 679 350 687 360 700 C370 687 381 679 395 667 C438 631 475 555 470 504 C468 478 450 461 438 443 C467 410 485 356 467 313 C451 274 411 252 360 252Z" fill="url(#vpViolinVarnish)" stroke="#e0b779" stroke-width="3"/>
+              <path d="M360 264 C316 264 281 283 266 318 C250 357 264 402 292 441 C301 454 307 470 298 488 C287 509 266 520 265 548 C263 593 298 642 335 670 C346 678 354 685 360 690 C366 685 374 678 385 670 C422 642 457 593 455 548 C454 520 433 509 422 488 C413 470 419 454 428 441 C456 402 470 357 454 318 C439 283 404 264 360 264Z" class="part-outline" stroke-width="1.2"/>
+              <path d="M360 269 C323 276 294 299 281 333 C269 367 283 404 303 434 M360 269 C397 276 426 299 439 333 C451 367 437 404 417 434" fill="none" stroke="#f0c98a" stroke-opacity=".27" stroke-width="2"/>
+              <path d="M275 528 C291 538 306 550 315 571 M445 528 C429 538 414 550 405 571" fill="none" stroke="#f0c98a" stroke-opacity=".3" stroke-width="2"/>
+              <path d="M360 276 C356 367 357 552 360 681" fill="none" stroke="#3f241b" stroke-opacity=".28" stroke-width="1.3"/>
+              <path d="M360 276 C364 367 363 552 360 681" fill="none" stroke="#f3cb8b" stroke-opacity=".17" stroke-width="1"/>
+              <path d="M286 365 C298 381 302 405 296 424 M434 365 C422 381 418 405 424 424" fill="none" stroke="#f5d298" stroke-opacity=".22" stroke-width="2"/>
+              <path d="M303 598 C322 623 339 641 360 653 M417 598 C398 623 381 641 360 653" fill="none" stroke="#4b2b1d" stroke-opacity=".28" stroke-width="2"/>
+            </g>
+
+            <g class="part-scroll">
+              <path d="M344 93 C334 78 337 58 350 45 C362 33 384 34 394 47 C402 58 398 72 388 78 C380 83 369 79 368 70 C367 63 375 57 382 60 C388 62 387 70 382 72" fill="none" stroke="url(#vpViolinEdge)" stroke-width="13" stroke-linecap="round"/>
+              <path d="M345 103 C340 119 342 142 345 165 L347 278 L373 278 L375 165 C378 142 380 119 375 103Z" fill="#5b3023" stroke="#d29b5d" stroke-width="2"/>
+              <path d="M350 104 C349 153 351 210 351 276 M370 104 C371 153 369 210 369 276" fill="none" stroke="#f0ca8b" stroke-opacity=".36" stroke-width="1.2"/>
+              <path d="M360 39 C342 35 333 47 335 62 C337 75 347 81 359 78 C370 75 378 83 374 94" fill="none" stroke="#e9bc78" stroke-width="3" stroke-linecap="round"/>
+              <path d="M360 48 C350 48 345 55 349 63 C352 68 359 67 360 62" fill="none" stroke="#38251c" stroke-width="2" stroke-linecap="round"/>
+              <g fill="#30211a" stroke="#d2a56e" stroke-width="1.6">
+                <ellipse cx="337" cy="126" rx="18" ry="6" transform="rotate(-25 337 126)"/>
+                <ellipse cx="383" cy="147" rx="18" ry="6" transform="rotate(25 383 147)"/>
+                <ellipse cx="337" cy="170" rx="18" ry="6" transform="rotate(-25 337 170)"/>
+                <ellipse cx="383" cy="191" rx="18" ry="6" transform="rotate(25 383 191)"/>
+              </g>
+              <path d="M326 126L348 126 M371 147L394 147 M326 170L348 170 M371 191L394 191" stroke="#e7c58d" stroke-width="2" stroke-linecap="round"/>
+              <path class="part-outline" d="M344 95 C340 130 342 190 344 276 M376 95 C380 130 378 190 376 276"/>
+            </g>
+
+            <g class="part-fingerboard">
+              <path d="M347 191 C349 218 349 278 345 326 L375 326 C371 278 371 218 373 191Z" fill="url(#vpFingerboard)" stroke="#a77b51" stroke-width="2"/>
+              <path d="M351 201L350 317 M369 201L370 317" stroke="#dbc49d" stroke-opacity=".18" stroke-width="1"/>
+              <path d="M344 273H376" stroke="#ebd3a8" stroke-opacity=".42" stroke-width="2"/>
+            </g>
+
+            <g class="part-strings">
+              <path class="violin-string" d="M350 94 C350 236 351 392 352 625"/>
+              <path class="violin-string" d="M357 94 C357 236 357 392 357 628"/>
+              <path class="violin-string" d="M364 94 C364 236 363 392 363 628"/>
+              <path class="violin-string" d="M371 94 C371 236 369 392 368 625"/>
+            </g>
+
+            <g class="part-fholes" fill="#251712" stroke="#e5b977" stroke-width="1.4">
+              <path d="M310 396 C300 402 299 415 307 426 C315 437 316 449 309 463 C304 475 293 485 298 494 C303 503 315 498 316 489 C317 480 311 476 314 466 C319 448 330 436 327 419 C325 405 320 397 310 396Z"/>
+              <path d="M410 396 C420 402 421 415 413 426 C405 437 404 449 411 463 C416 475 427 485 422 494 C417 503 405 498 404 489 C403 480 409 476 406 466 C401 448 390 436 393 419 C395 405 400 397 410 396Z"/>
+              <circle cx="310" cy="402" r="3" fill="#e5b977" stroke="none"/>
+              <circle cx="410" cy="402" r="3" fill="#e5b977" stroke="none"/>
+              <circle cx="300" cy="492" r="3" fill="#e5b977" stroke="none"/>
+              <circle cx="420" cy="492" r="3" fill="#e5b977" stroke="none"/>
+            </g>
+
+            <g class="part-bridge">
+              <path d="M337 468 C341 458 346 456 360 456 C374 456 379 458 383 468 L379 499 C370 505 350 505 341 499Z" fill="#d8b47c" stroke="#f3d49e" stroke-width="2"/>
+              <path d="M343 468 C351 473 369 473 377 468 M347 497L343 515 M373 497L377 515" fill="none" stroke="#69412a" stroke-width="2"/>
+              <path d="M344 479H376" stroke="#fff0d2" stroke-opacity=".6" stroke-width="1.2"/>
+            </g>
+
+            <g class="part-body">
+              <path d="M336 512 C344 523 376 523 384 512 L399 642 C384 655 376 661 360 670 C344 661 336 655 321 642Z" fill="url(#vpFingerboard)" stroke="#c59b69" stroke-width="1.6"/>
+              <path d="M342 520L355 651 M378 520L365 651" fill="none" stroke="#d7b77c" stroke-opacity=".4" stroke-width="1"/>
+              <path d="M347 642 C353 649 367 649 373 642" fill="none" stroke="#e8c58a" stroke-width="2"/>
+              <path d="M337 506L383 506" stroke="#e5b977" stroke-width="2"/>
+            </g>
+
+            <g class="resonance-rings" aria-hidden="true">
+              <path d="M470 411 C532 389 545 329 506 292"/>
+              <path d="M486 434 C574 406 592 318 532 264"/>
+              <path d="M500 458 C608 425 630 308 558 236"/>
+            </g>
+
+            <g class="violin-bow">
+              <path class="bow-shaft" d="M105 529 C232 513 466 468 613 430"/>
+              <path class="bow-hair" d="M108 540 C238 523 467 479 613 440"/>
+              <path class="bow-frog" d="M111 526L141 520L150 539L119 547Z"/>
+              <path class="bow-detail" d="M120 528L143 523 M124 541L147 536"/>
+              <path d="M611 429L626 425" stroke="#e2c394" stroke-width="5" stroke-linecap="round"/>
+            </g>
+
+            <g aria-hidden="true">
+              <path class="measurement-line" d="M397 104H520L542 84"/>
+              <circle class="callout-dot" cx="397" cy="104" r="3"/>
+              <text class="callout-text" x="552" y="85">SCROLL</text>
+
+              <path class="measurement-line" d="M378 264H520L542 244"/>
+              <circle class="callout-dot" cx="378" cy="264" r="3"/>
+              <text class="callout-text" x="552" y="245">FINGERBOARD</text>
+
+              <path class="measurement-line" d="M374 462H520L542 442"/>
+              <circle class="callout-dot" cx="374" cy="462" r="3"/>
+              <text class="callout-text" x="552" y="443">BRIDGE</text>
+
+              <path class="measurement-line" d="M420 420H520L542 400"/>
+              <circle class="callout-dot" cx="420" cy="420" r="3"/>
+              <text class="callout-text" x="552" y="401">F-HOLES</text>
+
+              <path class="measurement-line" d="M454 584H520L542 564"/>
+              <circle class="callout-dot" cx="454" cy="584" r="3"/>
+              <text class="callout-text" x="552" y="565">RESONANT BODY</text>
+            </g>
+          </svg>
+
+          <div class="instrument-caption">
+            <span>Illustrative instrument drawing</span>
+            <span>String · bow · resonance</span>
+          </div>
+        </div>
       </div>
     </section>
 

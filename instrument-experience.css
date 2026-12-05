@@ -1,0 +1,504 @@
+/* ==========================================================================
+   VIOLIN EXPERIENCE — an interactive, lightweight instrument study
+   Original inline SVG, editorial controls and user-triggered motion.
+   No external 3D runtime, audio playback or replacement photography.
+   ========================================================================== */
+
+.instrument-chapter {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(78px, 9vw, 126px) 0;
+  border-top: 1px solid rgba(216, 186, 136, .22);
+  border-bottom: 1px solid rgba(216, 186, 136, .18);
+  background:
+    radial-gradient(ellipse at 78% 48%, rgba(183, 123, 91, .13), transparent 36rem),
+    radial-gradient(ellipse at 12% 88%, rgba(131, 181, 162, .075), transparent 30rem),
+    linear-gradient(135deg, #101914 0%, #171610 50%, #0b1418 100%);
+}
+
+.instrument-chapter::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  opacity: .15;
+  background-image:
+    linear-gradient(rgba(224, 193, 142, .13) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(224, 193, 142, .13) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+}
+
+.instrument-layout {
+  display: grid;
+  grid-template-columns: minmax(270px, .78fr) minmax(0, 1.22fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 84px);
+}
+
+.instrument-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 475px;
+}
+
+.instrument-copy .eyebrow {
+  color: #d7b77c;
+}
+
+.instrument-copy h2 {
+  max-width: 470px;
+  color: #f1e7d6;
+  font-size: clamp(42px, 5.2vw, 68px);
+}
+
+.instrument-copy h2 em {
+  color: #d7b77c;
+}
+
+.instrument-intro {
+  max-width: 440px;
+  margin: 21px 0 30px;
+  color: #c0b5a5;
+  font-size: 13px;
+  line-height: 1.95;
+}
+
+.instrument-detail-label {
+  margin: 0 0 10px;
+  color: #988b78;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+.instrument-detail-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 16px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid rgba(215, 181, 121, .18);
+}
+
+.instrument-detail {
+  position: relative;
+  min-height: 38px;
+  padding: 5px 0;
+  border: 0;
+  color: #a9a092;
+  background: transparent;
+  font: 700 9px/1.3 var(--sans, Arial, sans-serif);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color .22s ease;
+}
+
+.instrument-detail span {
+  margin-left: 5px;
+  color: inherit;
+  font-weight: 600;
+}
+
+.instrument-detail::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -16px;
+  left: 0;
+  height: 2px;
+  transform: scaleX(0);
+  transform-origin: left center;
+  background: linear-gradient(90deg, #b77b5b, #e0c18e);
+  transition: transform .24s ease;
+}
+
+.instrument-detail:hover,
+.instrument-detail:focus-visible,
+.instrument-detail[aria-pressed="true"] {
+  color: #f0d8a9;
+}
+
+.instrument-detail[aria-pressed="true"]::after {
+  transform: scaleX(1);
+}
+
+.instrument-detail:focus-visible,
+.instrument-motion-toggle:focus-visible {
+  outline: 2px solid rgba(240, 216, 169, .88);
+  outline-offset: 5px;
+}
+
+.instrument-detail-output {
+  min-height: 126px;
+  padding: 19px 0 4px 17px;
+  border-left: 1px solid rgba(215, 181, 121, .42);
+}
+
+.instrument-detail-index {
+  display: block;
+  margin-bottom: 7px;
+  color: #c79a70;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .19em;
+  text-transform: uppercase;
+}
+
+.instrument-detail-output h3 {
+  margin: 0 0 6px;
+  color: #f1e7d6;
+  font: 600 27px/1.1 var(--serif, Georgia, serif);
+}
+
+.instrument-detail-output p {
+  max-width: 405px;
+  margin: 0;
+  color: #b9b0a2;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.instrument-motion-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 17px;
+  margin-top: 26px;
+}
+
+.instrument-motion-toggle {
+  min-height: 46px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 17px;
+  border: 1px solid rgba(215, 181, 121, .48);
+  border-radius: 2px;
+  color: #17150f;
+  background: linear-gradient(125deg, #ead5ab, #c69a63);
+  box-shadow: 0 9px 26px rgba(0, 0, 0, .18);
+  font: 800 9px/1 var(--sans, Arial, sans-serif);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+
+.instrument-motion-toggle:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 244, 219, .8);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .24), 0 0 22px rgba(215, 181, 121, .12);
+}
+
+.instrument-motion-icon {
+  display: inline-grid;
+  width: 20px;
+  height: 20px;
+  place-items: center;
+  border: 1px solid rgba(35, 27, 17, .3);
+  border-radius: 50%;
+  font-size: 13px;
+  line-height: 1;
+}
+
+.instrument-motion-toggle[aria-pressed="true"] .instrument-motion-icon {
+  font-size: 10px;
+}
+
+.instrument-motion-note {
+  max-width: 180px;
+  margin: 0;
+  color: #938b7f;
+  font-size: 9px;
+  line-height: 1.55;
+}
+
+.instrument-stage {
+  position: relative;
+  min-width: 0;
+  padding: clamp(12px, 2vw, 24px);
+  border: 1px solid rgba(215, 181, 121, .22);
+  background:
+    radial-gradient(ellipse at 52% 43%, rgba(215, 181, 121, .12), transparent 48%),
+    linear-gradient(145deg, rgba(255, 255, 255, .045), rgba(255, 255, 255, .008));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .055),
+    0 26px 70px rgba(0, 0, 0, .22);
+}
+
+.instrument-stage::before,
+.instrument-stage::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  width: 42px;
+  height: 42px;
+  pointer-events: none;
+}
+
+.instrument-stage::before {
+  top: 9px;
+  left: 9px;
+  border-top: 1px solid rgba(224, 193, 142, .55);
+  border-left: 1px solid rgba(224, 193, 142, .55);
+}
+
+.instrument-stage::after {
+  right: 9px;
+  bottom: 9px;
+  border-right: 1px solid rgba(224, 193, 142, .4);
+  border-bottom: 1px solid rgba(224, 193, 142, .4);
+}
+
+.instrument-stage-meta {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 3px 6px 0;
+  color: #a79a84;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+.instrument-stage-meta span:last-child {
+  color: #c79a70;
+}
+
+.instrument-svg {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 690px;
+  margin: 0 auto;
+  overflow: visible;
+}
+
+.instrument-svg .technical-line {
+  fill: none;
+  stroke: rgba(224, 193, 142, .34);
+  stroke-width: 1;
+  stroke-dasharray: 3 7;
+}
+
+.instrument-svg .measurement-line {
+  fill: none;
+  stroke: rgba(224, 193, 142, .5);
+  stroke-width: 1;
+}
+
+.instrument-svg .callout-text {
+  fill: #bba886;
+  font-family: var(--sans, Arial, sans-serif);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.instrument-svg .callout-dot {
+  fill: #e0c18e;
+  stroke: rgba(224, 193, 142, .25);
+  stroke-width: 5;
+  paint-order: stroke;
+}
+
+.instrument-svg .part-outline {
+  fill: none;
+  stroke: rgba(247, 220, 168, .72);
+  stroke-width: 2;
+}
+
+.instrument-svg .part-scroll,
+.instrument-svg .part-fingerboard,
+.instrument-svg .part-strings,
+.instrument-svg .part-bridge,
+.instrument-svg .part-fholes,
+.instrument-svg .part-body {
+  transition: opacity .28s ease, filter .28s ease;
+  opacity: .78;
+}
+
+.instrument-stage[data-active-detail="scroll"] .part-scroll,
+.instrument-stage[data-active-detail="fingerboard"] .part-fingerboard,
+.instrument-stage[data-active-detail="strings"] .part-strings,
+.instrument-stage[data-active-detail="bridge"] .part-bridge,
+.instrument-stage[data-active-detail="body"] .part-body,
+.instrument-stage[data-active-detail="body"] .part-fholes {
+  opacity: 1;
+  filter: drop-shadow(0 0 7px rgba(237, 202, 139, .46));
+}
+
+.instrument-stage[data-active-detail="strings"] .part-bridge {
+  opacity: 1;
+}
+
+.instrument-svg .violin-string {
+  fill: none;
+  stroke: url(#vpStringMetal);
+  stroke-width: 2.3;
+  stroke-linecap: round;
+}
+
+.instrument-svg .violin-string:nth-child(2n) {
+  stroke-width: 1.7;
+  opacity: .85;
+}
+
+.instrument-svg .violin-bow {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity .25s ease;
+}
+
+.instrument-svg .bow-shaft {
+  fill: none;
+  stroke: url(#vpBowWood);
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+
+.instrument-svg .bow-hair {
+  fill: none;
+  stroke: rgba(244, 228, 197, .94);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+
+.instrument-svg .bow-frog {
+  fill: #241b16;
+  stroke: #d5b47d;
+  stroke-width: 1.5;
+}
+
+.instrument-svg .bow-detail {
+  fill: none;
+  stroke: rgba(240, 216, 169, .8);
+  stroke-width: 1.4;
+}
+
+.instrument-svg .resonance-rings {
+  fill: none;
+  stroke: rgba(215, 181, 121, .62);
+  stroke-width: 1.6;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.instrument-stage.is-playing .violin-bow {
+  animation: vp-violin-bow-stroke 2.05s cubic-bezier(.45, 0, .55, 1) infinite alternate;
+}
+
+.instrument-stage.is-playing .part-strings {
+  animation: vp-violin-string-response .105s ease-in-out infinite alternate;
+}
+
+.instrument-stage.is-playing .resonance-rings {
+  animation: vp-violin-resonance 1.75s ease-out infinite;
+}
+
+.instrument-stage.is-playing .bow-shaft {
+  filter: drop-shadow(0 0 5px rgba(231, 196, 132, .55));
+}
+
+.instrument-caption {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 8px 4px;
+  color: #928a7c;
+  font-size: 8px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.instrument-caption span:last-child {
+  color: #c79a70;
+}
+
+@keyframes vp-violin-bow-stroke {
+  0% { transform: translate3d(-8px, 2px, 0) rotate(-1.35deg); }
+  100% { transform: translate3d(8px, -2px, 0) rotate(1.35deg); }
+}
+
+@keyframes vp-violin-string-response {
+  from { transform: translateX(-.65px); }
+  to { transform: translateX(.65px); }
+}
+
+@keyframes vp-violin-resonance {
+  0% { opacity: 0; transform: scale(.82); }
+  32% { opacity: .42; }
+  100% { opacity: 0; transform: scale(1.16); }
+}
+
+@media (max-width: 960px) {
+  .instrument-layout {
+    grid-template-columns: minmax(250px, .9fr) minmax(0, 1.1fr);
+    gap: 30px;
+  }
+  .instrument-copy h2 { font-size: clamp(40px, 5vw, 58px); }
+  .instrument-svg .callout-text { font-size: 9px; }
+}
+
+@media (max-width: 760px) {
+  .instrument-chapter { padding: 74px 0 78px; }
+  .instrument-layout { grid-template-columns: 1fr; gap: 35px; }
+  .instrument-copy { max-width: 620px; }
+  .instrument-copy h2 { max-width: 520px; font-size: clamp(43px, 10vw, 62px); }
+  .instrument-intro { max-width: 580px; }
+  .instrument-stage {
+    width: min(100%, 620px);
+    justify-self: center;
+    padding: 12px;
+  }
+  .instrument-svg { max-height: none; }
+  .instrument-caption { font-size: 7px; letter-spacing: .08em; }
+  .instrument-motion-row { align-items: flex-start; }
+  .instrument-motion-note { padding-top: 7px; }
+}
+
+@media (max-width: 420px) {
+  .instrument-detail-switcher { gap: 4px 13px; }
+  .instrument-detail { font-size: 8px; }
+  .instrument-stage-meta { font-size: 7px; letter-spacing: .12em; }
+  .instrument-svg .callout-text { font-size: 8px; letter-spacing: 1.5px; }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .instrument-detail,
+  .instrument-motion-toggle { min-height: 44px; }
+  .instrument-motion-toggle:hover { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .instrument-detail,
+  .instrument-motion-toggle,
+  .instrument-svg .part-scroll,
+  .instrument-svg .part-fingerboard,
+  .instrument-svg .part-strings,
+  .instrument-svg .part-bridge,
+  .instrument-svg .part-fholes,
+  .instrument-svg .part-body { transition: none !important; }
+
+  .instrument-stage.is-playing .violin-bow,
+  .instrument-stage.is-playing .part-strings,
+  .instrument-stage.is-playing .resonance-rings { animation: none !important; }
+
+  .instrument-stage.is-playing .bow-shaft {
+    filter: drop-shadow(0 0 6px rgba(231, 196, 132, .62));
+  }
+}
