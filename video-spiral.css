@@ -151,10 +151,15 @@
     rotateY(var(--spiral-angle))
     translateZ(var(--spiral-radius, 320px))
     translateY(var(--spiral-y))
-    rotateZ(var(--spiral-tilt, 0deg));
+    rotateZ(var(--spiral-tilt, 0deg))
+    rotateZ(var(--spiral-edge-rotation, 0deg))
+    scale(var(--spiral-edge-scale, 1));
   transform-style: preserve-3d;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
+  opacity: var(--spiral-edge-opacity, 1);
+  transform-origin: center center;
+  will-change: transform, opacity;
 }
 .video-spiral.is-enhanced .video-spiral__link {
   display: block;
