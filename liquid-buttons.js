@@ -180,6 +180,12 @@
     var output = document.getElementById("listeningJourneyOutput");
     if (output && "MutationObserver" in window) {
       listeningSurfaceObserver = new MutationObserver(function () {
+        /* Recommendations are replaced when a new mood is selected.
+           Drop detached cards so repeated choices do not retain stale nodes. */
+        listeningSurfaceStates = listeningSurfaceStates.filter(function (state) {
+          return state.element.isConnected !== false;
+        });
+
         Array.prototype.forEach.call(
           output.querySelectorAll(".listening-track"),
           addListeningSurface
