@@ -1,22 +1,23 @@
 /* ==========================================================================
    OTTO-INSPIRED INSTRUMENT REVEAL
-   Scroll-led assembly of the existing violin illustration.
-   No new artwork, external runtime, layout replacement or video-spiral changes.
+   Clear, reversible product choreography: separate -> assembled -> separate.
+   Uses the existing violin artwork; no external runtime or spiral changes.
    ========================================================================== */
 
 #instrument.has-otto-product-transition {
   --otto-svg-opacity: 1;
   --otto-svg-scale: 1;
-  --otto-scroll-shift: 0px;
-  --otto-fingerboard-shift: 0px;
-  --otto-strings-scale: 1;
-  --otto-bridge-shift: 0px;
-  --otto-fholes-shift: 0px;
-  --otto-callout-opacity: 1;
+  --otto-separation: 1;
+  --otto-scroll-shift: -72px;
+  --otto-fingerboard-shift: 64px;
+  --otto-strings-scale: .82;
+  --otto-bridge-shift: 48px;
+  --otto-fholes-shift: 34px;
+  --otto-callout-opacity: .38;
 }
 
-/* The illustration is the product: it settles into its final scale as the
-   instrument chapter enters, rather than making the whole page move. */
+/* Keep the illustration present throughout the transition. Its size changes
+   only slightly; the construction details provide the visible movement. */
 #instrument.has-otto-product-transition .instrument-svg {
   opacity: var(--otto-svg-opacity, 1);
   transform: scale(var(--otto-svg-scale, 1));
@@ -24,8 +25,6 @@
   will-change: transform, opacity;
 }
 
-/* Separate construction details settle into the assembled instrument.
-   Their existing selected-part highlights remain controlled by the selector. */
 #instrument.has-otto-product-transition .instrument-svg .part-scroll,
 #instrument.has-otto-product-transition .instrument-svg .part-fingerboard,
 #instrument.has-otto-product-transition .instrument-svg .part-strings,
@@ -33,37 +32,44 @@
 #instrument.has-otto-product-transition .instrument-svg .part-fholes {
   transform-box: fill-box;
   transform-origin: center;
-  transition: opacity .28s ease, filter .28s ease;
   will-change: transform;
 }
 
 #instrument.has-otto-product-transition .instrument-svg .part-scroll {
-  transform: translateY(var(--otto-scroll-shift, 0px));
+  transform: translateY(var(--otto-scroll-shift, -72px));
 }
 
 #instrument.has-otto-product-transition .instrument-svg .part-fingerboard {
-  transform: translateX(var(--otto-fingerboard-shift, 0px));
+  transform: translateX(var(--otto-fingerboard-shift, 64px));
 }
 
 #instrument.has-otto-product-transition .instrument-svg .part-strings {
-  transform: scaleY(var(--otto-strings-scale, 1));
+  transform: scaleY(var(--otto-strings-scale, .82));
 }
 
 #instrument.has-otto-product-transition .instrument-svg .part-bridge {
-  transform: translateY(var(--otto-bridge-shift, 0px));
+  transform: translateY(var(--otto-bridge-shift, 48px));
 }
 
 #instrument.has-otto-product-transition .instrument-svg .part-fholes {
-  transform: translateY(var(--otto-fholes-shift, 0px));
+  transform: translateY(var(--otto-fholes-shift, 34px));
 }
 
 #instrument.has-otto-product-transition .instrument-svg .instrument-callouts {
-  opacity: var(--otto-callout-opacity, 1);
+  opacity: var(--otto-callout-opacity, .38);
 }
 
 @media (max-width: 760px) {
   #instrument.has-otto-product-transition .instrument-svg {
     transform-origin: 50% 50%;
+  }
+
+  #instrument.has-otto-product-transition .instrument-svg .part-scroll {
+    transform: translateY(var(--otto-scroll-shift, -72px));
+  }
+
+  #instrument.has-otto-product-transition .instrument-svg .part-fingerboard {
+    transform: translateX(var(--otto-fingerboard-shift, 64px));
   }
 }
 
