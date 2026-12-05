@@ -1,13 +1,13 @@
 /* ==========================================================================
    OTTO-INSPIRED INSTRUMENT REVEAL
-   Clear, reversible product choreography: separate -> assembled -> separate.
-   Uses the existing violin artwork; no external runtime or spiral changes.
+   The violin enters, assembles, holds, then separates as it exits.
+   The existing instrument art and all manual controls remain unchanged.
    ========================================================================== */
 
 #instrument.has-otto-product-transition {
-  --otto-svg-opacity: 1;
-  --otto-svg-scale: 1;
-  --otto-separation: 1;
+  /* Safe CSS-only starting pose while the chapter enters the viewport. */
+  --otto-svg-opacity: .98;
+  --otto-svg-scale: .955;
   --otto-scroll-shift: -72px;
   --otto-fingerboard-shift: 64px;
   --otto-strings-scale: .82;
@@ -16,11 +16,10 @@
   --otto-callout-opacity: .38;
 }
 
-/* Keep the illustration present throughout the transition. Its size changes
-   only slightly; the construction details provide the visible movement. */
+/* Keep the main instrument present; the separate construction groups move. */
 #instrument.has-otto-product-transition .instrument-svg {
-  opacity: var(--otto-svg-opacity, 1);
-  transform: scale(var(--otto-svg-scale, 1));
+  opacity: var(--otto-svg-opacity, .98);
+  transform: scale(var(--otto-svg-scale, .955));
   transform-origin: 50% 51%;
   will-change: transform, opacity;
 }
@@ -62,14 +61,6 @@
 @media (max-width: 760px) {
   #instrument.has-otto-product-transition .instrument-svg {
     transform-origin: 50% 50%;
-  }
-
-  #instrument.has-otto-product-transition .instrument-svg .part-scroll {
-    transform: translateY(var(--otto-scroll-shift, -72px));
-  }
-
-  #instrument.has-otto-product-transition .instrument-svg .part-fingerboard {
-    transform: translateX(var(--otto-fingerboard-shift, 64px));
   }
 }
 
