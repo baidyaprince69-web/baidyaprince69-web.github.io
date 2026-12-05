@@ -3,10 +3,68 @@
 
   var reducedMotion = window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Keep the current navigation item in sync with the section in view.
+     This is semantic state only; it also runs for reduced-motion visitors. */
+  function setupSectionMarker() {
+    var links = Array.prototype.slice.call(
+      document.querySelectorAll('.site-header .nav > a[href^="#"]')
+    );
+    if (!links.length || !("IntersectionObserver" in window)) return;
+
+    var sections = new Map();
+    links.forEach(function (link) {
+      var id = link.getAttribute("href").slice(1);
+      var section = document.getElementById(id);
+      if (section) sections.set(section, link);
+    });
+    if (!sections.size) return;
+
+    var visible = new Set();
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) visible.add(entry.target);
+        else visible.delete(entry.target);
+      });
+
+      var markerLine = window.innerHeight * 0.30;
+      var activeSection = null;
+      var nearestDistance = Infinity;
+
+      visible.forEach(function (section) {
+        var rect = section.getBoundingClientRect();
+        var distance = Math.abs(rect.top - markerLine);
+        if (rect.bottom > markerLine && distance < nearestDistance) {
+          nearestDistance = distance;
+          activeSection = section;
+        }
+      });
+
+      sections.forEach(function (link, section) {
+        if (section === activeSection) {
+          link.setAttribute("aria-current", "location");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+    }, {
+      rootMargin: "-22% 0px -68% 0px",
+      threshold: 0
+    });
+
+    sections.forEach(function (link, section) {
+      observer.observe(section);
+    });
+  }
+
+  setupSectionMarker();
+
   if (reducedMotion || !window.requestAnimationFrame) return;
 
   var controls = Array.prototype.slice.call(
-    document.querySelectorAll(".button, .listening-mood-choice, .menu-toggle")
+    document.querySelectorAll(
+      ".button, .listening-mood-choice, .menu-toggle, .site-header .nav > a[href^='#']"
+    )
   );
   if (!controls.length) return;
 

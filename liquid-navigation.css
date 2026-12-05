@@ -1,0 +1,83 @@
+/* ==========================================================================
+   LIQUID NAVIGATION — soft moving sheen and section-aware active marker
+   Reuses existing nav geometry, underline and mobile menu behaviour.
+   ========================================================================== */
+
+.site-header .nav > a[href^="#"] {
+  --liquid-x: 50%;
+  --liquid-y: 50%;
+  isolation: isolate;
+  border-radius: 999px;
+  background: transparent;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.site-header .nav > a[href^="#"]::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 2px -7px;
+  border: 1px solid rgba(217, 183, 123, .16);
+  border-radius: 999px;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(
+      ellipse 82% 145% at var(--liquid-x) var(--liquid-y),
+      rgba(245, 217, 157, .20) 0%,
+      rgba(183, 123, 91, .11) 34%,
+      rgba(131, 181, 162, .045) 58%,
+      transparent 74%
+    );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .055),
+    0 4px 16px rgba(0, 0, 0, .08);
+  transition: opacity .24s ease, border-color .24s ease, box-shadow .24s ease;
+}
+
+.site-header .nav > a[href^="#"].is-liquid-active::before,
+.site-header .nav > a[href^="#"]:hover::before,
+.site-header .nav > a[href^="#"]:focus-visible::before,
+.site-header .nav > a[href^="#"][aria-current="location"]::before {
+  opacity: 1;
+}
+
+.site-header .nav > a[href^="#"][aria-current="location"] {
+  color: #f5d99d;
+}
+
+.site-header .nav > a[href^="#"][aria-current="location"]::before {
+  border-color: rgba(217, 183, 123, .28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .075),
+    0 0 18px rgba(217, 183, 123, .09);
+}
+
+.site-header .nav > a[href^="#"][aria-current="location"]::after {
+  height: 2px;
+  transform: scaleX(1);
+  background: linear-gradient(90deg, #b77b5b, #f0d49a 54%, #83b5a2);
+  box-shadow: 0 0 10px rgba(217, 183, 123, .22);
+}
+
+.site-header .nav > a[href^="#"]:focus-visible {
+  outline: 2px solid rgba(245, 217, 157, .88);
+  outline-offset: 5px;
+}
+
+@media (max-width: 760px) {
+  .site-header .nav > a[href^="#"]::before {
+    inset: 2px 0;
+    border-radius: 8px;
+  }
+
+  .site-header .nav > a[href^="#"][aria-current="location"]::after {
+    height: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header .nav > a[href^="#"]::before {
+    transition: none !important;
+  }
+}
