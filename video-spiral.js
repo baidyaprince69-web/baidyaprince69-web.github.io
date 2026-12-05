@@ -1,0 +1,137 @@
+/* Violin Prince — scroll-scrubbed 3D photo spiral */
+(function () {
+  'use strict';
+
+  var root = document.querySelector('[data-video-spiral]');
+  if (!root) return;
+
+  var runway = root.querySelector('[data-spiral-runway]');
+  var stage = root.querySelector('[data-spiral-stage]');
+  var list = root.querySelector('[data-spiral-list]');
+  var items = Array.prototype.slice.call(root.querySelectorAll('[data-spiral-item]'));
+  var countOutput = root.querySelector('[data-spiral-count]');
+  var titleOutput = root.querySelector('[data-spiral-title]');
+  var reducedMotion = window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!runway || !stage || !list || items.length < 2 || reducedMotion) return;
+
+  var activeIndex = -1;
+  var frame = 0;
+  var step = 0;
+  var lastIndex = items.length - 1;
+  var stickyTop = 0;
+
+  function clamp(value, minimum, maximum) {
+    return Math.min(maximum, Math.max(minimum, value));
+  }
+
+  function setActive(index) {
+    if (index === activeIndex) return;
+    activeIndex = index;
+
+    items.forEach(function (item, itemIndex) {
+      var active = itemIndex === index;
+      item.classList.toggle('is-active', active);
+      var link = item.querySelector('a');
+      if (link) {
+        link.setAttribute('tabindex', active ? '0' : '-1');
+        if (active) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
+      }
+    });
+
+    var activeItem = items[index];
+    if (countOutput) {
+      countOutput.textContent =
+        String(index + 1).padStart(2, '0') + ' / ' +
+        String(items.length).padStart(2, '0');
+    }
+    if (titleOutput && activeItem) {
+      titleOutput.textContent = activeItem.getAttribute('data-video-title') || '';
+    }
+    stage.setAttribute(
+      'aria-label',
+      'Spiral gallery. Video ' + (index + 1) + ' of ' + items.length + ': ' +
+      (activeItem ? activeItem.getAttribute('data-video-title') : '') +
+      '. Scroll or use the arrow keys to move between videos.'
+    );
+  }
+
+  function update() {
+    frame = 0;
+    var bounds = runway.getBoundingClientRect();
+    var stageHeight = stage.clientHeight;
+    var maxDistance = Math.max(1, runway.offsetHeight - stageHeight);
+    var passed = stickyTop - bounds.top;
+    var progress = clamp(passed / maxDistance, 0, 1);
+    var rotation = -progress * lastIndex * 45;
+    var translateY = -progress * lastIndex * step;
+
+    list.style.transform =
+      'translate3d(0,' + translateY.toFixed(2) + 'px,0) rotateY(' +
+      rotation.toFixed(2) + 'deg)';
+
+    setActive(clamp(Math.round(progress * lastIndex), 0, lastIndex));
+  }
+
+  function scheduleUpdate() {
+    if (!frame) frame = window.requestAnimationFrame(update);
+  }
+
+  function layout() {
+    var stageHeight = Math.max(1, stage.clientHeight);
+    step = stageHeight / 8;
+    stickyTop = parseFloat(window.getComputedStyle(stage).top) || 0;
+
+    root.style.setProperty('--spiral-radius',
+      (window.innerWidth <= 760 ? Math.min(245, Math.max(165, window.innerWidth * 0.46)) :
+        Math.min(390, Math.max(220, window.innerWidth * 0.27))) + 'px'
+    );
+    runway.style.setProperty(
+      '--spiral-runway-height',
+      (stageHeight + lastIndex * step) + 'px'
+    );
+
+    items.forEach(function (item, index) {
+      item.style.setProperty('--spiral-angle', (index * 45) + 'deg');
+      item.style.setProperty('--spiral-y', (index * step) + 'px');
+    });
+
+    scheduleUpdate();
+  }
+
+  function goTo(index) {
+    var next = clamp(index, 0, lastIndex);
+    var bounds = runway.getBoundingClientRect();
+    var startAt = window.scrollY + bounds.top - stickyTop;
+    window.scrollTo({
+      top: startAt + next * step,
+      behavior: 'smooth'
+    });
+  }
+
+  stage.addEventListener('keydown', function (event) {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.key === 'ArrowDown' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      goTo(activeIndex + 1);
+    } else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') {
+      event.preventDefault();
+      goTo(activeIndex - 1);
+    } else if (event.key === 'Home') {
+      event.preventDefault();
+      goTo(0);
+    } else if (event.key === 'End') {
+      event.preventDefault();
+      goTo(lastIndex);
+    }
+  });
+
+  root.classList.add('is-enhanced');
+  window.addEventListener('scroll', scheduleUpdate, { passive: true });
+  window.addEventListener('resize', layout, { passive: true });
+  layout();
+  setActive(0);
+  scheduleUpdate();
+}());
