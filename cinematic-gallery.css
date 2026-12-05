@@ -40,7 +40,7 @@
 #performances .track-card.is-gallery-active .track-image img {
   /* Scroll variables are updated per frame; avoid repeatedly restarting the
      original hover transition while retaining its filter transition. */
-  transition: filter .65s ease;
+  transition: transform .65s cubic-bezier(.2,.7,.2,1), filter .65s ease;
 }
 
 /* Preserve the established 1.045 hover zoom on top of the scroll depth. */
