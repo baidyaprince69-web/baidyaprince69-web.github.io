@@ -1,0 +1,76 @@
+/* ==========================================================================
+   LIQUID LISTENING SURFACES — pointer-responsive light for performance cards
+   Decorative only: overlays never receive pointer events or alter card links.
+   ========================================================================== */
+
+#performances .track-card,
+#discover .listening-track {
+  position: relative;
+  isolation: isolate;
+}
+
+#performances .track-card > :not(.liquid-listening-glow),
+#discover .listening-track > :not(.liquid-listening-glow) {
+  position: relative;
+  z-index: 1;
+}
+
+.liquid-listening-glow {
+  --listening-liquid-x: 50%;
+  --listening-liquid-y: 50%;
+  --listening-liquid-strength: 0;
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: block;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: calc(var(--listening-liquid-strength) * .82);
+  background:
+    radial-gradient(
+      ellipse 58% 52% at var(--listening-liquid-x) var(--listening-liquid-y),
+      rgba(245, 217, 157, .26) 0%,
+      rgba(217, 183, 123, .16) 28%,
+      rgba(169, 120, 91, .095) 48%,
+      transparent 76%
+    ),
+    linear-gradient(
+      118deg,
+      transparent 29%,
+      rgba(245, 239, 229, .045) 49%,
+      transparent 68%
+    );
+  mix-blend-mode: soft-light;
+  transition: opacity .28s ease;
+}
+
+#performances .track-card.is-liquid-listening .liquid-listening-glow,
+#discover .listening-track.is-liquid-listening .liquid-listening-glow {
+  opacity: calc(var(--listening-liquid-strength) * .82);
+}
+
+#performances .track-card:focus-within,
+#discover .listening-track:focus-visible {
+  outline: 2px solid rgba(217, 183, 123, .74);
+  outline-offset: 3px;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .liquid-listening-glow {
+    opacity: .16;
+    background:
+      radial-gradient(
+        ellipse 75% 35% at 50% 0%,
+        rgba(245, 239, 229, .14),
+        rgba(217, 183, 123, .075) 42%,
+        transparent 80%
+      );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liquid-listening-glow {
+    transition: none !important;
+    opacity: 0 !important;
+  }
+}

@@ -116,6 +116,85 @@
 
   states = controls.map(makeState);
   var portraitStates = [];
+  var listeningSurfaceStates = [];
+  var listeningSurfaceObserver = null;
+
+  function addListeningSurface(element) {
+    if (!element || element.querySelector(".liquid-listening-glow")) return;
+
+    var glow = document.createElement("span");
+    glow.className = "liquid-listening-glow";
+    glow.setAttribute("aria-hidden", "true");
+    element.appendChild(glow);
+
+    var state = {
+      element: element,
+      glow: glow,
+      hovered: false,
+      current: { x: 50, y: 50, strength: 0 },
+      target: { x: 50, y: 50, strength: 0 },
+      velocity: { x: 0, y: 0, strength: 0 }
+    };
+
+    function pointTo(event) {
+      var rect = element.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+
+      state.target.x = clamp(((event.clientX - rect.left) / rect.width) * 100, 0, 100);
+      state.target.y = clamp(((event.clientY - rect.top) / rect.height) * 100, 0, 100);
+      state.target.strength = 1;
+      element.classList.add("is-liquid-listening");
+      wake();
+    }
+
+    element.addEventListener("pointerenter", function (event) {
+      if (event.pointerType === "touch") return;
+      state.hovered = true;
+      pointTo(event);
+    });
+
+    element.addEventListener("pointermove", function (event) {
+      if (event.pointerType === "touch") return;
+      state.hovered = true;
+      pointTo(event);
+    });
+
+    element.addEventListener("pointerleave", function (event) {
+      if (event.pointerType === "touch") return;
+      state.hovered = false;
+      state.target.x = 50;
+      state.target.y = 50;
+      state.target.strength = 0;
+      wake();
+    });
+
+    listeningSurfaceStates.push(state);
+  }
+
+  function setupListeningSurfaces() {
+    Array.prototype.forEach.call(
+      document.querySelectorAll("#performances .track-card, #discover .listening-track"),
+      addListeningSurface
+    );
+
+    var output = document.getElementById("listeningJourneyOutput");
+    if (output && "MutationObserver" in window) {
+      listeningSurfaceObserver = new MutationObserver(function () {
+        /* Recommendations are replaced when a new mood is selected.
+           Drop detached cards so repeated choices do not retain stale nodes. */
+        listeningSurfaceStates = listeningSurfaceStates.filter(function (state) {
+          return state.element.isConnected !== false;
+        });
+
+        Array.prototype.forEach.call(
+          output.querySelectorAll(".listening-track"),
+          addListeningSurface
+        );
+      });
+      listeningSurfaceObserver.observe(output, { childList: true, subtree: true });
+    }
+  }
+
 
   function setupPortraitLight() {
     var portraits = Array.prototype.slice.call(
@@ -210,6 +289,7 @@
   }
 
   setupPortraitLight();
+  setupListeningSurfaces();
 
   function spring(state, key) {
     var current = state.current[key];
@@ -287,6 +367,22 @@
       }
     });
 
+    listeningSurfaceStates.forEach(function (state) {
+      spring(state, "x");
+      spring(state, "y");
+      spring(state, "strength");
+
+      state.glow.style.setProperty("--listening-liquid-x", state.current.x.toFixed(2) + "%");
+      state.glow.style.setProperty("--listening-liquid-y", state.current.y.toFixed(2) + "%");
+      state.glow.style.setProperty("--listening-liquid-strength", state.current.strength.toFixed(3));
+
+      if (!isSettled(state)) {
+        moving = true;
+      } else if (!state.hovered) {
+        state.element.classList.remove("is-liquid-listening");
+      }
+    });
+
     frameId = moving ? window.requestAnimationFrame(tick) : 0;
   }
 
@@ -359,6 +455,12 @@
       state.element.classList.remove("is-liquid-pressed");
     });
     portraitStates.forEach(function (state) {
+      state.hovered = false;
+      state.target.x = 50;
+      state.target.y = 50;
+      state.target.strength = 0;
+    });
+    listeningSurfaceStates.forEach(function (state) {
       state.hovered = false;
       state.target.x = 50;
       state.target.y = 50;
