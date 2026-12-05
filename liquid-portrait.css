@@ -1,0 +1,71 @@
+/* ==========================================================================
+   LIQUID PORTRAIT LIGHT — a moving warm reflection on the existing photo frame
+   The source image, crop, caption, hover lift and editorial layout are untouched.
+   ========================================================================== */
+
+#artist .artist-photo {
+  isolation: isolate;
+}
+
+#artist .artist-photo-liquid-light {
+  --portrait-liquid-x: 50%;
+  --portrait-liquid-y: 50%;
+  --portrait-liquid-strength: 0;
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: calc(var(--portrait-liquid-strength) * .88);
+  background:
+    radial-gradient(
+      ellipse 48% 36% at var(--portrait-liquid-x) var(--portrait-liquid-y),
+      rgba(255, 250, 235, .28) 0%,
+      rgba(217, 183, 123, .20) 24%,
+      rgba(169, 120, 91, .10) 47%,
+      transparent 76%
+    ),
+    linear-gradient(
+      118deg,
+      transparent 28%,
+      rgba(245, 239, 229, .045) 47%,
+      transparent 66%
+    );
+  mix-blend-mode: soft-light;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 247, 228, .16),
+    inset 0 0 34px rgba(217, 183, 123, .045);
+  transition: opacity .32s ease;
+}
+
+#artist .artist-photo.is-portrait-lit .artist-photo-liquid-light {
+  opacity: calc(var(--portrait-liquid-strength) * .88);
+}
+
+#artist .artist-note {
+  z-index: 4;
+}
+
+@media (hover: none), (pointer: coarse) {
+  #artist .artist-photo-liquid-light {
+    --portrait-liquid-x: 50%;
+    --portrait-liquid-y: 0%;
+    --portrait-liquid-strength: .20;
+    opacity: .20;
+    background:
+      radial-gradient(
+        ellipse 70% 28% at 50% 0%,
+        rgba(245, 239, 229, .19),
+        rgba(217, 183, 123, .10) 40%,
+        transparent 78%
+      );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #artist .artist-photo-liquid-light {
+    transition: none !important;
+  }
+}
