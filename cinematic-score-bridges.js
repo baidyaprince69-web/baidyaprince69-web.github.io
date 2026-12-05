@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-  var chapters = [{"after":"artist","index":"I","chapter":"01 / APPROACH","title":"Listen before you play."},{"after":"instrument","index":"II","chapter":"02 / REPERTOIRE","title":"One violin. Many traditions."},{"after":"performances","index":"III","chapter":"03 / LISTENING","title":"Choose a melody."},{"after":"studio","index":"IV","chapter":"04 / DETAILS","title":"Hear the details."}];
+  var chapters = [{"after":"performances","index":"I","chapter":"01 / LISTENING","title":"Choose a melody."},{"after":"studio","index":"II","chapter":"02 / DETAILS","title":"Hear the details."}];
   var scoreSvg = [
     '<svg class="cinematic-score-bridge__notation" viewBox="0 0 760 88" role="presentation" aria-hidden="true">',
     '<path class="cinematic-score-bridge__staff" d="M0 18H760 M0 30H760 M0 42H760 M0 54H760 M0 66H760"/>',
