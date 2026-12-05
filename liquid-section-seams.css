@@ -1,0 +1,176 @@
+/* ==========================================================================
+   LIQUID SECTION SEAMS — subtle flowing light at selected tonal boundaries
+   No section geometry, content or source artwork is changed.
+   ========================================================================== */
+
+.liquid-section-seam {
+  --seam-position: 50%;
+  position: absolute;
+  z-index: 5;
+  left: clamp(22px, 8%, 112px);
+  right: clamp(22px, 8%, 112px);
+  height: 14px;
+  display: block;
+  overflow: hidden;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: .78;
+  background:
+    linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(169, 120, 91, .20) 17%,
+      rgba(217, 183, 123, .58) 48%,
+      rgba(131, 181, 162, .24) 78%,
+      transparent 100%
+    );
+  background-size: 220% 100%;
+  background-position: 0% 50%;
+  box-shadow:
+    0 0 12px rgba(169, 120, 91, .12),
+    0 0 24px rgba(217, 183, 123, .08);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.liquid-section-seam--bottom {
+  bottom: -1px;
+}
+
+.liquid-section-seam::before,
+.liquid-section-seam::after {
+  content: "";
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+
+.liquid-section-seam::before {
+  top: 6px;
+  left: 4%;
+  right: 4%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 248, 229, .68) 28%,
+    rgba(217, 183, 123, .88) 51%,
+    rgba(169, 120, 91, .48) 73%,
+    transparent
+  );
+  box-shadow: 0 0 8px rgba(217, 183, 123, .26);
+}
+
+.liquid-section-seam::after {
+  top: -2px;
+  left: 0;
+  right: 0;
+  height: 18px;
+  opacity: .62;
+  background:
+    radial-gradient(
+      ellipse 20% 100% at 22% 50%,
+      rgba(255, 244, 218, .56),
+      transparent 74%
+    ),
+    radial-gradient(
+      ellipse 24% 100% at 68% 50%,
+      rgba(183, 123, 91, .42),
+      transparent 76%
+    ),
+    radial-gradient(
+      ellipse 14% 100% at 87% 50%,
+      rgba(131, 181, 162, .34),
+      transparent 78%
+    );
+  background-size: 180% 100%;
+  background-position: var(--seam-position) 50%;
+}
+
+.liquid-section-seam--dark-to-paper {
+  background-image:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(169, 120, 91, .28) 20%,
+      rgba(217, 183, 123, .62) 52%,
+      rgba(131, 181, 162, .20) 82%,
+      transparent
+    );
+}
+
+.liquid-section-seam--paper-to-dark {
+  background-image:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(131, 181, 162, .18) 18%,
+      rgba(217, 183, 123, .66) 49%,
+      rgba(169, 120, 91, .32) 79%,
+      transparent
+    );
+}
+
+.liquid-section-seam.is-seam-visible {
+  animation: vp-liquid-seam-drift 8.5s ease-in-out infinite alternate;
+}
+
+.liquid-section-seam.is-seam-visible::after {
+  animation: vp-liquid-seam-glint 6.8s ease-in-out infinite alternate;
+}
+
+@keyframes vp-liquid-seam-drift {
+  0% {
+    background-position: 0% 50%;
+    opacity: .58;
+  }
+  100% {
+    background-position: 100% 50%;
+    opacity: .92;
+  }
+}
+
+@keyframes vp-liquid-seam-glint {
+  0% {
+    background-position: 0% 50%;
+    opacity: .34;
+  }
+  100% {
+    background-position: 100% 50%;
+    opacity: .72;
+  }
+}
+
+@media (max-width: 760px) {
+  .liquid-section-seam {
+    left: 18px;
+    right: 18px;
+    height: 10px;
+    opacity: .60;
+  }
+
+  .liquid-section-seam::before {
+    top: 4px;
+  }
+
+  .liquid-section-seam::after {
+    height: 14px;
+  }
+
+  .liquid-section-seam.is-seam-visible {
+    animation-duration: 12s;
+  }
+
+  .liquid-section-seam.is-seam-visible::after {
+    animation-duration: 10s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liquid-section-seam,
+  .liquid-section-seam.is-seam-visible,
+  .liquid-section-seam.is-seam-visible::after {
+    animation: none !important;
+    opacity: .56;
+    background-position: 50% 50%;
+  }
+}

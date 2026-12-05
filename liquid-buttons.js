@@ -57,7 +57,56 @@
     });
   }
 
+  function setupLiquidSectionSeams() {
+    var boundaries = [
+      { selector: ".genre-strip", edge: "bottom", tone: "dark-to-paper" },
+      { selector: "#artist", edge: "bottom", tone: "paper-to-dark" },
+      { selector: ".approach-section", edge: "bottom", tone: "dark-to-paper" },
+      { selector: "#repertoire", edge: "bottom", tone: "paper-to-dark" }
+    ];
+    var seams = [];
+
+    boundaries.forEach(function (boundary) {
+      var section = document.querySelector(boundary.selector);
+      if (!section || section.querySelector(".liquid-section-seam")) return;
+
+      var seam = document.createElement("span");
+      seam.className = "liquid-section-seam liquid-section-seam--" +
+        boundary.edge + " liquid-section-seam--" + boundary.tone;
+      seam.setAttribute("aria-hidden", "true");
+      section.appendChild(seam);
+      seams.push(seam);
+    });
+
+    if (!seams.length) return;
+
+    if (reducedMotion || !("IntersectionObserver" in window)) {
+      seams.forEach(function (seam) {
+        seam.classList.add("is-seam-visible");
+      });
+      return;
+    }
+
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-seam-visible");
+        } else {
+          entry.target.classList.remove("is-seam-visible");
+        }
+      });
+    }, {
+      rootMargin: "80px 0px 80px 0px",
+      threshold: 0
+    });
+
+    seams.forEach(function (seam) {
+      observer.observe(seam);
+    });
+  }
+
   setupSectionMarker();
+  setupLiquidSectionSeams();
 
   if (reducedMotion || !window.requestAnimationFrame) return;
 
