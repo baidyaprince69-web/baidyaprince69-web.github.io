@@ -59,8 +59,16 @@
     */
     var entryStart = viewportHeight * 0.98;
     var entryFinish = viewportHeight * 0.34;
-    var exitStart = viewportHeight * 0.98;
-    var exitFinish = viewportHeight * 0.34;
+    /* Keep a short assembled hold even on unusually short viewports. */
+    var exitStart = Math.min(
+      viewportHeight * 0.98,
+      viewportHeight * 0.34 + rect.height - viewportHeight * 0.15
+    );
+    exitStart = Math.max(viewportHeight * 0.20, exitStart);
+    var exitFinish = Math.max(
+      0,
+      exitStart - viewportHeight * 0.64
+    );
 
     var entryProgress = smooth(
       (entryStart - rect.top) /
