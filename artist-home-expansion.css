@@ -678,3 +678,790 @@
     transform: none !important;
   }
 }
+
+
+/* ==========================================================================
+   VIOLIN PRINCE — MIDNIGHT ATELIER
+   Glassmorphism · Immersive 3D · Neumorphism · Cyberpunk light
+   Retro editorial details · Luxury finish
+
+   This is a CSS-only visual layer for the existing official artist homepage.
+   Existing copy, photographs, layout structure, URLs, controls and scripts
+   are deliberately preserved.
+   ========================================================================== */
+
+:root {
+  --vp-atelier-night: #071321;
+  --vp-atelier-night-soft: #0b1c2e;
+  --vp-atelier-panel: rgba(12, 29, 45, .74);
+  --vp-atelier-brass: #d9b77b;
+  --vp-atelier-copper: #a9785b;
+  --vp-atelier-ivory: #f4efe5;
+  --vp-atelier-teal: #83b5a2;
+  --vp-atelier-cyan: #65cbd8;
+  --vp-atelier-edge: rgba(217, 183, 123, .24);
+  --vp-atelier-glint: rgba(255, 255, 255, .10);
+}
+
+/* The amber/copper notes echo the existing violin and studio photography.
+   Cyan is deliberately an atmospheric accent rather than a second main colour. */
+body {
+  background:
+    radial-gradient(ellipse at 78% 7%, rgba(101, 203, 216, .075), transparent 34rem),
+    radial-gradient(ellipse at 8% 43%, rgba(169, 120, 91, .085), transparent 32rem),
+    radial-gradient(ellipse at 88% 88%, rgba(131, 181, 162, .045), transparent 30rem),
+    linear-gradient(155deg, #071321 0%, #0a1928 48%, #050d17 100%);
+}
+
+body::before {
+  opacity: .16;
+  mix-blend-mode: soft-light;
+}
+
+/* Frosted navigation, with a restrained illuminated edge. */
+.site-header {
+  background: rgba(5, 14, 24, .72);
+  border-bottom: 1px solid rgba(217, 183, 123, .24);
+  box-shadow:
+    0 14px 38px rgba(0, 0, 0, .24),
+    inset 0 1px 0 rgba(255, 255, 255, .065),
+    inset 0 -1px 0 rgba(101, 203, 216, .035);
+  -webkit-backdrop-filter: blur(24px) saturate(145%);
+  backdrop-filter: blur(24px) saturate(145%);
+}
+
+.nav a {
+  position: relative;
+  padding: 9px 11px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  transition:
+    color .22s ease,
+    border-color .22s ease,
+    background .22s ease,
+    box-shadow .22s ease;
+}
+
+.nav a:hover {
+  color: #f6dfb2;
+  border-color: rgba(217, 183, 123, .22);
+  background: linear-gradient(135deg, rgba(255,255,255,.065), rgba(101,203,216,.025));
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.075),
+    0 6px 18px rgba(0,0,0,.16),
+    0 0 16px rgba(101,203,216,.035);
+}
+
+.menu-toggle {
+  border-color: rgba(217,183,123,.34);
+  background: linear-gradient(145deg, rgba(255,255,255,.075), rgba(255,255,255,.012));
+  box-shadow:
+    inset 1px 1px 0 rgba(255,255,255,.11),
+    inset -1px -1px 0 rgba(0,0,0,.24),
+    6px 7px 18px rgba(0,0,0,.20);
+}
+
+/* Immersive stage lighting and a barely-visible technical grid. */
+.hero {
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: .23;
+  background-image:
+    linear-gradient(rgba(101,203,216,.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(101,203,216,.055) 1px, transparent 1px),
+    radial-gradient(ellipse at 78% 38%, rgba(101,203,216,.13), transparent 37%),
+    radial-gradient(ellipse at 15% 80%, rgba(169,120,91,.10), transparent 35%);
+  background-size: 72px 72px, 72px 72px, auto, auto;
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.18) 33%, #000 100%);
+}
+
+.hero-copy,
+.hero-visual {
+  position: relative;
+  z-index: 2;
+}
+
+.hero h1 {
+  text-shadow: 0 8px 34px rgba(0,0,0,.27);
+}
+
+.hero h1 span {
+  color: #f0d39b;
+  text-shadow: 0 0 26px rgba(217,183,123,.10);
+}
+
+.hero-role {
+  color: #e5cba2;
+}
+
+.hero-text {
+  text-shadow: 0 2px 16px rgba(0,0,0,.24);
+}
+
+/* 3D stage halo: CSS geometry around the existing portrait, not a new image. */
+.hero-visual {
+  isolation: isolate;
+  perspective: 1450px;
+}
+
+.hero-visual::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 5% -7% 7% 3%;
+  border: 1px solid rgba(217,183,123,.30);
+  border-radius: 48% 48% 36% 36%;
+  background:
+    radial-gradient(ellipse at 50% 32%, rgba(101,203,216,.10), transparent 57%),
+    radial-gradient(ellipse at 50% 78%, rgba(169,120,91,.11), transparent 54%);
+  box-shadow:
+    0 0 0 14px rgba(217,183,123,.018),
+    0 0 0 34px rgba(101,203,216,.018),
+    0 0 54px rgba(101,203,216,.065),
+    inset 0 0 38px rgba(217,183,123,.035);
+  transform: rotate(-7deg);
+  pointer-events: none;
+}
+
+.hero-visual::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 62%;
+  aspect-ratio: 1;
+  right: -7%;
+  top: 7%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(101,203,216,.18), rgba(101,203,216,.035) 38%, transparent 70%);
+  filter: blur(13px);
+  pointer-events: none;
+}
+
+.hero-frame {
+  transform: perspective(1450px) rotateY(-2deg) rotateX(1deg);
+  transform-style: preserve-3d;
+  border-color: rgba(217,183,123,.52);
+  box-shadow:
+    0 42px 96px rgba(0,0,0,.48),
+    0 0 0 1px rgba(255,255,255,.055),
+    0 0 0 9px rgba(217,183,123,.035),
+    0 0 42px rgba(101,203,216,.075),
+    inset 0 1px 0 rgba(255,255,255,.14);
+  transition: transform .55s cubic-bezier(.2,.7,.2,1), box-shadow .4s ease;
+}
+
+.hero-frame img {
+  filter: saturate(1.035) contrast(1.025);
+}
+
+.hero-frame::after {
+  background:
+    linear-gradient(180deg, rgba(4,11,19,.015) 38%, rgba(4,11,19,.82) 100%),
+    linear-gradient(110deg, rgba(101,203,216,.075), transparent 40%, rgba(169,120,91,.075));
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.055);
+}
+
+.hero-caption {
+  border-color: rgba(217,183,123,.30);
+  background:
+    linear-gradient(125deg, rgba(7,19,33,.78), rgba(13,31,45,.50)),
+    rgba(8,20,32,.38);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.13),
+    inset 0 -1px 0 rgba(0,0,0,.24),
+    0 13px 34px rgba(0,0,0,.23),
+    0 0 18px rgba(101,203,216,.035);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+}
+
+.hero-caption small {
+  color: #e6c58c;
+}
+
+.hero-seal {
+  border-color: rgba(240,211,155,.60);
+  background:
+    radial-gradient(circle at 27% 20%, rgba(255,255,255,.16), transparent 42%),
+    linear-gradient(145deg, rgba(19,42,59,.88), rgba(5,14,24,.92));
+  box-shadow:
+    inset 1px 1px 0 rgba(255,255,255,.20),
+    inset -2px -2px 0 rgba(0,0,0,.32),
+    0 16px 38px rgba(0,0,0,.34),
+    0 0 25px rgba(217,183,123,.12);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+}
+
+.hero-seal span {
+  color: #a9c0c5;
+}
+
+.hero-notes {
+  border-top: 1px solid rgba(217,183,123,.17);
+  padding-top: 13px;
+  color: #aebdc5;
+}
+
+/* Brass-and-glass genre ribbon, like a small archival title strip. */
+.genre-strip {
+  border-top-color: rgba(217,183,123,.25);
+  border-bottom-color: rgba(217,183,123,.25);
+  background:
+    linear-gradient(110deg, rgba(12,28,42,.94), rgba(17,39,52,.90), rgba(8,21,34,.96));
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.065),
+    inset 0 -1px 0 rgba(0,0,0,.24),
+    0 12px 30px rgba(0,0,0,.13);
+  -webkit-backdrop-filter: blur(16px) saturate(130%);
+  backdrop-filter: blur(16px) saturate(130%);
+}
+
+.genre-inner span + span::before {
+  color: var(--vp-atelier-copper);
+}
+
+/* The artist introduction is intentionally light already. Keep that contrast;
+   refine it as an ivory/archival editorial spread rather than darkening it. */
+#artist {
+  overflow: hidden;
+  border: 1px solid rgba(169,120,91,.20);
+  border-radius: 26px;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.94),
+    inset 0 -1px 0 rgba(169,120,91,.07),
+    0 22px 56px rgba(0,0,0,.16),
+    0 0 0 7px rgba(255,255,255,.018);
+}
+
+#artist .artist-photo {
+  transform: perspective(1250px) rotateY(-2.4deg) rotateX(.8deg);
+  transform-style: preserve-3d;
+  border-radius: 20px;
+  border-color: rgba(169,120,91,.46);
+  box-shadow:
+    0 30px 66px rgba(34,54,73,.20),
+    0 0 0 8px rgba(255,255,255,.72),
+    0 0 38px rgba(217,183,123,.20),
+    inset 0 1px 0 rgba(255,255,255,.78);
+  transition: transform .5s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease;
+}
+
+#artist .artist-photo::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 12px;
+  border: 1px solid rgba(245,239,229,.46);
+  border-radius: 13px;
+  pointer-events: none;
+}
+
+#artist .artist-note {
+  padding: 9px 12px;
+  border: 1px solid rgba(245,239,229,.38);
+  border-radius: 999px;
+  background: rgba(12,25,36,.66);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 8px 20px rgba(0,0,0,.16);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+/* Cinematic cards: glass-like surfaces, tactile bevels and restrained 3D lift.
+   Repeated catalogue cards are not individually backdrop-blurred for performance. */
+.track-card,
+.approach-card,
+.pathway-card,
+.repertoire-card,
+.collection-card,
+.social-card,
+.studio-details,
+.studio-detail,
+.listening-result,
+.listening-mood-choice,
+.listening-track,
+.artist-extra-manifesto {
+  position: relative;
+  overflow: hidden;
+  border-color: rgba(217,183,123,.23);
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.075), rgba(255,255,255,.018)),
+    rgba(9,25,39,.72);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.095),
+    inset 0 -1px 0 rgba(0,0,0,.24),
+    0 14px 32px rgba(0,0,0,.18),
+    -3px -3px 13px rgba(255,255,255,.012);
+  transform-style: preserve-3d;
+}
+
+.track-card::before,
+.approach-card::before,
+.pathway-card::before,
+.repertoire-card::before,
+.collection-card::before,
+.social-card::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  opacity: .72;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(101,203,216,.12), transparent 38%),
+    linear-gradient(135deg, rgba(255,255,255,.055), transparent 38%);
+}
+
+.track-card > *,
+.approach-card > *,
+.pathway-card > *,
+.repertoire-card > *,
+.collection-card > *,
+.social-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.track-card,
+.approach-card,
+.pathway-card,
+.repertoire-card,
+.collection-card,
+.social-card,
+.listening-track,
+.listening-mood-choice {
+  transition:
+    transform .32s cubic-bezier(.2,.7,.2,1),
+    border-color .28s ease,
+    box-shadow .32s ease,
+    background .28s ease;
+}
+
+.track-card:hover,
+.approach-card:hover,
+.pathway-card:hover,
+.repertoire-card:hover,
+.collection-card:hover,
+.social-card:hover,
+.listening-track:hover,
+.listening-mood-choice:hover {
+  border-color: rgba(240,211,155,.56);
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.10), rgba(101,203,216,.025)),
+    rgba(12,30,44,.80);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.15),
+    0 22px 46px rgba(0,0,0,.26),
+    0 0 22px rgba(101,203,216,.055),
+    0 0 0 1px rgba(217,183,123,.06);
+}
+
+/* Vintage brass details meet a very quiet cyberpunk edge. */
+.approach-number,
+.repertoire-number,
+.pathway-kicker,
+.track-copy small,
+.studio-detail > span,
+.listen-note-number {
+  color: #d9b77b;
+  text-shadow: 0 0 14px rgba(217,183,123,.10);
+  font-feature-settings: "onum" 1;
+}
+
+.approach-icon,
+.repertoire-symbol,
+.pathway-icon,
+.listen-note-toggle,
+.track-play {
+  border-color: rgba(217,183,123,.36);
+  background:
+    radial-gradient(circle at 28% 22%, rgba(255,255,255,.12), transparent 55%),
+    linear-gradient(145deg, rgba(18,42,58,.92), rgba(5,17,29,.96));
+  box-shadow:
+    inset 1px 1px 0 rgba(255,255,255,.14),
+    inset -2px -2px 0 rgba(0,0,0,.30),
+    6px 8px 18px rgba(0,0,0,.20),
+    0 0 15px rgba(101,203,216,.04);
+}
+
+.approach-card h3,
+.repertoire-card h3,
+.pathway-card h3,
+.track-copy h3,
+.studio-detail h3,
+.listen-note-title {
+  text-shadow: 0 2px 16px rgba(0,0,0,.16);
+}
+
+.track-image {
+  isolation: isolate;
+  border-bottom: 1px solid rgba(217,183,123,.18);
+}
+
+.track-image img {
+  filter: saturate(1.025) contrast(1.025);
+}
+
+.track-play {
+  border-style: solid;
+  color: #17130d;
+  background: linear-gradient(145deg, #f3ddaa, #d9b77b);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.48),
+    inset 0 -1px 0 rgba(111,77,37,.22),
+    0 8px 20px rgba(0,0,0,.28),
+    0 0 16px rgba(217,183,123,.12);
+}
+
+/* The collection CTA gets a deeper glass plate, not an extra feature. */
+.collection-card {
+  border-color: rgba(217,183,123,.34);
+  background:
+    radial-gradient(ellipse at 88% 12%, rgba(101,203,216,.12), transparent 40%),
+    radial-gradient(ellipse at 8% 88%, rgba(169,120,91,.12), transparent 42%),
+    linear-gradient(145deg, rgba(18,42,58,.96), rgba(5,17,29,.98));
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.11),
+    inset 0 -1px 0 rgba(0,0,0,.28),
+    0 26px 58px rgba(0,0,0,.25);
+}
+
+/* Studio section: warmer copper stage light to connect with the existing photo. */
+.studio-section {
+  background:
+    radial-gradient(ellipse at 88% 18%, rgba(169,120,91,.15), transparent 36rem),
+    radial-gradient(ellipse at 12% 82%, rgba(101,203,216,.075), transparent 34rem),
+    linear-gradient(132deg, rgba(12,29,45,.96), rgba(5,14,24,.99));
+}
+
+.studio-details {
+  border-color: rgba(217,183,123,.30);
+  border-radius: 20px;
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.075), rgba(255,255,255,.015)),
+    rgba(7,20,32,.68);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.11),
+    inset 0 -1px 0 rgba(0,0,0,.26),
+    0 22px 48px rgba(0,0,0,.22);
+  -webkit-backdrop-filter: blur(16px) saturate(125%);
+  backdrop-filter: blur(16px) saturate(125%);
+}
+
+.studio-detail {
+  border-radius: 12px;
+  background: linear-gradient(140deg, rgba(255,255,255,.045), rgba(255,255,255,.008));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.065);
+}
+
+.studio-detail + .studio-detail {
+  border-top-color: rgba(217,183,123,.15);
+}
+
+/* Listening area: immersive halo around the existing mood interaction. */
+.listening-journey {
+  background:
+    radial-gradient(ellipse at 8% 10%, rgba(101,203,216,.12), transparent 36rem),
+    radial-gradient(ellipse at 94% 85%, rgba(169,120,91,.105), transparent 32rem),
+    linear-gradient(145deg, #0a1b2c 0%, #071321 70%);
+}
+
+.listening-result {
+  border-color: rgba(217,183,123,.28);
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(101,203,216,.09), transparent 50%),
+    linear-gradient(145deg, rgba(255,255,255,.075), rgba(255,255,255,.015)),
+    rgba(8,22,35,.76);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.11),
+    inset 0 -1px 0 rgba(0,0,0,.25),
+    0 22px 48px rgba(0,0,0,.22);
+  -webkit-backdrop-filter: blur(18px) saturate(130%);
+  backdrop-filter: blur(18px) saturate(130%);
+}
+
+.listening-mood-choice {
+  border-color: rgba(217,183,123,.22);
+  border-radius: 15px;
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.07), rgba(255,255,255,.012)),
+    rgba(9,25,39,.68);
+  box-shadow:
+    inset 1px 1px 0 rgba(255,255,255,.08),
+    inset -1px -1px 0 rgba(0,0,0,.24),
+    7px 9px 20px rgba(0,0,0,.17);
+}
+
+.listening-mood-choice[aria-pressed="true"] {
+  border-color: rgba(240,211,155,.70);
+  background:
+    radial-gradient(ellipse at 95% 0%, rgba(101,203,216,.12), transparent 58%),
+    linear-gradient(145deg, rgba(217,183,123,.16), rgba(255,255,255,.035)),
+    rgba(9,25,39,.80);
+  box-shadow:
+    inset 1px 1px 0 rgba(255,255,255,.14),
+    inset -1px -1px 0 rgba(0,0,0,.24),
+    0 14px 30px rgba(0,0,0,.24),
+    0 0 22px rgba(101,203,216,.055);
+}
+
+.listening-track {
+  border-color: rgba(217,183,123,.22);
+  background: rgba(4,15,25,.55);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.075), 0 8px 20px rgba(0,0,0,.14);
+}
+
+/* Editorial listening notes: engraved rules, antique-metal controls. */
+.listen-notes {
+  border-top-color: rgba(217,183,123,.28);
+}
+
+.listen-note {
+  border-bottom-color: rgba(217,183,123,.22);
+}
+
+.listen-note summary {
+  transition: color .22s ease, background .22s ease;
+}
+
+.listen-note summary:hover {
+  color: #f4dfb8;
+  background: linear-gradient(90deg, rgba(217,183,123,.045), transparent 80%);
+}
+
+.listen-note-toggle {
+  color: #f0d39b;
+}
+
+/* Premium FAQ and social surfaces. */
+.faq-list {
+  border-top-color: rgba(217,183,123,.28);
+}
+
+.faq-item {
+  border-bottom-color: rgba(217,183,123,.22);
+  transition: background .22s ease;
+}
+
+.faq-item summary:hover {
+  color: #f4dfb8;
+}
+
+.faq-item[open] {
+  background: linear-gradient(90deg, rgba(217,183,123,.055), transparent 82%);
+}
+
+.social-card {
+  border-radius: 15px;
+  border-color: rgba(217,183,123,.24);
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.07), rgba(255,255,255,.012)),
+    rgba(8,23,36,.72);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.09),
+    inset 0 -1px 0 rgba(0,0,0,.23),
+    0 10px 24px rgba(0,0,0,.16);
+}
+
+.social-mark {
+  color: #ecd09a;
+  text-shadow: 0 0 18px rgba(217,183,123,.15);
+}
+
+/* Bevelled buttons: tactile neumorphism with a polished brass face. */
+.button {
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.16),
+    inset 0 -1px 0 rgba(0,0,0,.18),
+    0 9px 23px rgba(0,0,0,.20);
+}
+
+.button-primary {
+  border-color: rgba(255,239,203,.44);
+  background: linear-gradient(125deg, #f4dfb0 0%, #d9b77b 56%, #bd8f58 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.48),
+    inset 0 -1px 0 rgba(103,70,34,.23),
+    0 12px 28px rgba(169,120,91,.22),
+    0 2px 8px rgba(0,0,0,.18);
+}
+
+.button-primary:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.52),
+    0 16px 34px rgba(169,120,91,.25),
+    0 0 21px rgba(217,183,123,.14);
+}
+
+.button-secondary {
+  border-color: rgba(217,183,123,.36);
+  background: linear-gradient(145deg, rgba(255,255,255,.085), rgba(255,255,255,.018));
+  box-shadow:
+    inset 1px 1px 0 rgba(255,255,255,.11),
+    inset -1px -1px 0 rgba(0,0,0,.24),
+    7px 9px 21px rgba(0,0,0,.19);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.contact-band {
+  border-color: rgba(217,183,123,.32);
+  border-radius: 24px;
+  background:
+    radial-gradient(ellipse at 90% 12%, rgba(101,203,216,.10), transparent 42%),
+    radial-gradient(ellipse at 6% 100%, rgba(169,120,91,.11), transparent 42%),
+    linear-gradient(145deg, rgba(255,255,255,.075), rgba(255,255,255,.012)),
+    rgba(8,22,35,.76);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.11),
+    inset 0 -1px 0 rgba(0,0,0,.24),
+    0 24px 56px rgba(0,0,0,.22);
+  -webkit-backdrop-filter: blur(18px) saturate(130%);
+  backdrop-filter: blur(18px) saturate(130%);
+}
+
+.closing {
+  border-top-color: rgba(217,183,123,.24);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(169,120,91,.12), transparent 42%),
+    radial-gradient(ellipse at 90% 70%, rgba(101,203,216,.045), transparent 38%),
+    linear-gradient(160deg, #091827, #050d17 72%);
+}
+
+.footer-brand img {
+  filter: drop-shadow(0 0 12px rgba(217,183,123,.22));
+}
+
+/* Desktop-only depth: no pointer-tracking script and no forced mobile tilt. */
+@media (hover: hover) and (pointer: fine) {
+  .hero-frame:hover {
+    transform: perspective(1450px) rotateY(-.5deg) rotateX(.2deg) translateY(-5px);
+    box-shadow:
+      0 48px 104px rgba(0,0,0,.50),
+      0 0 0 1px rgba(255,255,255,.075),
+      0 0 0 9px rgba(217,183,123,.04),
+      0 0 48px rgba(101,203,216,.11),
+      inset 0 1px 0 rgba(255,255,255,.16);
+  }
+
+  #artist .artist-photo:hover {
+    transform: perspective(1250px) rotateY(-.5deg) rotateX(.2deg) translateY(-4px);
+    box-shadow:
+      0 34px 72px rgba(34,54,73,.22),
+      0 0 0 8px rgba(255,255,255,.78),
+      0 0 44px rgba(217,183,123,.23);
+  }
+
+  .track-card:hover,
+  .approach-card:hover,
+  .pathway-card:hover,
+  .repertoire-card:hover,
+  .collection-card:hover,
+  .social-card:hover {
+    transform: perspective(1050px) translateY(-5px) rotateX(.55deg);
+  }
+}
+
+/* Smaller glass blur on narrow screens; keep the stage and text legible. */
+@media (max-width: 760px) {
+  .site-header {
+    background: rgba(5,14,24,.86);
+    -webkit-backdrop-filter: blur(17px) saturate(125%);
+    backdrop-filter: blur(17px) saturate(125%);
+  }
+
+  .hero::after {
+    opacity: .14;
+    background-size: 96px 96px, 96px 96px, auto, auto;
+  }
+
+  .hero-visual::before,
+  .hero-visual::after {
+    display: none;
+  }
+
+  .hero-frame {
+    transform: none;
+  }
+
+  #artist {
+    border-radius: 18px;
+  }
+
+  #artist .artist-photo {
+    transform: none;
+  }
+
+  .studio-details,
+  .listening-result,
+  .contact-band {
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+
+  .track-card,
+  .approach-card,
+  .pathway-card,
+  .repertoire-card,
+  .collection-card,
+  .social-card {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .hero-caption {
+    left: 10px;
+    right: 10px;
+    bottom: 12px;
+    padding: 9px 10px;
+  }
+
+  .hero-seal {
+    top: 14px;
+    right: 10px;
+    width: 76px;
+    height: 76px;
+  }
+
+  .hero-notes {
+    letter-spacing: .11em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav a,
+  .hero-frame,
+  #artist .artist-photo,
+  .track-card,
+  .approach-card,
+  .pathway-card,
+  .repertoire-card,
+  .collection-card,
+  .social-card,
+  .listening-track,
+  .listening-mood-choice,
+  .button {
+    transition: none !important;
+  }
+
+  .hero-frame:hover,
+  #artist .artist-photo:hover,
+  .track-card:hover,
+  .approach-card:hover,
+  .pathway-card:hover,
+  .repertoire-card:hover,
+  .collection-card:hover,
+  .social-card:hover {
+    transform: none !important;
+  }
+}
