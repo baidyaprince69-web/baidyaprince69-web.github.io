@@ -1,0 +1,65 @@
+/* ==========================================================================
+   CONTINUOUS ATMOSPHERE — one quiet visual field behind every chapter
+   Scroll-linked movement connects sections without adding more UI elements.
+   ========================================================================== */
+
+@keyframes vp-atmosphere-drift {
+  from {
+    transform: translate3d(-1.5vw, -1vh, 0) scale(1.025);
+  }
+  to {
+    transform: translate3d(1.5vw, 1vh, 0) scale(1.025);
+  }
+}
+
+/* The light is intentionally low-contrast; content remains the focal point. */
+body::before {
+  content: "";
+  display: block !important;
+  position: fixed;
+  inset: -12%;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .58;
+  background:
+    radial-gradient(
+      ellipse 48% 42% at 16% 18%,
+      rgba(172, 145, 105, .105) 0%,
+      rgba(172, 145, 105, .035) 38%,
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 52% 46% at 84% 76%,
+      rgba(133, 148, 123, .075) 0%,
+      rgba(133, 148, 123, .025) 40%,
+      transparent 74%
+    );
+  transform: translate3d(-1.5vw, -1vh, 0) scale(1.025);
+}
+
+@supports (animation-timeline: scroll()) {
+  body::before {
+    animation: vp-atmosphere-drift 1s linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+@media (max-width: 760px) {
+  body::before {
+    inset: -8%;
+    opacity: .42;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    body::before {
+      animation-name: vp-atmosphere-drift;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before {
+    animation: none !important;
+    transform: none !important;
+  }
+}
