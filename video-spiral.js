@@ -65,7 +65,7 @@
     var maxDistance = Math.max(1, runway.offsetHeight - stageHeight);
     var passed = stickyTop - bounds.top;
     var progress = clamp(passed / maxDistance, 0, 1);
-    var rotation = -progress * lastIndex * 45;
+    var rotation = -progress * lastIndex * 60;
     var translateY = -progress * lastIndex * step;
 
     list.style.transform =
@@ -81,12 +81,12 @@
 
   function layout() {
     var stageHeight = Math.max(1, stage.clientHeight);
-    step = stageHeight / 8;
+    step = stageHeight / 6.5;
     stickyTop = parseFloat(window.getComputedStyle(stage).top) || 0;
 
     root.style.setProperty('--spiral-radius',
-      (window.innerWidth <= 760 ? Math.min(245, Math.max(165, window.innerWidth * 0.46)) :
-        Math.min(390, Math.max(220, window.innerWidth * 0.27))) + 'px'
+      (window.innerWidth <= 760 ? Math.min(320, Math.max(245, window.innerWidth * 0.76)) :
+        Math.min(440, Math.max(300, window.innerWidth * 0.32))) + 'px'
     );
     runway.style.setProperty(
       '--spiral-runway-height',
@@ -94,8 +94,10 @@
     );
 
     items.forEach(function (item, index) {
-      item.style.setProperty('--spiral-angle', (index * 45) + 'deg');
+      var tiltPattern = [-7, 4, 6, -5];
+      item.style.setProperty('--spiral-angle', (index * 60) + 'deg');
       item.style.setProperty('--spiral-y', (index * step) + 'px');
+      item.style.setProperty('--spiral-tilt', tiltPattern[index % tiltPattern.length] + 'deg');
     });
 
     scheduleUpdate();
