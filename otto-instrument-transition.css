@@ -1,82 +1,138 @@
 /* ==========================================================================
-   OTTO-INSPIRED INSTRUMENT REVEAL
-   The violin enters, assembles, holds, then separates as it exits.
-   The existing instrument art and all manual controls remain unchanged.
+   REAL VIOLIN PHOTO — cut into true component layers for the scroll reveal.
+   Source: A. Kniesel / Wikimedia Commons, CC BY-SA 3.0.
    ========================================================================== */
 
-#instrument.has-otto-product-transition {
-  /* Safe CSS-only starting pose while the chapter enters the viewport. */
-  --otto-svg-opacity: .98;
-  --otto-svg-scale: .955;
-  --otto-scroll-shift: -72px;
-  --otto-fingerboard-shift: 64px;
-  --otto-strings-scale: .82;
-  --otto-bridge-shift: 48px;
-  --otto-fholes-shift: 34px;
-  --otto-callout-opacity: .38;
+#instrument .instrument-stage {
+  isolation: isolate;
+  overflow: visible;
+  border: 1px solid rgba(169, 145, 111, .42);
+  background:
+    radial-gradient(ellipse at 50% 38%, rgba(255, 250, 239, .62), transparent 58%),
+    linear-gradient(148deg, #e9dfce 0%, #d8c9b1 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .55),
+    0 26px 70px rgba(0, 0, 0, .24);
 }
 
-/* Keep the main instrument present; the separate construction groups move. */
-#instrument.has-otto-product-transition .instrument-svg {
-  opacity: var(--otto-svg-opacity, .98);
-  transform: scale(var(--otto-svg-scale, .955));
-  transform-origin: 50% 51%;
-  will-change: transform, opacity;
+#instrument .instrument-stage-meta {
+  color: #6c5d49;
 }
 
-#instrument.has-otto-product-transition .instrument-svg .part-scroll,
-#instrument.has-otto-product-transition .instrument-svg .part-fingerboard,
-#instrument.has-otto-product-transition .instrument-svg .part-strings,
-#instrument.has-otto-product-transition .instrument-svg .part-bridge,
-#instrument.has-otto-product-transition .instrument-svg .part-fholes {
+#instrument .instrument-stage-meta span:last-child {
+  color: #8b6847;
+}
+
+#instrument .instrument-photo-svg {
+  display: block;
+  width: auto;
+  height: min(76svh, 760px);
+  max-width: 100%;
+  max-height: 760px;
+  margin: 5px auto 0;
+  overflow: visible;
+}
+
+#instrument .instrument-photo-layer {
+  mix-blend-mode: multiply;
+}
+
+#instrument .instrument-photo-svg .part-body,
+#instrument .instrument-photo-svg .part-bridge,
+#instrument .instrument-photo-svg .part-fingerboard,
+#instrument .instrument-photo-svg .part-scroll,
+#instrument .instrument-photo-svg .part-fholes {
   transform-box: fill-box;
   transform-origin: center;
   will-change: transform;
 }
 
-#instrument.has-otto-product-transition .instrument-svg .part-scroll {
-  transform: translateY(var(--otto-scroll-shift, -72px));
+#instrument .instrument-photo-svg .part-strings,
+#instrument .instrument-photo-svg .part-fholes {
+  opacity: 0;
+  transition: opacity .28s ease, filter .28s ease;
+  pointer-events: none;
 }
 
-#instrument.has-otto-product-transition .instrument-svg .part-fingerboard {
-  transform: translateX(var(--otto-fingerboard-shift, 64px));
+#instrument .instrument-stage[data-active-detail="strings"] .part-strings,
+#instrument .instrument-stage.is-playing .part-strings {
+  opacity: .88;
+  filter: drop-shadow(0 0 4px rgba(143, 93, 50, .64));
 }
 
-#instrument.has-otto-product-transition .instrument-svg .part-strings {
-  transform: scaleY(var(--otto-strings-scale, .82));
+#instrument .instrument-stage[data-active-detail="body"] .part-fholes {
+  opacity: .95;
+  filter: drop-shadow(0 0 5px rgba(143, 93, 50, .6));
 }
 
-#instrument.has-otto-product-transition .instrument-svg .part-bridge {
-  transform: translateY(var(--otto-bridge-shift, 48px));
+#instrument .instrument-caption {
+  color: #665844;
 }
 
-#instrument.has-otto-product-transition .instrument-svg .part-fholes {
-  transform: translateY(var(--otto-fholes-shift, 34px));
+#instrument .instrument-caption a {
+  color: #75583c;
+  text-decoration-color: rgba(117, 88, 60, .4);
+  text-underline-offset: 3px;
 }
 
-#instrument.has-otto-product-transition .instrument-svg .instrument-callouts {
-  opacity: var(--otto-callout-opacity, .38);
+#instrument .instrument-caption a:hover {
+  color: #382a1c;
 }
 
 @media (max-width: 760px) {
-  #instrument.has-otto-product-transition .instrument-svg {
-    transform-origin: 50% 50%;
+  #instrument .instrument-photo-svg {
+    height: min(78svh, 720px);
+    max-height: 720px;
+  }
+
+  #instrument .instrument-stage-meta {
+    color: #6c5d49;
+    font-size: 7px;
+    letter-spacing: .1em;
+  }
+
+  #instrument .instrument-caption {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+    line-height: 1.5;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  #instrument.has-otto-product-transition .instrument-svg,
-  #instrument.has-otto-product-transition .instrument-svg .part-scroll,
-  #instrument.has-otto-product-transition .instrument-svg .part-fingerboard,
-  #instrument.has-otto-product-transition .instrument-svg .part-strings,
-  #instrument.has-otto-product-transition .instrument-svg .part-bridge,
-  #instrument.has-otto-product-transition .instrument-svg .part-fholes {
-    transform: none !important;
-    opacity: 1 !important;
-    will-change: auto !important;
-  }
+/* Reversible separation: these are the real photo cut-outs, not SVG drawings. */
+#instrument.has-otto-product-transition .instrument-photo-svg .part-body {
+  transform: translateY(var(--otto-body-shift, 0px));
+}
 
-  #instrument.has-otto-product-transition .instrument-svg .instrument-callouts {
-    opacity: 1 !important;
+#instrument.has-otto-product-transition .instrument-photo-svg .part-bridge {
+  transform: translateY(var(--otto-bridge-shift, 0px));
+}
+
+#instrument.has-otto-product-transition .instrument-photo-svg .part-fingerboard {
+  transform: translateX(var(--otto-fingerboard-shift, 0px));
+}
+
+#instrument.has-otto-product-transition .instrument-photo-svg .part-scroll {
+  transform: translate(var(--otto-scroll-x, 0px), var(--otto-scroll-shift, 0px));
+}
+
+#instrument.has-otto-product-transition .instrument-photo-svg .part-fholes {
+  transform: translateY(var(--otto-body-shift, 0px));
+}
+
+#instrument.has-otto-product-transition .instrument-photo-svg .part-strings {
+  transform: scaleY(var(--otto-strings-scale, 1));
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #instrument .instrument-photo-svg .part-body,
+  #instrument .instrument-photo-svg .part-bridge,
+  #instrument .instrument-photo-svg .part-fingerboard,
+  #instrument .instrument-photo-svg .part-scroll,
+  #instrument .instrument-photo-svg .part-fholes,
+  #instrument .instrument-photo-svg .part-strings {
+    transform: none !important;
+    will-change: auto !important;
   }
 }
