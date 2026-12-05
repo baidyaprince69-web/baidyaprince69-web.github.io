@@ -14,7 +14,7 @@
   var reducedMotion = window.matchMedia &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  if (!runway || !stage || !list || items.length < 2 || reducedMotion) return;
+  if (!runway || !stage || !list || items.length < 2) return;
 
   /* Prefer original 1280×720 thumbnails; fall back only when a size is unavailable. */
   function upgradeThumbnailSources() {
@@ -77,6 +77,7 @@
   }
 
   upgradeThumbnailSources();
+  if (reducedMotion) return;
 
   var activeIndex = -1;
   var frame = 0;
