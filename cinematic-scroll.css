@@ -10,7 +10,7 @@
   transform-origin: 50% 46%;
 }
 
-.hero.has-cinematic-scroll .hero-copy {
+.hero.has-cinematic-scroll .hero-copy.is-visible {
   opacity: var(--hero-copy-opacity, 1);
 }
 
