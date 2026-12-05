@@ -861,3 +861,15 @@ h2,
     animation-duration: .01ms !important;
   }
 }
+
+
+/* Keep the hero photograph still and unadorned. */
+.hero-frame.has-glass-interaction {
+  transform: none !important;
+  transition: none !important;
+  box-shadow: none !important;
+}
+
+.hero-frame.has-glass-interaction::before {
+  display: none !important;
+}
