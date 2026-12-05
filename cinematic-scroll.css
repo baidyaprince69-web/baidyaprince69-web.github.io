@@ -1,0 +1,81 @@
+/* ==========================================================================
+   CINEMATIC SCROLL BRIDGE — hero -> genre ribbon -> artist profile
+   Native, low-cost scroll choreography; original content and layout stay put.
+   ========================================================================== */
+
+/* The hero photograph makes a restrained counter-motion as the stage leaves. */
+.hero.has-cinematic-scroll .hero-frame img {
+  transform: translate3d(0, var(--hero-scroll-shift, 0px), 0)
+    scale(var(--hero-scroll-scale, 1));
+  transform-origin: 50% 46%;
+}
+
+.hero.has-cinematic-scroll .hero-copy.is-visible {
+  opacity: var(--hero-copy-opacity, 1);
+}
+
+/* A single warm glint travels across the genre interlude as it crosses view. */
+.genre-strip.has-cinematic-scroll {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.genre-strip.has-cinematic-scroll .genre-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.cinematic-genre-glint {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  bottom: 0;
+  left: -28%;
+  width: 22%;
+  display: block;
+  pointer-events: none;
+  opacity: .46;
+  transform: translate3d(var(--genre-glint-x, -28%), 0, 0) skewX(-18deg);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(169, 120, 91, .05) 20%,
+    rgba(245, 239, 229, .30) 48%,
+    rgba(217, 183, 123, .22) 62%,
+    transparent 100%
+  );
+  filter: blur(5px);
+}
+
+/* The artist portrait settles into focus as the archival-paper section arrives. */
+#artist.has-cinematic-scroll .artist-photo img {
+  transform: translate3d(0, var(--artist-image-shift, 0px), 0)
+    scale(var(--artist-image-scale, 1));
+  transform-origin: 50% 48%;
+}
+
+/* Keep the same restrained motion envelope on smaller screens. */
+@media (max-width: 760px) {
+  .hero.has-cinematic-scroll .hero-frame img {
+    transform: translate3d(0, var(--hero-scroll-shift, 0px), 0)
+      scale(var(--hero-scroll-scale, 1));
+  }
+
+  .cinematic-genre-glint {
+    width: 30%;
+    opacity: .34;
+    filter: blur(7px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero.has-cinematic-scroll .hero-frame img,
+  .hero.has-cinematic-scroll .hero-copy,
+  .cinematic-genre-glint,
+  #artist.has-cinematic-scroll .artist-photo img {
+    transform: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+  }
+}
