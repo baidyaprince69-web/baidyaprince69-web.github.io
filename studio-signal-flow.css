@@ -1,0 +1,434 @@
+/* ==========================================================================
+   STUDIO SIGNAL FLOW — an interactive production-map for the recording room
+   Uses the existing four production ideas; no audio routing or playback.
+   ========================================================================== */
+
+.studio-signal-lab {
+  position: relative;
+  margin-top: clamp(46px, 6vw, 76px);
+  padding: clamp(24px, 4vw, 42px);
+  overflow: hidden;
+  border: 1px solid rgba(215, 181, 121, .27);
+  background:
+    radial-gradient(ellipse at 88% 8%, rgba(183, 123, 91, .16), transparent 34rem),
+    radial-gradient(ellipse at 8% 100%, rgba(135, 148, 119, .10), transparent 32rem),
+    linear-gradient(135deg, rgba(38, 28, 20, .92), rgba(19, 18, 15, .96));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 220, .075),
+    inset 0 -1px 0 rgba(0, 0, 0, .34),
+    0 24px 58px rgba(0, 0, 0, .20);
+}
+
+.studio-signal-lab::before,
+.studio-signal-lab::after {
+  content: "";
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  pointer-events: none;
+}
+
+.studio-signal-lab::before {
+  top: 10px;
+  left: 10px;
+  border-top: 1px solid rgba(224, 193, 142, .5);
+  border-left: 1px solid rgba(224, 193, 142, .5);
+}
+
+.studio-signal-lab::after {
+  right: 10px;
+  bottom: 10px;
+  border-right: 1px solid rgba(224, 193, 142, .35);
+  border-bottom: 1px solid rgba(224, 193, 142, .35);
+}
+
+.studio-signal-heading {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.studio-signal-heading .eyebrow {
+  margin-bottom: 8px;
+  color: #d9b77b;
+}
+
+.studio-signal-heading h3 {
+  margin: 0;
+  color: #f1e6d6;
+  font: 500 clamp(28px, 3.4vw, 42px)/1 var(--serif, Georgia, serif);
+  letter-spacing: -.025em;
+}
+
+.studio-signal-heading h3 em {
+  color: #d9b77b;
+  font-weight: 500;
+}
+
+.studio-signal-heading > p {
+  max-width: 360px;
+  margin: 0 0 2px;
+  color: #b9ad9d;
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+.studio-signal-console {
+  --signal-progress: 0%;
+  position: relative;
+  z-index: 1;
+  border: 1px solid rgba(215, 181, 121, .16);
+  background: rgba(8, 11, 10, .40);
+}
+
+.studio-signal-rail {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  min-height: 148px;
+  padding: 0 13px;
+  border-bottom: 1px solid rgba(215, 181, 121, .16);
+}
+
+.studio-signal-wiring {
+  position: absolute;
+  z-index: 0;
+  top: 18px;
+  left: 0;
+  width: 100%;
+  height: 70px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.studio-signal-track {
+  fill: none;
+  stroke: rgba(215, 181, 121, .26);
+  stroke-width: 1.5;
+}
+
+.studio-signal-flow-light {
+  fill: none;
+  stroke: url(#studioSignalGradient);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-dasharray: 42 958;
+  stroke-dashoffset: 0;
+  opacity: .8;
+  animation: studio-signal-trace 7s linear infinite;
+}
+
+.studio-signal-junction {
+  fill: #271f17;
+  stroke: rgba(215, 181, 121, .58);
+  stroke-width: 2;
+  transition: fill .24s ease, stroke .24s ease, filter .24s ease;
+}
+
+.studio-signal-node {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-width: 0;
+  padding: 9px 5px 18px;
+  border: 0;
+  color: #b5a997;
+  background: transparent;
+  text-align: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.studio-signal-node:focus-visible {
+  outline: 2px solid rgba(240, 216, 169, .85);
+  outline-offset: -4px;
+}
+
+.studio-signal-node-index {
+  margin-bottom: 5px;
+  color: #8d806c;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .17em;
+  transition: color .24s ease;
+}
+
+.studio-signal-node-orb {
+  position: relative;
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  margin-bottom: 9px;
+  border: 1px solid rgba(215, 181, 121, .35);
+  border-radius: 50%;
+  color: #cba979;
+  background:
+    radial-gradient(circle at 35% 28%, rgba(255, 243, 214, .10), transparent 62%),
+    linear-gradient(145deg, #30271e, #171513);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 246, 225, .09),
+    0 6px 18px rgba(0, 0, 0, .22);
+  font: 500 19px/1 var(--serif, Georgia, serif);
+  transition: transform .28s cubic-bezier(.2, .75, .25, 1), border-color .24s ease, color .24s ease, box-shadow .24s ease;
+}
+
+.studio-signal-node-orb::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border: 1px solid rgba(215, 181, 121, .0);
+  border-radius: inherit;
+  transition: border-color .24s ease, transform .24s ease;
+}
+
+.studio-signal-node strong {
+  color: #e8dece;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .07em;
+  transition: color .24s ease;
+}
+
+.studio-signal-node small {
+  margin-top: 3px;
+  color: #958a79;
+  font-size: 8px;
+  letter-spacing: .04em;
+}
+
+.studio-signal-node:hover .studio-signal-node-orb,
+.studio-signal-node[aria-pressed="true"] .studio-signal-node-orb {
+  transform: translateY(-3px);
+  border-color: rgba(240, 216, 169, .78);
+  color: #f5dfb2;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 246, 225, .18),
+    0 0 0 4px rgba(215, 181, 121, .06),
+    0 9px 25px rgba(0, 0, 0, .3),
+    0 0 22px rgba(215, 181, 121, .10);
+}
+
+.studio-signal-node[aria-pressed="true"] .studio-signal-node-orb::after {
+  border-color: rgba(215, 181, 121, .35);
+  transform: scale(1.06);
+}
+
+.studio-signal-node[aria-pressed="true"] .studio-signal-node-index,
+.studio-signal-node[aria-pressed="true"] strong {
+  color: #f0d8a9;
+}
+
+.studio-signal-console[data-active-stage="capture"] .studio-signal-junction:nth-of-type(1),
+.studio-signal-console[data-active-stage="tone"] .studio-signal-junction:nth-of-type(2),
+.studio-signal-console[data-active-stage="character"] .studio-signal-junction:nth-of-type(3),
+.studio-signal-console[data-active-stage="space"] .studio-signal-junction:nth-of-type(4) {
+  fill: #efd39b;
+  stroke: #fff0d1;
+  filter: drop-shadow(0 0 7px rgba(240, 216, 169, .75));
+}
+
+.studio-signal-readout {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px;
+  min-height: 138px;
+  padding: 23px clamp(18px, 3vw, 34px);
+  background:
+    linear-gradient(100deg, rgba(215, 181, 121, .045), transparent 48%),
+    rgba(255, 255, 255, .012);
+}
+
+.studio-signal-readout-index {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid rgba(215, 181, 121, .34);
+  color: #e0c18e;
+  font: 500 20px/1 var(--serif, Georgia, serif);
+}
+
+.studio-signal-readout-copy small {
+  display: block;
+  margin-bottom: 5px;
+  color: #c79a70;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .18em;
+}
+
+.studio-signal-readout-copy h4 {
+  margin: 0 0 5px;
+  color: #f0e4d3;
+  font: 600 25px/1.08 var(--serif, Georgia, serif);
+}
+
+.studio-signal-readout-copy p {
+  max-width: 650px;
+  margin: 0;
+  color: #bcb1a2;
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+.studio-signal-meter {
+  display: flex;
+  flex-direction: column;
+  align-items: end;
+  gap: 8px;
+  min-width: 100px;
+}
+
+.studio-signal-meter-bars {
+  display: flex;
+  align-items: end;
+  gap: 3px;
+  height: 28px;
+}
+
+.studio-signal-meter-bars span {
+  display: block;
+  width: 4px;
+  height: var(--meter-height, 12px);
+  border-radius: 1px;
+  background: linear-gradient(180deg, #e6ca91, #a87655);
+  opacity: .64;
+  transform-origin: bottom;
+}
+
+.studio-signal-meter small {
+  color: #8f826f;
+  font-size: 7px;
+  font-weight: 800;
+  letter-spacing: .16em;
+  text-align: right;
+}
+
+.studio-signal-footnote {
+  margin: 13px 0 0;
+  color: #938a7e;
+  font-size: 8px;
+  line-height: 1.7;
+  letter-spacing: .04em;
+}
+
+@keyframes studio-signal-trace {
+  to { stroke-dashoffset: -1000; }
+}
+
+@media (max-width: 760px) {
+  .studio-signal-lab {
+    margin-top: 34px;
+    padding: 22px 16px;
+  }
+
+  .studio-signal-heading {
+    display: block;
+    margin-bottom: 19px;
+  }
+
+  .studio-signal-heading > p {
+    margin-top: 11px;
+  }
+
+  .studio-signal-rail {
+    min-height: 132px;
+    padding-inline: 3px;
+  }
+
+  .studio-signal-wiring {
+    top: 17px;
+    height: 62px;
+  }
+
+  .studio-signal-node {
+    padding-inline: 2px;
+  }
+
+  .studio-signal-node-orb {
+    width: 39px;
+    height: 39px;
+    font-size: 17px;
+  }
+
+  .studio-signal-node strong {
+    font-size: 8px;
+  }
+
+  .studio-signal-node small {
+    font-size: 7px;
+  }
+
+  .studio-signal-readout {
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 13px;
+    padding: 18px 14px;
+  }
+
+  .studio-signal-readout-index {
+    width: 36px;
+    height: 36px;
+    font-size: 17px;
+  }
+
+  .studio-signal-readout-copy h4 {
+    font-size: 22px;
+  }
+
+  .studio-signal-meter {
+    display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .studio-signal-rail {
+    min-height: 122px;
+    padding-inline: 0;
+  }
+
+  .studio-signal-node-index {
+    font-size: 7px;
+  }
+
+  .studio-signal-node-orb {
+    width: 34px;
+    height: 34px;
+    margin-bottom: 7px;
+    font-size: 15px;
+  }
+
+  .studio-signal-node strong {
+    font-size: 7px;
+    letter-spacing: .02em;
+  }
+
+  .studio-signal-node small {
+    font-size: 6px;
+  }
+
+  .studio-signal-readout-copy p {
+    font-size: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .studio-signal-flow-light {
+    animation: none !important;
+    opacity: .45;
+  }
+
+  .studio-signal-node-orb,
+  .studio-signal-node-orb::after {
+    transition: none !important;
+    transform: none !important;
+  }
+}

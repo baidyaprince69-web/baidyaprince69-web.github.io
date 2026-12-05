@@ -842,11 +842,13 @@
   <link rel="stylesheet" href="/cinematic-scroll.css?v=20261205-cinematic-scroll-1">
   <link rel="stylesheet" href="/cinematic-gallery.css?v=20261205-cinematic-gallery-1">
   <link rel="stylesheet" href="/instrument-experience.css?v=20261205-instrument-experience-1">
+  <link rel="stylesheet" href="/studio-signal-flow.css?v=20261205-studio-signal-flow-1">
   <script src="/artist-home-interactions.js?v=20261101" defer></script>
   <script src="/liquid-buttons.js?v=20261205-liquid-footer-1" defer></script>
   <script src="/cinematic-scroll.js?v=20261205-cinematic-scroll-1" defer></script>
   <script src="/cinematic-gallery.js?v=20261205-cinematic-gallery-1" defer></script>
   <script src="/instrument-experience.js?v=20261205-instrument-experience-1" defer></script>
+  <script src="/studio-signal-flow.js?v=20261205-studio-signal-flow-1" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -1330,7 +1332,8 @@
 
 
     <section class="studio-section" id="studio" aria-labelledby="studio-title">
-      <div class="wrap studio-grid">
+      <div class="wrap studio-shell">
+        <div class="studio-grid">
         <div class="studio-copy" data-reveal>
           <p class="eyebrow">Beyond the performance</p>
           <h2 id="studio-title">The craft behind <em>the sound.</em></h2>
@@ -1354,6 +1357,89 @@
           </div>
           <p class="studio-footnote">The guide offers audition starting points, not universal presets. Listen in the context of the full mix.</p>
         </div>
+      </div>
+          <section class="studio-signal-lab" id="studio-signal-lab" aria-labelledby="studio-signal-title" data-reveal>
+            <div class="studio-signal-heading">
+              <div>
+                <p class="eyebrow">A closer look at the production path</p>
+                <h3 id="studio-signal-title">From first capture <em>to final space.</em></h3>
+              </div>
+              <p>Explore the stages as a creative framework. The best chain is the one that serves the performance, not the one with the most processors.</p>
+            </div>
+
+            <div class="studio-signal-console" data-active-stage="capture">
+              <div class="studio-signal-rail" role="group" aria-label="Select a production stage">
+                <svg class="studio-signal-wiring" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="studioSignalGradient" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0" stop-color="#9e7051"/>
+                      <stop offset=".48" stop-color="#e7ca91"/>
+                      <stop offset="1" stop-color="#8b9677"/>
+                    </linearGradient>
+                  </defs>
+                  <path class="studio-signal-track" d="M125 43H875"/>
+                  <path class="studio-signal-flow-light" d="M125 43H875"/>
+                  <circle class="studio-signal-junction" cx="125" cy="43" r="5"/>
+                  <circle class="studio-signal-junction" cx="375" cy="43" r="5"/>
+                  <circle class="studio-signal-junction" cx="625" cy="43" r="5"/>
+                  <circle class="studio-signal-junction" cx="875" cy="43" r="5"/>
+                </svg>
+
+                <button class="studio-signal-node" type="button" data-signal-stage="capture" aria-pressed="true">
+                  <span class="studio-signal-node-index">01 / INPUT</span>
+                  <span class="studio-signal-node-orb" aria-hidden="true">◉</span>
+                  <strong>Capture</strong>
+                  <small>Mic · room</small>
+                </button>
+                <button class="studio-signal-node" type="button" data-signal-stage="tone" aria-pressed="false">
+                  <span class="studio-signal-node-index">02 / CLEAN</span>
+                  <span class="studio-signal-node-orb" aria-hidden="true">⌁</span>
+                  <strong>Tone</strong>
+                  <small>Gain · EQ</small>
+                </button>
+                <button class="studio-signal-node" type="button" data-signal-stage="character" aria-pressed="false">
+                  <span class="studio-signal-node-index">03 / COLOUR</span>
+                  <span class="studio-signal-node-orb" aria-hidden="true">◇</span>
+                  <strong>Character</strong>
+                  <small>Dynamics · FX</small>
+                </button>
+                <button class="studio-signal-node" type="button" data-signal-stage="space" aria-pressed="false">
+                  <span class="studio-signal-node-index">04 / OUTPUT</span>
+                  <span class="studio-signal-node-orb" aria-hidden="true">◎</span>
+                  <strong>Space</strong>
+                  <small>Depth · balance</small>
+                </button>
+              </div>
+
+              <div class="studio-signal-readout" aria-live="polite" aria-atomic="true">
+                <span class="studio-signal-readout-index" data-signal-index>01</span>
+                <div class="studio-signal-readout-copy">
+                  <small data-signal-kicker>INPUT / CAPTURE</small>
+                  <h4 data-signal-title>Preserve the source.</h4>
+                  <p data-signal-copy>Begin with a clear, confident performance and an intentional microphone perspective. Gain and room character set the foundation before processing.</p>
+                </div>
+                <div class="studio-signal-meter" aria-hidden="true">
+                  <div class="studio-signal-meter-bars">
+                    <span style="--meter-height:9px"></span>
+                    <span style="--meter-height:16px"></span>
+                    <span style="--meter-height:23px"></span>
+                    <span style="--meter-height:14px"></span>
+                    <span style="--meter-height:20px"></span>
+                    <span style="--meter-height:11px"></span>
+                    <span style="--meter-height:26px"></span>
+                    <span style="--meter-height:17px"></span>
+                    <span style="--meter-height:12px"></span>
+                    <span style="--meter-height:22px"></span>
+                    <span style="--meter-height:15px"></span>
+                    <span style="--meter-height:8px"></span>
+                  </div>
+                  <small data-signal-status>FOUNDATION</small>
+                </div>
+              </div>
+            </div>
+
+            <p class="studio-signal-footnote">An illustrative production framework, not a mandatory plugin order or a live audio meter. Listen and adjust in the context of the full mix.</p>
+          </section>
       </div>
     </section>
 
