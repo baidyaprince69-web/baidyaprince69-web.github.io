@@ -1,0 +1,70 @@
+/* ==========================================================================
+   HERO GLASS LIGHT — pointer-responsive reflection on the original artwork
+   The portrait image, crop and existing scroll-parallax layer stay untouched.
+   ========================================================================== */
+
+@media (hover: hover) and (pointer: fine) {
+  .hero-frame.has-glass-interaction {
+    transform:
+      perspective(1180px)
+      rotateX(var(--hero-glass-tilt-x, 0deg))
+      rotateY(var(--hero-glass-tilt-y, 0deg));
+    transform-style: preserve-3d;
+    transition: transform .34s cubic-bezier(.2, .7, .2, 1);
+    will-change: transform;
+  }
+
+  .hero-frame.has-glass-interaction::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: var(--hero-glass-opacity, 0);
+    background:
+      radial-gradient(
+        ellipse 34% 26% at var(--hero-glass-x, 50%) var(--hero-glass-y, 38%),
+        rgba(255, 245, 220, .23) 0%,
+        rgba(217, 183, 123, .10) 38%,
+        transparent 78%
+      ),
+      linear-gradient(
+        132deg,
+        rgba(255, 242, 211, .12) 0%,
+        transparent 34%,
+        transparent 70%,
+        rgba(145, 161, 132, .07) 100%
+      );
+    mix-blend-mode: screen;
+    transition: opacity .28s ease;
+  }
+
+  .hero-frame.has-glass-interaction.is-hero-glass-active {
+    transition-duration: .12s;
+    box-shadow:
+      0 35px 90px rgba(0, 0, 0, .43),
+      0 0 0 1px rgba(231, 189, 114, .26),
+      0 0 42px rgba(217, 183, 123, .075);
+  }
+
+  .hero-frame.has-glass-interaction.is-hero-glass-active::before {
+    opacity: .92;
+  }
+
+  .hero-frame.has-glass-interaction:not(.is-hero-glass-active)::before {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-frame.has-glass-interaction {
+    transform: none !important;
+    transition: none !important;
+    will-change: auto;
+  }
+
+  .hero-frame.has-glass-interaction::before {
+    display: none;
+  }
+}
