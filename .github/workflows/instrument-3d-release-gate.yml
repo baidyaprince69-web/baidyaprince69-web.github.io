@@ -1,0 +1,75 @@
+name: Instrument 3D release gate
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "instrument-3d/**"
+      - "scripts/validate_instrument_3d_release.py"
+      - "scripts/smoke_instrument_3d_browser.mjs"
+      - ".github/workflows/instrument-3d-release-gate.yml"
+  push:
+    branches:
+      - release/instrument-3d-integration
+    paths:
+      - "instrument-3d/**"
+      - "scripts/validate_instrument_3d_release.py"
+      - "scripts/smoke_instrument_3d_browser.mjs"
+      - ".github/workflows/instrument-3d-release-gate.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-instrument-assets:
+    name: Validate original model and creator review
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out website source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run fail-closed release validation
+        run: python scripts/validate_instrument_3d_release.py
+
+  browser-smoke-test:
+    name: Desktop and mobile viewport smoke tests
+    needs: validate-instrument-assets
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out website source
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --no-save --no-audit --no-fund playwright
+          npx playwright install --with-deps chromium
+
+      - name: Serve the site and run desktop plus mobile checks
+        shell: bash
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory . >/tmp/instrument-http.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+
+          for attempt in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:4173/instrument-3d/ >/dev/null; then
+              break
+            fi
+            sleep 1
+          done
+
+          curl -fsS http://127.0.0.1:4173/instrument-3d/ >/dev/null
+          node scripts/smoke_instrument_3d_browser.mjs
