@@ -42,15 +42,52 @@ try {
     throw new Error(`Production route returned HTTP ${response?.status() ?? "no response"}.`);
   }
 
+  // The production viewer intentionally creates the 17 topology-backed
+  // candidate regions on first component interaction, not during GLB parsing.
   try {
     await page.waitForFunction(() => {
       const status = document.querySelector("#model-status")?.textContent || "";
-      return status.includes("CANDIDATE COMPONENTS READY") ||
+      return status.includes("MODEL LOADED") ||
              status.includes("MODEL ASSET PENDING") ||
              status.includes("GLB COULD NOT BE READ");
     }, undefined, { timeout: 45000 });
   } catch {
-    // Continue to a diagnostic snapshot below rather than hiding the real failure.
+    // Capture the actual page state below if the model never reaches a terminal load state.
+  }
+
+  const beforeBuild = await page.evaluate(() => ({
+    modelStatus: document.querySelector("#model-status")?.textContent?.trim() || "",
+    partsStatus: document.querySelector("#parts-state")?.textContent?.trim() || "",
+    explodeDisabled: document.querySelector("#explode-btn")?.disabled ?? true,
+    loadingKicker: document.querySelector("#loading-kicker")?.textContent?.trim() || "",
+    loadingTitle: document.querySelector("#loading-title")?.textContent?.trim() || "",
+    loadingCopy: document.querySelector("#loading-copy")?.textContent?.trim() || "",
+    canvasCount: document.querySelectorAll("#viewer canvas").length
+  }));
+
+  if (!beforeBuild.modelStatus.includes("MODEL LOADED") || beforeBuild.explodeDisabled) {
+    throw new Error("Hosted model did not reach the interactive state. Diagnostics: " + JSON.stringify({
+      beforeBuild,
+      assetResponses: Object.fromEntries(assetResponses),
+      moduleResponses: Object.fromEntries(moduleResponses),
+      failedRequests,
+      pageErrors,
+      consoleErrors: runtimeConsoleErrors
+    }));
+  }
+
+  // This documented control triggers lazy construction of the 17 candidate groups.
+  await page.locator("#explode-btn").click();
+
+  try {
+    await page.waitForFunction(() => {
+      const status = document.querySelector("#model-status")?.textContent || "";
+      return status.includes("CANDIDATE COMPONENTS READY") ||
+             status.includes("COMPONENT MAP DOES NOT MATCH") ||
+             status.includes("COMPONENT SPLIT REQUIRES");
+    }, undefined, { timeout: 90000 });
+  } catch {
+    // Continue to a diagnostic snapshot below.
   }
 
   const diagnostics = await page.evaluate(() => ({
@@ -62,13 +99,15 @@ try {
     modelErrorHidden: document.querySelector("#model-error")?.hidden ?? null,
     modelErrorCopy: document.querySelector("#model-error-copy")?.textContent?.trim() || "",
     canvasCount: document.querySelectorAll("#viewer canvas").length,
+    explodeDisabled: document.querySelector("#explode-btn")?.disabled ?? true,
     reviewState: document.querySelector("#creator-review-state")?.textContent?.trim() || "",
     reviewProgress: document.querySelector("#creator-review-progress")?.textContent?.trim() || "",
     reviewCards: document.querySelectorAll("#creator-review-list .creator-review-card").length
   }));
 
   if (!diagnostics.modelStatus.includes("CANDIDATE COMPONENTS READY")) {
-    throw new Error("Viewer did not reach candidate-ready state. Diagnostics: " + JSON.stringify({
+    throw new Error("Candidate assembly did not become ready after the Explode parts control. Diagnostics: " + JSON.stringify({
+      beforeBuild,
       ...diagnostics,
       assetResponses: Object.fromEntries(assetResponses),
       moduleResponses: Object.fromEntries(moduleResponses),
@@ -77,6 +116,9 @@ try {
       consoleErrors: runtimeConsoleErrors
     }));
   }
+
+  // Return to the assembled overview after verifying component generation.
+  await page.locator("#assemble-btn").click();
 
   await page.waitForFunction(() => {
     const state = document.querySelector("#creator-review-state")?.textContent || "";
@@ -92,7 +134,7 @@ try {
       reviewProgress: document.querySelector("#creator-review-progress")?.textContent?.trim() || "",
       candidateCards: cards.length,
       confirmedCards: confirmed,
-      approvedNamesButtonPresent: Boolean(document.querySelector("#creator-review-apply")),
+      assembledControlEnabled: !document.querySelector("#assemble-btn")?.disabled,
       attributionVisibleInDocument: document.body.innerText.includes("AGUNG.IHACKSTUFF")
     };
   });
@@ -126,6 +168,8 @@ try {
     ...result,
     glbHttpStatus: glbStatus,
     reviewHttpStatus: reviewStatus,
+    componentBuildTriggeredBy: "Explode parts",
+    assembleInteraction: "PASS",
     inspectInteraction: "PASS",
     runtimePageErrors: pageErrors.length,
     consoleErrors: runtimeConsoleErrors
