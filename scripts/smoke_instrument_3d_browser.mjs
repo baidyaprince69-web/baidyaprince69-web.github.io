@@ -13,6 +13,7 @@ const browser = await chromium.launch({
 
 async function verifyVerticalScrollFromCanvas(page, frame = page) {
   const canvas = frame.locator("#viewer canvas").first();
+  await canvas.scrollIntoViewIfNeeded();
   const bounds = await canvas.boundingBox();
   const viewport = page.viewportSize();
   if (!bounds || !viewport) throw new Error("Could not locate the mobile 3D canvas for the scroll gesture test.");
@@ -193,6 +194,7 @@ async function runViewportCheck(name, options) {
       result: "PASS",
       modelStatus: assemblyStatus,
       ...review,
+      verticalScrollFromCanvas: verticalScroll,
       glbHttpStatus: glbStatus,
       reviewHttpStatus: reviewAssetStatus,
       componentBuildTriggeredBy: options.hasTouch ? "Explode parts (touch tap)" : "Explode parts (click)",
