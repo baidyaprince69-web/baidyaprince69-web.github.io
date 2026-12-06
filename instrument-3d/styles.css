@@ -242,6 +242,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--brass-light); o
   font: 10px var(--mono);
   letter-spacing: .08em;
 }
+.gesture-hint-mobile { display: none; }
 .toolbar {
   position: absolute;
   z-index: 6;
@@ -761,6 +762,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--brass-light); o
   .stage-heading .eyebrow { font-size: 8px; margin-bottom: 8px; }
   .stage-heading h2 { font-size: 34px; }
   .stage-heading > p:last-child { margin-top: 8px; font-size: 8px; }
+  .gesture-hint-desktop { display: none; }
+  .gesture-hint-mobile { display: inline; }
   .toolbar {
     top: 27%;
     left: 16px;
