@@ -2687,6 +2687,9 @@ function initializeCreatorReview() {
     try { const saved=localStorage.getItem(CREATOR_REVIEW_STORAGE_KEY);if(saved)applyImportedCreatorReview(JSON.parse(saved)); }
     catch(error) { creatorReviewEntries=new Map(candidateRegions.map(region=>[region.id,getDefaultCreatorReviewEntry(region)]));console.warn("Saved creator review could not be restored:",error); }
     creatorReviewInitialized=true;
+    // The published review asset is authoritative for visitors; browser storage
+    // remains a fallback when no approved asset has been published.
+    void loadHostedCreatorReview();
   }
   creatorReviewDetails.hidden=false;creatorReviewExportButton.disabled=false;creatorReviewImportButton.disabled=false;renderCreatorReview();
 }
@@ -2753,6 +2756,24 @@ async function importCreatorReviewFile(file) {
   try {if(file.size>256*1024)throw new Error("The review file is larger than 256 KB.");applyImportedCreatorReview(JSON.parse(await file.text()));}
   catch(error){creatorReviewState.textContent=error.message||"The review file could not be imported.";setStatus("CREATOR REVIEW IMPORT FAILED","error");}
   finally{creatorReviewFileInput.value="";}
+}
+async function loadHostedCreatorReview() {
+  const url = new URL("./assets/creator-review.json", import.meta.url);
+  try {
+    const response = await fetch(url, { cache: "no-store", credentials: "same-origin" });
+    // A missing file is expected until the artist's reviewed JSON is published.
+    if (response.status === 404) return;
+    if (!response.ok) throw new Error("The published review returned HTTP " + response.status + ".");
+    const raw = await response.text();
+    if (new TextEncoder().encode(raw).byteLength > 256 * 1024) {
+      throw new Error("The published review file is larger than 256 KB.");
+    }
+    applyImportedCreatorReview(JSON.parse(raw));
+    creatorReviewState.textContent = "Published creator review loaded from this website's model assets.";
+  } catch (error) {
+    console.warn("Published creator review could not be loaded:", error);
+    creatorReviewState.textContent = "Published creator review could not be loaded: " + (error.message || "check the JSON asset.");
+  }
 }
 function selectCandidateRegion(region, button) {
   if (comparisonModeActive) {
