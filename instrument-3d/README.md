@@ -20,7 +20,9 @@ When the creator's completed review is available, export it from the viewer's **
 
 `assets/creator-review.json`
 
-The production viewer checks this same-origin file after building the model's 17 candidate groups, validates its schema and model identity, then applies the approved names and review decisions for visitors. The review file is optional while the asset is pending; without it, the viewer keeps the provisional labels and browser-local review behavior. Do not replace the JSON with a manually recreated summary, because the viewer validates the review IDs and schema.
+The production viewer checks this same-origin file after building the model's 17 candidate groups and validates its schema and model identity. Export the review after using **Apply approved names** if the renamed labels should be displayed to visitors. Confirmed identities and approved names are applied; “Needs regrouping” entries are preserved as review notes and remain marked provisional. They do not change the underlying topology-island assignments. Actual geometry regrouping must be implemented in the component assignment map after the creator's exact corrections are known.
+
+The review file is optional while the asset is pending; without it, the viewer keeps the provisional labels and browser-local review behavior. Do not replace the JSON with a manually recreated summary, because the viewer validates the review IDs and schema.
 
 ## Source and attribution
 
