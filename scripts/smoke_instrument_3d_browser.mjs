@@ -159,6 +159,147 @@ async function runViewportCheck(name, options) {
   }
 }
 
+
+async function runHomepageEmbedCheck(name, options) {
+  const pageErrors = [];
+  const consoleErrors = [];
+  const failedInstrumentRequests = [];
+  const assetResponses = new Map();
+  const context = await browser.newContext(options);
+  const page = await context.newPage();
+  const homepageUrl = new URL("/", baseUrl).href;
+
+  page.on("pageerror", error => pageErrors.push(error.message));
+  page.on("console", message => {
+    if (message.type() === "error") consoleErrors.push(message.text());
+  });
+  page.on("requestfailed", request => {
+    if (request.url().includes("/instrument-3d/")) {
+      failedInstrumentRequests.push({
+        url: request.url(),
+        error: request.failure()?.errorText || "request failed"
+      });
+    }
+  });
+  page.on("response", response => {
+    const url = response.url();
+    if (url.includes("/instrument-3d/assets/rigged_violin.glb") ||
+        url.includes("/instrument-3d/assets/creator-review.json")) {
+      assetResponses.set(url, response.status());
+    }
+  });
+
+  try {
+    const response = await page.goto(homepageUrl, { waitUntil: "domcontentloaded", timeout: 30000 });
+    if (!response || response.status() !== 200) {
+      throw new Error(`${name}: artist homepage returned HTTP ${response?.status() ?? "no response"}.`);
+    }
+
+    const iframeLocator = page.locator("#instrument-3d-embed-frame");
+    await iframeLocator.waitFor({ state: "attached", timeout: 15000 });
+    await iframeLocator.scrollIntoViewIfNeeded();
+    const iframeHandle = await iframeLocator.elementHandle();
+    const frame = await iframeHandle?.contentFrame();
+    if (!frame) throw new Error(`${name}: the homepage's 3D viewer iframe did not attach.`);
+
+    await frame.waitForFunction(() => {
+      const status = document.querySelector("#model-status")?.textContent || "";
+      return status.includes("MODEL LOADED") ||
+             status.includes("MODEL ASSET PENDING") ||
+             status.includes("GLB COULD NOT BE READ");
+    }, undefined, { timeout: 60000 });
+
+    const placement = await page.evaluate(() => {
+      const section = document.querySelector("#instrument");
+      const iframe = document.querySelector("#instrument-3d-embed-frame");
+      const rect = iframe?.getBoundingClientRect();
+      return {
+        iframeInsideInstrumentSection: Boolean(section && iframe && section.contains(iframe)),
+        iframeVisible: Boolean(rect && rect.width > 0 && rect.height > 0),
+        iframeWidth: rect?.width || 0,
+        iframeHeight: rect?.height || 0,
+        iframeSource: iframe?.getAttribute("src") || "",
+        creditVisible: Boolean(document.querySelector(".instrument-3d-embed-credit")?.innerText.includes("AGUNG.IHACKSTUFF"))
+      };
+    });
+    if (!placement.iframeInsideInstrumentSection || !placement.iframeVisible ||
+        !placement.iframeSource.includes("/instrument-3d/?embed=1") || !placement.creditVisible) {
+      throw new Error(`${name}: homepage embed placement or attribution failed: ${JSON.stringify(placement)}`);
+    }
+
+    const embedState = await frame.evaluate(() => ({
+      embedMode: document.documentElement.classList.contains("embed-mode"),
+      introHidden: getComputedStyle(document.querySelector(".intro")).display === "none",
+      closingHidden: getComputedStyle(document.querySelector(".closing")).display === "none",
+      canvasCount: document.querySelectorAll("#viewer canvas").length,
+      modelStatus: document.querySelector("#model-status")?.textContent?.trim() || "",
+      horizontalOverflowPx: Math.max(0, document.documentElement.scrollWidth - document.documentElement.clientWidth)
+    }));
+    if (!embedState.embedMode || !embedState.introHidden || !embedState.closingHidden ||
+        embedState.canvasCount < 1 || embedState.horizontalOverflowPx > 2) {
+      throw new Error(`${name}: embedded viewer did not enter its compact, responsive mode: ${JSON.stringify(embedState)}`);
+    }
+
+    const explode = frame.locator("#explode-btn");
+    if (options.hasTouch) await explode.tap();
+    else await explode.click();
+
+    await frame.waitForFunction(() => {
+      const status = document.querySelector("#model-status")?.textContent || "";
+      return status.includes("CANDIDATE COMPONENTS READY") ||
+             status.includes("COMPONENT MAP DOES NOT MATCH") ||
+             status.includes("COMPONENT SPLIT REQUIRES");
+    }, undefined, { timeout: 90000 });
+
+    const assemblyStatus = await frame.locator("#model-status").innerText();
+    if (!assemblyStatus.includes("CANDIDATE COMPONENTS READY")) {
+      throw new Error(`${name}: embedded component assembly failed: ${assemblyStatus}`);
+    }
+
+    const assemble = frame.locator("#assemble-btn");
+    if (options.hasTouch) await assemble.tap();
+    else await assemble.click();
+    await frame.waitForFunction(() =>
+      (document.querySelector("#creator-review-state")?.textContent || "").includes("Published creator review loaded"),
+    undefined, { timeout: 30000 });
+
+    const review = await frame.evaluate(() => ({
+      progress: document.querySelector("#creator-review-progress")?.textContent?.trim() || "",
+      cards: document.querySelectorAll("#creator-review-list .creator-review-card").length,
+      confirmed: [...document.querySelectorAll("#creator-review-list .creator-review-card")]
+        .filter(card => card.querySelector("select")?.value === "confirmed").length
+    }));
+    if (!review.progress.includes("17 / 17") || review.cards !== 17 || review.confirmed !== 17) {
+      throw new Error(`${name}: embedded viewer did not load all 17 approved component reviews: ${JSON.stringify(review)}`);
+    }
+
+    const glbStatus = [...assetResponses.entries()].find(([url]) => url.endsWith("/rigged_violin.glb"))?.[1];
+    const reviewAssetStatus = [...assetResponses.entries()].find(([url]) => url.endsWith("/creator-review.json"))?.[1];
+    if (glbStatus !== 200 || reviewAssetStatus !== 200) {
+      throw new Error(`${name}: embedded assets returned GLB=${glbStatus ?? "not requested"}, review=${reviewAssetStatus ?? "not requested"}.`);
+    }
+    if (pageErrors.length || failedInstrumentRequests.length) {
+      throw new Error(`${name}: embedded runtime/network failure: ${JSON.stringify({ pageErrors, failedInstrumentRequests })}`);
+    }
+
+    return {
+      viewport: name,
+      result: "PASS",
+      location: "Inside homepage #instrument section",
+      embedMode: "PASS",
+      modelStatus: assemblyStatus,
+      componentReviews: `${review.confirmed}/${review.cards}`,
+      glbHttpStatus: glbStatus,
+      reviewHttpStatus: reviewAssetStatus,
+      touchInteraction: options.hasTouch ? "TAP PASS" : "CLICK PASS",
+      runtimePageErrors: pageErrors.length,
+      consoleErrors
+    };
+  } finally {
+    await context.close();
+  }
+}
+
 try {
   const desktop = await runViewportCheck("desktop", {
     viewport: { width: 1365, height: 900 },
@@ -170,11 +311,21 @@ try {
     isMobile: true,
     hasTouch: true
   });
+  const homepageDesktop = await runHomepageEmbedCheck("homepage desktop embed", {
+    viewport: { width: 1365, height: 900 },
+    deviceScaleFactor: 1
+  });
+  const homepageMobile = await runHomepageEmbedCheck("homepage mobile embed", {
+    viewport: { width: 390, height: 844 },
+    deviceScaleFactor: 2,
+    isMobile: true,
+    hasTouch: true
+  });
 
   console.log(JSON.stringify({
     route: baseUrl,
     overallResult: "PASS",
-    checks: [desktop, mobile],
+    checks: [desktop, mobile, homepageDesktop, homepageMobile],
     windowsHardwareBenchmark: "OPTIONAL — not part of the cloud release gate"
   }, null, 2));
 } finally {
