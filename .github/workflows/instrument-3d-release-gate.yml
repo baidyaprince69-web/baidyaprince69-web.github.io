@@ -39,7 +39,7 @@ jobs:
         run: python scripts/validate_instrument_3d_release.py
 
   browser-smoke-test:
-    name: Browser smoke test with real model and review
+    name: Desktop and mobile viewport smoke tests
     needs: validate-instrument-assets
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -57,7 +57,7 @@ jobs:
           npm install --no-save --no-audit --no-fund playwright
           npx playwright install --with-deps chromium
 
-      - name: Serve the static website and run browser smoke test
+      - name: Serve the site and run desktop plus mobile checks
         shell: bash
         run: |
           python3 -m http.server 4173 --bind 127.0.0.1 --directory . >/tmp/instrument-http.log 2>&1 &
