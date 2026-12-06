@@ -258,7 +258,7 @@ async function runHomepageEmbedCheck(name, options) {
              status.includes("GLB COULD NOT BE READ");
     }, undefined, { timeout: 60000 });
 
-    const placement = await page.evaluate(() => {
+    const placement = await page.evaluate(async () => {
       const section = document.querySelector("#instrument");
       const iframe = document.querySelector("#instrument-3d-embed-frame");
       const rect = iframe?.getBoundingClientRect();
@@ -271,13 +271,60 @@ async function runHomepageEmbedCheck(name, options) {
         creditVisible: Boolean(document.querySelector(".instrument-3d-embed-credit")?.innerText.includes("AGUNG.IHACKSTUFF")),
         introVisible: Boolean(section?.querySelector("#instrument-intro")),
         labVisible: Boolean(section?.querySelector("#instrument-3d-lab")),
-        legacy2DCount: section?.querySelectorAll(".instrument-stage,.instrument-svg,.instrument-photo-layer,[data-instrument-detail],.instrument-motion-toggle").length || 0
+        legacy2DCount: section?.querySelectorAll(".instrument-stage,.instrument-svg,.instrument-photo-layer,[data-instrument-detail],.instrument-motion-toggle").length || 0,
+        pageTitle: document.title,
+        canonicalUrl: document.querySelector('link[rel="canonical"]')?.href || "",
+        description: document.querySelector('meta[name="description"]')?.content || "",
+        robots: document.querySelector('meta[name="robots"]')?.content || "",
+        structuredData: [...document.querySelectorAll('script[type="application/ld+json"]')].flatMap(script => {
+          try {
+            const value = JSON.parse(script.textContent || "{}");
+            return Array.isArray(value["@graph"]) ? value["@graph"] : [value];
+          } catch {
+            return [];
+          }
+        }),
+        sitemapStatus: null,
+        sitemapText: ""
       };
     });
+    const sitemapResponse = await page.request.get(new URL("/sitemap.xml", homepageUrl).href);
+    placement.sitemapStatus = sitemapResponse.status();
+    placement.sitemapText = await sitemapResponse.text();
+    const websiteEntity = placement.structuredData.find(item => item["@type"] === "WebSite");
+    const artistEntity = placement.structuredData.find(item => item["@type"] === "Person");
     if (!placement.iframeInsideInstrumentSection || !placement.iframeVisible ||
         !placement.iframeSource.includes("/instrument-3d/?embed=1") || !placement.creditVisible ||
         !placement.introVisible || !placement.labVisible || placement.legacy2DCount !== 0) {
       throw new Error(`${name}: homepage embed placement or attribution failed: ${JSON.stringify(placement)}`);
+    }
+    const titleIsArtistOfficialSite = placement.pageTitle.includes("Prince Baidya") &&
+      placement.pageTitle.includes("Violin Prince") &&
+      placement.pageTitle.includes("Official Artist Website");
+    const officialCanonical = placement.canonicalUrl === "https://baidyaprince69-web.github.io/";
+    const indexable = /index/i.test(placement.robots) && !/noindex/i.test(placement.robots);
+    const clearDescription = placement.description.includes("Prince Baidya") &&
+      placement.description.includes("Violin Prince");
+    const schemaMatches = websiteEntity?.url === "https://baidyaprince69-web.github.io/" &&
+      artistEntity?.name === "Prince Baidya" &&
+      artistEntity?.alternateName === "Violin Prince" &&
+      artistEntity?.url === "https://baidyaprince69-web.github.io/" &&
+      Array.isArray(artistEntity?.sameAs) && artistEntity.sameAs.length >= 5;
+    const sitemapHasMainSite = placement.sitemapStatus === 200 &&
+      placement.sitemapText.includes("<loc>https://baidyaprince69-web.github.io/</loc>") &&
+      placement.sitemapText.includes("<loc>https://baidyaprince69-web.github.io/instrument-3d/</loc>");
+    if (!titleIsArtistOfficialSite || !officialCanonical || !indexable ||
+        !clearDescription || !schemaMatches || !sitemapHasMainSite) {
+      throw new Error(`${name}: primary artist-site SEO signals failed: ${JSON.stringify({
+        pageTitle:placement.pageTitle,
+        canonicalUrl:placement.canonicalUrl,
+        description:placement.description,
+        robots:placement.robots,
+        websiteEntity,
+        artistEntity,
+        sitemapStatus:placement.sitemapStatus,
+        sitemapHasMainSite
+      })}`);
     }
 
     const embedState = await frame.evaluate(() => ({
