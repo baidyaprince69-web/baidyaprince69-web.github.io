@@ -8,6 +8,10 @@ Place the artist-approved GLB at:
 
 `assets/rigged_violin.glb`
 
+The exact original file recovered for this release is 9,897,744 bytes. Its SHA-256 checksum is:
+
+`c68c5b96ca8d1f85022547dbe4aafca9f54e1365be10e494240c90e022ba9d63`
+
 The page requests this same-origin asset automatically. It does not depend on visitors selecting a file or using a third-party model download. The GLB is not included in this source commit because the supplied model file must be added as a binary asset separately.
 
 ## Source and attribution
