@@ -1376,3 +1376,34 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--brass-light); o
     text-align: right;
   }
 }
+
+
+/* Embedded homepage viewer mode: render only the live interactive stage. */
+html.embed-mode,
+html.embed-mode body {
+  width: 100%;
+  min-width: 320px;
+  margin: 0;
+  overflow-x: hidden;
+  background: #11110f;
+}
+html.embed-mode .intro,
+html.embed-mode .closing {
+  display: none !important;
+}
+html.embed-mode .experience {
+  height: auto;
+  min-height: 0;
+}
+html.embed-mode .sticky-stage {
+  position: relative;
+  top: auto;
+  height: 900px;
+  min-height: 760px;
+}
+@media (max-width: 700px) {
+  html.embed-mode .sticky-stage {
+    height: 1100px;
+    min-height: 1000px;
+  }
+}

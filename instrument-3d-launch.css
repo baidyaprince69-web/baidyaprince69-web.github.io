@@ -1,67 +1,93 @@
-/* Public entry point for the interactive 3D violin model lab. */
-.instrument-3d-launch {
-  width: min(1160px, calc(100% - 48px));
-  margin: clamp(34px, 5vw, 58px) auto 0;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 28px;
-  padding: clamp(24px, 4vw, 38px);
-  border: 1px solid rgba(215, 181, 121, .28);
-  background:
-    radial-gradient(ellipse at 85% 10%, rgba(215,181,121,.11), transparent 24rem),
-    linear-gradient(135deg, rgba(255,255,255,.055), rgba(255,255,255,.018));
-  box-shadow: 0 18px 52px rgba(0,0,0,.2);
+/* Inline 3D instrument experience embedded in the homepage Instrument chapter. */
+.instrument-3d-embed {
+  width: min(1240px, calc(100% - 48px));
+  margin: clamp(46px, 6.5vw, 84px) auto 0;
+  position: relative;
+  z-index: 1;
 }
-.instrument-3d-launch-copy .eyebrow { margin: 0 0 9px; }
-.instrument-3d-launch-copy h3 {
+.instrument-3d-embed-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 28px;
+  margin-bottom: 20px;
+}
+.instrument-3d-embed-copy { max-width: 760px; }
+.instrument-3d-embed-copy .eyebrow {
+  margin: 0 0 10px;
+  color: #d7b77c;
+}
+.instrument-3d-embed-copy h3 {
   margin: 0;
   color: #f1e7d6;
-  font: 500 clamp(28px, 3.2vw, 42px)/1.05 var(--serif, Georgia, serif);
+  font: 500 clamp(30px, 3.7vw, 48px)/1.05 var(--serif, Georgia, serif);
+  letter-spacing: -.025em;
 }
-.instrument-3d-launch-copy h3 em { color: #d7b77c; }
-.instrument-3d-launch-copy p:last-child {
-  max-width: 620px;
-  margin: 10px 0 0;
+.instrument-3d-embed-copy h3 em { color: #d7b77c; }
+.instrument-3d-embed-copy > p:not(.eyebrow) {
+  max-width: 760px;
+  margin: 11px 0 0;
   color: #c0b5a5;
   font-size: 12px;
   line-height: 1.8;
 }
-.instrument-3d-launch-link {
-  min-height: 48px;
+.instrument-3d-embed-copy .instrument-3d-embed-credit {
+  color: #988d7b;
+  font-size: 10px;
+}
+.instrument-3d-embed-credit a {
+  color: #d7b77c;
+  text-decoration: underline;
+  text-decoration-color: rgba(215,183,124,.4);
+  text-underline-offset: 3px;
+}
+.instrument-3d-embed-open {
+  flex: 0 0 auto;
+  min-height: 44px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 20px;
-  padding: 0 19px;
-  border: 1px solid rgba(215,181,121,.6);
-  color: #17150f;
-  background: linear-gradient(125deg,#ead5ab,#c69a63);
+  gap: 16px;
+  padding: 0 16px;
+  border: 1px solid rgba(215,181,121,.48);
+  color: #efdcb9;
+  background: rgba(215,181,121,.07);
   font: 800 9px/1 var(--sans, Arial, sans-serif);
   letter-spacing: .08em;
   text-decoration: none;
   text-transform: uppercase;
   white-space: nowrap;
-  transition: transform .2s ease, box-shadow .2s ease;
 }
-.instrument-3d-launch-link:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 28px rgba(0,0,0,.22), 0 0 20px rgba(215,181,121,.12);
+.instrument-3d-embed-open:hover {
+  border-color: rgba(240,216,169,.8);
+  background: rgba(215,181,121,.12);
 }
-.instrument-3d-launch-link span:last-child { font-size: 15px; }
-.instrument-3d-launch-link:focus-visible {
-  outline: 2px solid #f0d8a9;
-  outline-offset: 4px;
+.instrument-3d-embed-frame-shell {
+  overflow: hidden;
+  border: 1px solid rgba(215,181,121,.28);
+  background: #11110f;
+  box-shadow: 0 24px 70px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.04);
+}
+.instrument-3d-embed-frame {
+  display: block;
+  width: 100%;
+  height: 900px;
+  border: 0;
+  background: #11110f;
 }
 @media (max-width: 700px) {
-  .instrument-3d-launch {
-    grid-template-columns: 1fr;
-    align-items: start;
-    gap: 18px;
+  .instrument-3d-embed {
+    width: calc(100% - 28px);
+    margin-top: 46px;
   }
-  .instrument-3d-launch-link { justify-self: start; }
+  .instrument-3d-embed-heading {
+    display: grid;
+    align-items: start;
+    gap: 16px;
+  }
+  .instrument-3d-embed-open { justify-self: start; }
+  .instrument-3d-embed-frame { height: 1100px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .instrument-3d-launch-link { transition: none; }
-  .instrument-3d-launch-link:hover { transform: none; }
+  .instrument-3d-embed-open { transition: none; }
 }
