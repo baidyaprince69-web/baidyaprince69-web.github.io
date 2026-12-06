@@ -14,6 +14,14 @@ The exact original file recovered for this release is 9,897,744 bytes. Its SHA-2
 
 The page requests this same-origin asset automatically. It does not depend on visitors selecting a file or using a third-party model download. The GLB is not included in this source commit because the supplied model file must be added as a binary asset separately.
 
+## Approved component review
+
+When the creator's completed review is available, export it from the viewer's **Creator review · component identities** panel and add the JSON file at:
+
+`assets/creator-review.json`
+
+The production viewer checks this same-origin file after building the model's 17 candidate groups, validates its schema and model identity, then applies the approved names and review decisions for visitors. The review file is optional while the asset is pending; without it, the viewer keeps the provisional labels and browser-local review behavior. Do not replace the JSON with a manually recreated summary, because the viewer validates the review IDs and schema.
+
 ## Source and attribution
 
 Model: **Rigged Violin** by AGUNG.IHACKSTUFF  
