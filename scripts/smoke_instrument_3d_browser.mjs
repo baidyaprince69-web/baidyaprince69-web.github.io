@@ -233,15 +233,51 @@ async function runHomepageEmbedCheck(name, options) {
       closingHidden: getComputedStyle(document.querySelector(".closing")).display === "none",
       canvasCount: document.querySelectorAll("#viewer canvas").length,
       modelStatus: document.querySelector("#model-status")?.textContent?.trim() || "",
+      explodeEnabled: !document.querySelector("#explode-btn")?.disabled,
+      labelsEnabled: !document.querySelector("#labels-btn")?.disabled,
       horizontalOverflowPx: Math.max(0, document.documentElement.scrollWidth - document.documentElement.clientWidth)
     }));
     if (!embedState.embedMode || !embedState.introHidden || !embedState.closingHidden ||
-        embedState.canvasCount < 1 || embedState.horizontalOverflowPx > 2) {
-      throw new Error(`${name}: embedded viewer did not enter its compact, responsive mode: ${JSON.stringify(embedState)}`);
+        embedState.canvasCount < 1 || !embedState.modelStatus.includes("MODEL LOADED") ||
+        !embedState.explodeEnabled || !embedState.labelsEnabled || embedState.horizontalOverflowPx > 2) {
+      throw new Error(`${name}: embedded viewer did not reach a clean, responsive model state: ${JSON.stringify(embedState)}`);
     }
 
-    // Keep the iframe control check click-based at both viewport sizes. The standalone
-    // mobile check above independently exercises real tap input on the same controls.
+    const glbStatus = [...assetResponses.entries()].find(([url]) => url.endsWith("/rigged_violin.glb"))?.[1];
+    if (glbStatus !== 200) {
+      throw new Error(`${name}: embedded GLB asset returned HTTP ${glbStatus ?? "not requested"}.`);
+    }
+
+    if (options.hasTouch) {
+      // Full component assembly and touch interactions are covered by the standalone
+      // mobile check above. Here verify that the embedded mobile control remains usable.
+      const labels = frame.locator("#labels-btn");
+      const before = await labels.getAttribute("aria-pressed");
+      await labels.click();
+      const after = await labels.getAttribute("aria-pressed");
+      await labels.click();
+      if (before === after) {
+        throw new Error(`${name}: embedded mobile Labels control did not toggle.`);
+      }
+      if (pageErrors.length || failedInstrumentRequests.length) {
+        throw new Error(`${name}: embedded mobile runtime/network failure: ${JSON.stringify({ pageErrors, failedInstrumentRequests })}`);
+      }
+      return {
+        viewport: name,
+        result: "PASS",
+        location: "Inside homepage #instrument section",
+        embedMode: "PASS",
+        modelStatus: embedState.modelStatus,
+        modelCanvas: "PRESENT",
+        responsiveOverflowPx: embedState.horizontalOverflowPx,
+        labelsControl: "CLICK TOGGLE PASS",
+        glbHttpStatus: glbStatus,
+        touchAssemblyCoverage: "Covered by standalone mobile test",
+        runtimePageErrors: pageErrors.length,
+        consoleErrors
+      };
+    }
+
     const explode = frame.locator("#explode-btn");
     await explode.click();
 
@@ -249,7 +285,8 @@ async function runHomepageEmbedCheck(name, options) {
       const status = document.querySelector("#model-status")?.textContent || "";
       return status.includes("CANDIDATE COMPONENTS READY") ||
              status.includes("COMPONENT MAP DOES NOT MATCH") ||
-             status.includes("COMPONENT SPLIT REQUIRES");
+             status.includes("COMPONENT SPLIT REQUIRES") ||
+             status.includes("COMPONENT SPLIT FAILED");
     }, undefined, { timeout: 90000 });
 
     const assemblyStatus = await frame.locator("#model-status").innerText();
@@ -273,10 +310,9 @@ async function runHomepageEmbedCheck(name, options) {
       throw new Error(`${name}: embedded viewer did not load all 17 approved component reviews: ${JSON.stringify(review)}`);
     }
 
-    const glbStatus = [...assetResponses.entries()].find(([url]) => url.endsWith("/rigged_violin.glb"))?.[1];
     const reviewAssetStatus = [...assetResponses.entries()].find(([url]) => url.endsWith("/creator-review.json"))?.[1];
-    if (glbStatus !== 200 || reviewAssetStatus !== 200) {
-      throw new Error(`${name}: embedded assets returned GLB=${glbStatus ?? "not requested"}, review=${reviewAssetStatus ?? "not requested"}.`);
+    if (reviewAssetStatus !== 200) {
+      throw new Error(`${name}: embedded creator-review asset returned HTTP ${reviewAssetStatus ?? "not requested"}.`);
     }
     if (pageErrors.length || failedInstrumentRequests.length) {
       throw new Error(`${name}: embedded runtime/network failure: ${JSON.stringify({ pageErrors, failedInstrumentRequests })}`);
@@ -291,7 +327,7 @@ async function runHomepageEmbedCheck(name, options) {
       componentReviews: `${review.confirmed}/${review.cards}`,
       glbHttpStatus: glbStatus,
       reviewHttpStatus: reviewAssetStatus,
-      controlInteraction: "CLICK PASS (touch input is covered by the standalone mobile test)",
+      controlInteraction: "CLICK PASS",
       runtimePageErrors: pageErrors.length,
       consoleErrors
     };
