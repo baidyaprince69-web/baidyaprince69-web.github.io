@@ -1,0 +1,167 @@
+{
+  "schema": "violin-prince-creator-review",
+  "version": 1,
+  "modelId": "rigged-violin-static-reference-v1",
+  "appliedNames": true,
+  "model": {
+    "source": "user-supplied rigged_violin.glb",
+    "triangles": 117294,
+    "note": "Topology-backed candidate regions. Review decisions do not prove mechanical identity."
+  },
+  "exportedAt": "2026-12-06T11:05:50.541Z",
+  "reviews": [
+    {
+      "id": "top-plate",
+      "candidateLabel": "Top plate",
+      "status": "confirmed",
+      "approvedLabel": "",
+      "correctionNotes": "",
+      "expectedTriangles": 26172,
+      "confidence": "Visual match · provisional"
+    },
+    {
+      "id": "back-plate",
+      "candidateLabel": "Back plate",
+      "status": "confirmed",
+      "approvedLabel": "",
+      "correctionNotes": "",
+      "expectedTriangles": 20096,
+      "confidence": "Visual match · provisional"
+    },
+    {
+      "id": "ribs",
+      "candidateLabel": "Ribs / side walls",
+      "status": "confirmed",
+      "approvedLabel": "",
+      "correctionNotes": "",
+      "expectedTriangles": 1360,
+      "confidence": "Likely · visual review needed"
+    },
+    {
+      "id": "neck",
+      "candidateLabel": "Neck / fingerboard",
+      "status": "confirmed",
+      "approvedLabel": "",
+      "correctionNotes": "",
+      "expectedTriangles": 11201,
+      "confidence": "Visual match · provisional"
+    },
+    {
+      "id": "string-1",
+      "candidateLabel": "String candidate 1",
+      "status": "confirmed",
+      "approvedLabel": "",
+      "correctionNotes": "",
+      "expectedTriangles": 7608,
+      "confidence": "Likely · topology candidate"
+    },
+    {
+      "id": "string-2",
+      "candidateLabel": "String candidate 2",
+      "status": "confirmed",
+      "approvedLabel": "",
+      "correctionNotes": "",
+      "expectedTriangles": 7290,
+      "confidence": "Likely · topology candidate"
+    },
+    {
+      "id": "string-3",
+      "candidateLabel": "String candidate 3",
+      "status": "confirmed",
+      "approvedLabel": "",
+      "correctionNotes": "",
+      "expectedTriangles": 4656,
+      "confidence": "Likely · topology candidate"
+    },
+    {
+      "id": "string-4",
+      "candidateLabel": "String candidate 4",
+      "status": "confirmed",
+      "approvedLabel": "",
+      "correctionNotes": "",
+      "expectedTriangles": 4272,
+      "confidence": "Likely · topology candidate"
+    },
+    {
+      "id": "scroll",
+      "candidateLabel": "Scroll / pegbox housing",
+      "status": "confirmed",
+      "approvedLabel": "",
+      "correctionNotes": "",
+      "expectedTriangles": 3932,
+      "confidence": "Visual match · provisional"
+    },
+    {
+      "id": "peg-a",
+      "candidateLabel": "Tuning peg assembly A",
+      "status": "confirmed",
+      "approvedLabel": "",
+      "correctionNotes": "",
+      "expectedTriangles": 2536,
+      "confidence": "Likely · spatially paired islands"
+    },
+    {
+      "id": "peg-b",
+      "candidateLabel": "Tuning peg assembly B",
+      "status": "confirmed",
+      "approvedLabel": "",
+      "correctionNotes": "",
+      "expectedTriangles": 1860,
+      "confidence": "Likely · spatially paired islands"
+    },
+    {
+      "id": "peg-c",
+      "candidateLabel": "Tuning peg assembly C",
+      "status": "confirmed",
+      "approvedLabel": "",
+      "correctionNotes": "",
+      "expectedTriangles": 2536,
+      "confidence": "Likely · spatially paired islands"
+    },
+    {
+      "id": "peg-d",
+      "candidateLabel": "Tuning peg assembly D",
+      "status": "confirmed",
+      "approvedLabel": "",
+      "correctionNotes": "",
+      "expectedTriangles": 2536,
+      "confidence": "Likely · spatially paired islands"
+    },
+    {
+      "id": "bridge",
+      "candidateLabel": "Bridge",
+      "status": "confirmed",
+      "approvedLabel": "",
+      "correctionNotes": "",
+      "expectedTriangles": 6919,
+      "confidence": "Visual match · provisional"
+    },
+    {
+      "id": "tailpiece-fittings",
+      "candidateLabel": "Tailpiece fittings",
+      "status": "confirmed",
+      "approvedLabel": "",
+      "correctionNotes": "",
+      "expectedTriangles": 3208,
+      "confidence": "Likely · hardware candidate"
+    },
+    {
+      "id": "tailpiece",
+      "candidateLabel": "Tailpiece",
+      "status": "confirmed",
+      "approvedLabel": "",
+      "correctionNotes": "",
+      "expectedTriangles": 7128,
+      "confidence": "Visual match · provisional"
+    },
+    {
+      "id": "unclassified",
+      "candidateLabel": "Other / unclassified details",
+      "status": "confirmed",
+      "approvedLabel": "",
+      "correctionNotes": "",
+      "expectedTriangles": 3984,
+      "confidence": "Unclassified"
+    }
+  ]
+}
