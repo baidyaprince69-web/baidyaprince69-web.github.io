@@ -485,6 +485,7 @@ function createThreeScene() {
   controls.maxDistance = 4.2;
   controls.autoRotate = true;
   controls.autoRotateSpeed = 0.32;
+  syncCanvasTouchGesturePolicy();
 
   modelWrapper = new THREE.Group();
   modelWrapper.name = "Violin presentation wrapper";
@@ -2139,6 +2140,18 @@ function updateMoveGizmoScale() {
   if (Math.abs(moveGizmoGroup.scale.x - scale) > 0.001) moveGizmoGroup.scale.setScalar(scale);
 }
 
+function syncCanvasTouchGesturePolicy() {
+  if (!renderer?.domElement) return;
+
+  // OrbitControls sets touch-action:none on its canvas. On touch devices that
+  // prevents a vertical swipe from reaching the containing page (or parent
+  // page when this viewer is embedded). Keep vertical panning native so the
+  // page scrolls, while horizontal drags remain available for model rotation.
+  const hasTouchInput = navigator.maxTouchPoints > 0 ||
+    (typeof window.matchMedia === "function" && window.matchMedia("(pointer: coarse)").matches);
+  renderer.domElement.style.touchAction = hasTouchInput && !moveGizmoEnabled ? "pan-y" : "none";
+}
+
 function syncMoveGizmoAvailability(forceReposition = false) {
   const hasSelection = Boolean(!comparisonModeActive && selectedCandidateRegionId && candidateAssemblyReady);
   const exploded = isExplodedCompositionActive();
@@ -2173,6 +2186,7 @@ function syncMoveGizmoAvailability(forceReposition = false) {
   if (viewer.classList.contains("is-move-gizmo-active") !== moveGizmoEnabled) {
     viewer.classList.toggle("is-move-gizmo-active", moveGizmoEnabled);
   }
+  syncCanvasTouchGesturePolicy();
 }
 
 function transitionCameraTo(position, target, targetUp = camera.up, duration = 650) {
