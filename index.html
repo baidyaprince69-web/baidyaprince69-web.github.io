@@ -835,7 +835,6 @@
   <script src="/liquid-buttons.js?v=20261205-liquid-footer-1" defer></script>
   <script src="/cinematic-scroll.js?v=20261205-cinematic-scroll-1" defer></script>
   <script src="/cinematic-gallery.js?v=20261205-cinematic-gallery-1" defer></script>
-  <script src="/instrument-experience.js?v=20261205-instrument-experience-1" defer></script>
   <script src="/otto-instrument-transition.js?v=20261206-otto-instrument-transition-1" defer></script>
   <script src="/studio-signal-flow.js?v=20261205-studio-signal-flow-1" defer></script>
   <script src="/listening-visual-lab.js?v=20261205-listening-visual-lab-1" defer></script>
@@ -949,140 +948,44 @@
     </section>
 
     <section class="instrument-chapter" id="instrument" aria-labelledby="instrument-title">
-      <div class="wrap instrument-layout">
-        <div class="instrument-copy" data-reveal>
-          <p class="eyebrow">Inside the instrument · an interactive study</p>
+      <div class="wrap instrument-overview" id="instrument-intro">
+        <div class="instrument-overview-title" data-reveal>
+          <p class="eyebrow">SECTION 01 · THE INSTRUMENT</p>
           <h2 id="instrument-title">Wood, strings <em>and motion.</em></h2>
-          <p class="instrument-intro">Select a violin part to explore it, then animate the bow.</p>
-
-          <p class="instrument-detail-label">Explore the instrument</p>
-          <div class="instrument-detail-switcher" role="group" aria-label="Choose a violin part">
-            <button class="instrument-detail" type="button" data-instrument-detail="scroll" aria-pressed="true">01 <span>Scroll</span></button>
-            <button class="instrument-detail" type="button" data-instrument-detail="fingerboard" aria-pressed="false">02 <span>Fingerboard</span></button>
-            <button class="instrument-detail" type="button" data-instrument-detail="strings" aria-pressed="false">03 <span>Strings</span></button>
-            <button class="instrument-detail" type="button" data-instrument-detail="bridge" aria-pressed="false">04 <span>Bridge</span></button>
-            <button class="instrument-detail" type="button" data-instrument-detail="body" aria-pressed="false">05 <span>Body</span></button>
-          </div>
-
-          <div class="instrument-detail-output" id="instrument-part-copy" aria-live="polite" aria-atomic="true">
-            <span class="instrument-detail-index" data-detail-index>01 / THE SCROLL</span>
-            <h3 data-detail-title>A signature in the carving</h3>
-            <p data-detail-copy>The scroll finishes the violin's silhouette. Its carved spiral and pegbox give the instrument a recognisable profile while keeping the tuning pegs close to the player's hand.</p>
-          </div>
-
-          <div class="instrument-motion-row">
-            <button class="instrument-motion-toggle" type="button" aria-pressed="false" aria-label="Animate the bow">
-              <span class="instrument-motion-icon" aria-hidden="true">↝</span>
-              <span data-motion-label>Animate the bow</span>
-            </button>
-            <p class="instrument-motion-note">A visual motion study only. It does not play audio.</p>
-          </div>
         </div>
-
-        <div class="instrument-stage" data-active-detail="scroll" data-reveal>
-          <div class="instrument-stage-meta">
-            <span>VP / Instrument study 001</span>
-            <span>Form · tension · resonance</span>
-          </div>
-
-          <svg class="instrument-svg instrument-photo-svg" viewBox="0 0 440 1000" role="img" aria-labelledby="violin-study-title violin-study-desc" xmlns:xlink="http://www.w3.org/1999/xlink">
-            <title id="violin-study-title">Photograph of a real violin, viewed from the front</title>
-            <desc id="violin-study-desc">A full, front-facing photograph of a traditional violin, separated into its body, bridge, fingerboard and scroll components for the scroll-led assembly transition.</desc>
-            <defs>
-              <clipPath id="vpPhotoScroll" clipPathUnits="userSpaceOnUse">
-                <rect x="140" y="10" width="165" height="180"/>
-              </clipPath>
-              <clipPath id="vpPhotoFingerboard" clipPathUnits="userSpaceOnUse">
-                <rect x="184" y="180" width="78" height="455"/>
-              </clipPath>
-              <clipPath id="vpPhotoBridge" clipPathUnits="userSpaceOnUse">
-                <rect x="176" y="694" width="90" height="56"/>
-              </clipPath>
-              <clipPath id="vpPhotoBody" clipPathUnits="userSpaceOnUse">
-                <path fill-rule="evenodd" d="
-                  M220 395
-                  C177 395 119 401 89 423
-                  C73 437 74 470 82 499
-                  C87 518 99 539 99 553
-                  C99 568 91 581 81 596
-                  C62 623 52 656 50 697
-                  C47 753 62 803 81 840
-                  C62 863 49 890 51 921
-                  C54 962 89 988 139 995
-                  C164 999 197 1000 220 1000
-                  C243 1000 276 999 301 995
-                  C351 988 386 962 389 921
-                  C391 890 378 863 359 840
-                  C378 803 393 753 390 697
-                  C388 656 378 623 359 596
-                  C349 581 341 568 341 553
-                  C341 539 353 518 358 499
-                  C366 470 367 437 351 423
-                  C321 401 263 395 220 395 Z
-
-                  M184 394 H260 V633 H184 Z
-                  M176 693 H266 V751 H176 Z
-                "/>
-              </clipPath>
-            </defs>
-
-            <!-- Main top plate, with genuine openings where the neck and bridge sit. -->
-            <g class="part-body">
-              <image class="instrument-photo-layer" href="https://upload.wikimedia.org/wikipedia/commons/3/3a/Violin_front.jpg" xlink:href="https://upload.wikimedia.org/wikipedia/commons/3/3a/Violin_front.jpg" x="0" y="0" width="440" height="1000" preserveAspectRatio="none" clip-path="url(#vpPhotoBody)"/>
-            </g>
-
-            <!-- Bridge is isolated from the same photograph, not redrawn. -->
-            <g class="part-bridge">
-              <image class="instrument-photo-layer" href="https://upload.wikimedia.org/wikipedia/commons/3/3a/Violin_front.jpg" xlink:href="https://upload.wikimedia.org/wikipedia/commons/3/3a/Violin_front.jpg" x="0" y="0" width="440" height="1000" preserveAspectRatio="none" clip-path="url(#vpPhotoBridge)"/>
-            </g>
-
-            <!-- Fingerboard and neck: a photographic component cut from the original. -->
-            <g class="part-fingerboard">
-              <image class="instrument-photo-layer" href="https://upload.wikimedia.org/wikipedia/commons/3/3a/Violin_front.jpg" xlink:href="https://upload.wikimedia.org/wikipedia/commons/3/3a/Violin_front.jpg" x="0" y="0" width="440" height="1000" preserveAspectRatio="none" clip-path="url(#vpPhotoFingerboard)"/>
-            </g>
-
-            <!-- Scroll, pegbox and tuning pegs remain a separate head assembly. -->
-            <g class="part-scroll">
-              <image class="instrument-photo-layer" href="https://upload.wikimedia.org/wikipedia/commons/3/3a/Violin_front.jpg" xlink:href="https://upload.wikimedia.org/wikipedia/commons/3/3a/Violin_front.jpg" x="0" y="0" width="440" height="1000" preserveAspectRatio="none" clip-path="url(#vpPhotoScroll)"/>
-            </g>
-
-            <!-- Fine highlights appear only when the corresponding part is selected. -->
-            <g class="part-strings" aria-hidden="true">
-              <path d="M210 155 C210 315 209 510 209 704 L215 872 M217 155 C217 315 217 510 217 704 L218 876 M224 155 C224 315 224 510 224 704 L222 876 M231 155 C231 315 232 510 231 704 L225 872" fill="none" stroke="#fff0d2" stroke-width="1.7" stroke-linecap="round"/>
-            </g>
-            <g class="part-fholes" aria-hidden="true">
-              <path d="M153 632 C141 640 140 654 148 668 C156 681 157 695 150 710 C144 723 132 735 137 746 C142 758 155 753 157 742 C159 732 153 726 156 715 C161 698 173 685 170 666 C168 649 162 635 153 632 Z M287 632 C299 640 300 654 292 668 C284 681 283 695 290 710 C296 723 308 735 303 746 C298 758 285 753 283 742 C281 732 287 726 284 715 C279 698 267 685 270 666 C272 649 278 635 287 632 Z" fill="none" stroke="#c99a62" stroke-width="2.2" stroke-linejoin="round"/>
-            </g>
-          </svg>
-
-          <div class="instrument-caption">
-            <span><a href="https://commons.wikimedia.org/wiki/File:Violin_front.jpg" target="_blank" rel="noopener noreferrer">Photograph: A. Kniesel / Wikimedia Commons</a></span>
-            <span><a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a> · segmented adaptation</span>
+        <div class="instrument-overview-copy" data-reveal>
+          <p class="instrument-overview-lead">A violin turns a small movement into a musical voice.</p>
+          <p>The bow sets the strings vibrating. The bridge carries that energy into the wooden body, where the sound is shaped and projected.</p>
+          <div class="instrument-signal-chain" aria-label="How the violin produces sound">
+            <span>Bow</span><i aria-hidden="true">→</i>
+            <span>Strings</span><i aria-hidden="true">→</i>
+            <span>Bridge</span><i aria-hidden="true">→</i>
+            <span>Body</span>
           </div>
         </div>
       </div>
-    <div class="wrap instrument-3d-embed" aria-labelledby="instrument-3d-embed-title">
-      <div class="instrument-3d-embed-heading">
-        <div class="instrument-3d-embed-copy">
-          <p class="eyebrow">INTERACTIVE 3D EXPERIENCE</p>
-          <h3 id="instrument-3d-embed-title">Explore the violin <em>in three dimensions.</em></h3>
-          <p>Rotate the full instrument, zoom into individual components, compare parts and explore its animated exploded construction — directly inside this Instrument chapter.</p>
-          <p class="instrument-3d-embed-credit">Model: <a href="https://sketchfab.com/3d-models/rigged-violin-5861a7409a354c5abb3def9e94101385" target="_blank" rel="noopener noreferrer">“Rigged Violin” by AGUNG.IHACKSTUFF</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p>
-        </div>
-        <a class="instrument-3d-embed-open" href="/instrument-3d/" target="_blank" rel="noopener noreferrer">Open standalone lab <span aria-hidden="true">↗</span></a>
-      </div>
-      <div class="instrument-3d-embed-frame-shell">
-        <iframe
-          id="instrument-3d-embed-frame"
-          class="instrument-3d-embed-frame"
-          src="/instrument-3d/?embed=1"
-          title="Interactive 3D acoustic violin model and component inspector"
-          loading="lazy"
-          allow="fullscreen"
-          referrerpolicy="strict-origin-when-cross-origin"></iframe>
-      </div>
-    </div>
 
+      <div class="wrap instrument-3d-embed" id="instrument-3d-lab" aria-labelledby="instrument-3d-embed-title">
+        <div class="instrument-3d-embed-heading">
+          <div class="instrument-3d-embed-copy">
+            <p class="eyebrow">SECTION 02 · INTERACTIVE 3D STUDY</p>
+            <h3 id="instrument-3d-embed-title">Explore every part <em>in three dimensions.</em></h3>
+            <p>Rotate the original violin, zoom into individual components, compare parts, and explore the exploded construction — directly inside the Instrument chapter.</p>
+            <p class="instrument-3d-embed-credit">Model: <a href="https://sketchfab.com/3d-models/rigged-violin-5861a7409a354c5abb3def9e94101385" target="_blank" rel="noopener noreferrer">“Rigged Violin” by AGUNG.IHACKSTUFF</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p>
+          </div>
+          <a class="instrument-3d-embed-open" href="/instrument-3d/" target="_blank" rel="noopener noreferrer">Open standalone lab <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="instrument-3d-embed-frame-shell">
+          <iframe
+            id="instrument-3d-embed-frame"
+            class="instrument-3d-embed-frame"
+            src="/instrument-3d/?embed=1"
+            title="Interactive 3D acoustic violin model and component inspector"
+            loading="lazy"
+            allow="fullscreen"
+            referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+      </div>
     </section>
 
       
