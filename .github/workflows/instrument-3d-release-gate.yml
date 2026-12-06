@@ -1,0 +1,37 @@
+name: Instrument 3D release gate
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "instrument-3d/**"
+      - "scripts/validate_instrument_3d_release.py"
+      - ".github/workflows/instrument-3d-release-gate.yml"
+  push:
+    branches:
+      - release/instrument-3d-integration
+    paths:
+      - "instrument-3d/**"
+      - "scripts/validate_instrument_3d_release.py"
+      - ".github/workflows/instrument-3d-release-gate.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-instrument-assets:
+    name: Validate original model and creator review
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out website source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run fail-closed release validation
+        run: python scripts/validate_instrument_3d_release.py
