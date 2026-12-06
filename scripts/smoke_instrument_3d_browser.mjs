@@ -219,11 +219,15 @@ async function runHomepageEmbedCheck(name, options) {
         iframeWidth: rect?.width || 0,
         iframeHeight: rect?.height || 0,
         iframeSource: iframe?.getAttribute("src") || "",
-        creditVisible: Boolean(document.querySelector(".instrument-3d-embed-credit")?.innerText.includes("AGUNG.IHACKSTUFF"))
+        creditVisible: Boolean(document.querySelector(".instrument-3d-embed-credit")?.innerText.includes("AGUNG.IHACKSTUFF")),
+        introVisible: Boolean(section?.querySelector("#instrument-intro")),
+        labVisible: Boolean(section?.querySelector("#instrument-3d-lab")),
+        legacy2DCount: section?.querySelectorAll(".instrument-stage,.instrument-svg,.instrument-photo-layer,[data-instrument-detail],.instrument-motion-toggle").length || 0
       };
     });
     if (!placement.iframeInsideInstrumentSection || !placement.iframeVisible ||
-        !placement.iframeSource.includes("/instrument-3d/?embed=1") || !placement.creditVisible) {
+        !placement.iframeSource.includes("/instrument-3d/?embed=1") || !placement.creditVisible ||
+        !placement.introVisible || !placement.labVisible || placement.legacy2DCount !== 0) {
       throw new Error(`${name}: homepage embed placement or attribution failed: ${JSON.stringify(placement)}`);
     }
 
@@ -322,6 +326,8 @@ async function runHomepageEmbedCheck(name, options) {
       viewport: name,
       result: "PASS",
       location: "Inside homepage #instrument section",
+      layoutSections: ["Instrument overview", "Interactive 3D lab"],
+      legacy2DArtwork: "ABSENT",
       embedMode: "PASS",
       modelStatus: assemblyStatus,
       componentReviews: `${review.confirmed}/${review.cards}`,
