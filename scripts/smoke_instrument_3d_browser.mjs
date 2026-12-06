@@ -3,7 +3,9 @@ import { chromium } from "playwright";
 const baseUrl = process.env.INSTRUMENT_BASE_URL || "http://127.0.0.1:4173/instrument-3d/";
 const pageErrors = [];
 const runtimeConsoleErrors = [];
+const failedRequests = [];
 const assetResponses = new Map();
+const moduleResponses = new Map();
 
 const browser = await chromium.launch({
   headless: true,
@@ -21,11 +23,17 @@ try {
   page.on("console", message => {
     if (message.type() === "error") runtimeConsoleErrors.push(message.text());
   });
+  page.on("requestfailed", request => {
+    failedRequests.push({ url: request.url(), error: request.failure()?.errorText || "request failed" });
+  });
   page.on("response", response => {
     const url = response.url();
     if (url.includes("/instrument-3d/assets/rigged_violin.glb") ||
         url.includes("/instrument-3d/assets/creator-review.json")) {
       assetResponses.set(url, response.status());
+    }
+    if (/cdn\.jsdelivr\.net|viewer\.js/.test(url)) {
+      moduleResponses.set(url, response.status());
     }
   });
 
@@ -34,10 +42,41 @@ try {
     throw new Error(`Production route returned HTTP ${response?.status() ?? "no response"}.`);
   }
 
-  await page.waitForFunction(() => {
-    const status = document.querySelector("#model-status")?.textContent || "";
-    return status.includes("CANDIDATE COMPONENTS READY");
-  }, undefined, { timeout: 90000 });
+  try {
+    await page.waitForFunction(() => {
+      const status = document.querySelector("#model-status")?.textContent || "";
+      return status.includes("CANDIDATE COMPONENTS READY") ||
+             status.includes("MODEL ASSET PENDING") ||
+             status.includes("GLB COULD NOT BE READ");
+    }, undefined, { timeout: 45000 });
+  } catch {
+    // Continue to a diagnostic snapshot below rather than hiding the real failure.
+  }
+
+  const diagnostics = await page.evaluate(() => ({
+    modelStatus: document.querySelector("#model-status")?.textContent?.trim() || "",
+    partsStatus: document.querySelector("#parts-state")?.textContent?.trim() || "",
+    loadingKicker: document.querySelector("#loading-kicker")?.textContent?.trim() || "",
+    loadingTitle: document.querySelector("#loading-title")?.textContent?.trim() || "",
+    loadingCopy: document.querySelector("#loading-copy")?.textContent?.trim() || "",
+    modelErrorHidden: document.querySelector("#model-error")?.hidden ?? null,
+    modelErrorCopy: document.querySelector("#model-error-copy")?.textContent?.trim() || "",
+    canvasCount: document.querySelectorAll("#viewer canvas").length,
+    reviewState: document.querySelector("#creator-review-state")?.textContent?.trim() || "",
+    reviewProgress: document.querySelector("#creator-review-progress")?.textContent?.trim() || "",
+    reviewCards: document.querySelectorAll("#creator-review-list .creator-review-card").length
+  }));
+
+  if (!diagnostics.modelStatus.includes("CANDIDATE COMPONENTS READY")) {
+    throw new Error("Viewer did not reach candidate-ready state. Diagnostics: " + JSON.stringify({
+      ...diagnostics,
+      assetResponses: Object.fromEntries(assetResponses),
+      moduleResponses: Object.fromEntries(moduleResponses),
+      failedRequests,
+      pageErrors,
+      consoleErrors: runtimeConsoleErrors
+    }));
+  }
 
   await page.waitForFunction(() => {
     const state = document.querySelector("#creator-review-state")?.textContent || "";
