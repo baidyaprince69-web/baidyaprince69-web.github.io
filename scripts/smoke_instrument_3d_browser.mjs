@@ -11,6 +11,45 @@ const browser = await chromium.launch({
   ]
 });
 
+async function verifyVerticalScrollFromCanvas(page, frame = page) {
+  const canvas = frame.locator("#viewer canvas").first();
+  const bounds = await canvas.boundingBox();
+  const viewport = page.viewportSize();
+  if (!bounds || !viewport) throw new Error("Could not locate the mobile 3D canvas for the scroll gesture test.");
+
+  // Use the open right side of the canvas, away from the mobile toolbar and
+  // the bottom component panel, then swipe vertically as a phone user would.
+  const x = bounds.x + Math.min(bounds.width * 0.86, bounds.width - 24);
+  const startY = Math.min(bounds.y + (bounds.height >= 1000 ? 620 : 520), viewport.height - 45);
+  const endY = Math.max(35, startY - 180);
+  if (startY - endY < 100) throw new Error("The mobile canvas does not have enough visible room for a vertical scroll test.");
+
+  const before = await page.evaluate(() => window.scrollY);
+  const client = await page.context().newCDPSession(page);
+  try {
+    await client.send("Input.dispatchTouchEvent", {
+      type: "touchStart",
+      touchPoints: [{ id: 1, x, y: startY, radiusX: 4, radiusY: 4, force: 1 }]
+    });
+    for (let step = 1; step <= 4; step += 1) {
+      const y = startY + (endY - startY) * step / 4;
+      await client.send("Input.dispatchTouchEvent", {
+        type: "touchMove",
+        touchPoints: [{ id: 1, x, y, radiusX: 4, radiusY: 4, force: 1 }]
+      });
+    }
+    await client.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+  } finally {
+    await client.detach();
+  }
+  await page.waitForTimeout(250);
+  const after = await page.evaluate(() => window.scrollY);
+  if (after <= before + 12) {
+    throw new Error(`A vertical swipe on the mobile 3D canvas did not scroll the page (before=${before}, after=${after}).`);
+  }
+  return { before, after, scrollDelta: after - before };
+}
+
 async function runViewportCheck(name, options) {
   const pageErrors = [];
   const consoleErrors = [];
@@ -55,9 +94,13 @@ async function runViewportCheck(name, options) {
     const beforeBuild = await page.evaluate(() => ({
       modelStatus: document.querySelector("#model-status")?.textContent?.trim() || "",
       explodeDisabled: document.querySelector("#explode-btn")?.disabled ?? true,
-      canvasCount: document.querySelectorAll("#viewer canvas").length
+      canvasCount: document.querySelectorAll("#viewer canvas").length,
+      canvasTouchAction: getComputedStyle(document.querySelector("#viewer canvas")).touchAction
     }));
 
+    if (options.hasTouch && beforeBuild.canvasTouchAction !== "pan-y") {
+      throw new Error(`${name}: touch canvas must allow native vertical scrolling; received ${beforeBuild.canvasTouchAction}.`);
+    }
     if (!beforeBuild.modelStatus.includes("MODEL LOADED") || beforeBuild.explodeDisabled || beforeBuild.canvasCount < 1) {
       throw new Error(`${name}: model did not reach the interactive state. Diagnostics: ` +
         JSON.stringify({ beforeBuild, assetResponses: Object.fromEntries(assetResponses), moduleResponses: Object.fromEntries(moduleResponses), failedRequests, pageErrors, consoleErrors }));
@@ -133,6 +176,10 @@ async function runViewportCheck(name, options) {
     const inspect = page.locator(".creator-review-inspect").first();
     if (options.hasTouch) await inspect.tap();
     else await inspect.click();
+
+    const verticalScroll = options.hasTouch
+      ? await verifyVerticalScrollFromCanvas(page)
+      : null;
 
     if (pageErrors.length) {
       throw new Error(`${name}: browser runtime error(s): ${pageErrors.join(" | ")}`);
@@ -236,11 +283,15 @@ async function runHomepageEmbedCheck(name, options) {
       introHidden: getComputedStyle(document.querySelector(".intro")).display === "none",
       closingHidden: getComputedStyle(document.querySelector(".closing")).display === "none",
       canvasCount: document.querySelectorAll("#viewer canvas").length,
+      canvasTouchAction: getComputedStyle(document.querySelector("#viewer canvas")).touchAction,
       modelStatus: document.querySelector("#model-status")?.textContent?.trim() || "",
       explodeEnabled: !document.querySelector("#explode-btn")?.disabled,
       labelsEnabled: !document.querySelector("#labels-btn")?.disabled,
       horizontalOverflowPx: Math.max(0, document.documentElement.scrollWidth - document.documentElement.clientWidth)
     }));
+    if (options.hasTouch && embedState.canvasTouchAction !== "pan-y") {
+      throw new Error(`${name}: embedded touch canvas must allow native vertical scrolling; received ${embedState.canvasTouchAction}.`);
+    }
     if (!embedState.embedMode || !embedState.introHidden || !embedState.closingHidden ||
         embedState.canvasCount < 1 || !embedState.modelStatus.includes("MODEL LOADED") ||
         !embedState.explodeEnabled || !embedState.labelsEnabled || embedState.horizontalOverflowPx > 2) {
@@ -253,6 +304,9 @@ async function runHomepageEmbedCheck(name, options) {
     }
 
     if (options.hasTouch) {
+      // Verify a real vertical swipe through the embedded canvas scrolls the artist page.
+      const verticalScroll = await verifyVerticalScrollFromCanvas(page, frame);
+
       // Full component assembly and touch interactions are covered by the standalone
       // mobile check above. Here verify that the embedded mobile control remains usable.
       const labels = frame.locator("#labels-btn");
@@ -274,6 +328,7 @@ async function runHomepageEmbedCheck(name, options) {
         modelStatus: embedState.modelStatus,
         modelCanvas: "PRESENT",
         responsiveOverflowPx: embedState.horizontalOverflowPx,
+        verticalScrollFromCanvas: verticalScroll,
         labelsControl: "CLICK TOGGLE PASS",
         glbHttpStatus: glbStatus,
         touchAssemblyCoverage: "Covered by standalone mobile test",
