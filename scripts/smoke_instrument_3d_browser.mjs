@@ -37,12 +37,12 @@ try {
   await page.waitForFunction(() => {
     const status = document.querySelector("#model-status")?.textContent || "";
     return status.includes("CANDIDATE COMPONENTS READY");
-  }, { timeout: 90000 });
+  }, undefined, { timeout: 90000 });
 
   await page.waitForFunction(() => {
     const state = document.querySelector("#creator-review-state")?.textContent || "";
     return state.includes("Published creator review loaded");
-  }, { timeout: 30000 });
+  }, undefined, { timeout: 30000 });
 
   const result = await page.evaluate(() => {
     const cards = [...document.querySelectorAll("#creator-review-list .creator-review-card")];
