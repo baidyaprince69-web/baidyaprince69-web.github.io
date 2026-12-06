@@ -20,6 +20,11 @@
     }
   </script>
   <script type="module" src="./viewer.js"></script>
+  <script>
+    if (new URLSearchParams(window.location.search).get("embed") === "1") {
+      document.documentElement.classList.add("embed-mode");
+    }
+  </script>
 </head>
 <body>
   <main>
