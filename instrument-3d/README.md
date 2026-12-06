@@ -22,7 +22,11 @@ When the creator's completed review is available, export it from the viewer's **
 
 The production viewer checks this same-origin file after building the model's 17 candidate groups and validates its schema and model identity. Export the review after using **Apply approved names** if the renamed labels should be displayed to visitors. Confirmed identities and approved names are applied; “Needs regrouping” entries are preserved as review notes and remain marked provisional. They do not change the underlying topology-island assignments. Actual geometry regrouping must be implemented in the component assignment map after the creator's exact corrections are known.
 
-The review file is optional while the asset is pending; without it, the viewer keeps the provisional labels and browser-local review behavior. Do not replace the JSON with a manually recreated summary, because the viewer validates the review IDs and schema.
+A GitHub Actions release gate validates the original GLB checksum, GLB v2 structure, two-mesh triangle signature, and all 17 creator-review entries. It fails closed when either required asset is absent, when the review was exported before **Apply approved names**, or while any component remains pending or flagged for regrouping. Run the same check locally with:
+
+`python scripts/validate_instrument_3d_release.py`
+
+The review file is optional while the asset is pending for local development; without it, the viewer keeps the provisional labels and browser-local review behavior. Do not replace the JSON with a manually recreated summary, because the viewer validates the review IDs and schema.
 
 ## Source and attribution
 
