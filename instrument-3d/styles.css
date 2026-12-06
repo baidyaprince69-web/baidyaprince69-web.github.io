@@ -1364,3 +1364,15 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--brass-light); o
   opacity: .82;
 }
 .site-return-link:hover { color: #f4dfb6; opacity: 1; }
+
+/* Keep the artist-site return link clear on narrow screens. */
+.intro-top { gap: 14px; }
+@media (max-width: 700px) {
+  .intro-top { flex-wrap: wrap; gap: 9px 12px; }
+  .intro-top .edition { margin-left: auto; }
+  .intro-top .site-return-link {
+    order: 3;
+    flex: 0 0 100%;
+    text-align: right;
+  }
+}
